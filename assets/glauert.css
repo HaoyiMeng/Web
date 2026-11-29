@@ -1,10 +1,10 @@
 /* Glauert notes — a dedicated reading page linked to the thin-airfoil experiment. */
 :root{--g-sea:#69d9cc;--g-gold:#f1ce8d;--g-soft:#9fb2c0}
 body{background:#0b1017}
-.g-page{max-width:1460px;margin:0 auto;padding:40px 4% 40px}
+.g-page{max-width:1380px;margin:0 auto;padding:40px 4% 40px}
 .g-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.46fr);gap:40px;align-items:center;padding:32px 0 38px;border-bottom:1px solid #2a3b49}
 .g-hero h1{font-size:clamp(34px,4vw,58px);line-height:1.16;letter-spacing:-.055em}
-.g-hero h1 em{display:block}
+.g-hero h1 em{display:block;margin-top:16px;font-size:clamp(21px,2.3vw,32px);line-height:1.35;letter-spacing:-.02em;font-weight:450;color:#9fbdbd}
 .g-lead{max-width:750px;font-size:16px;line-height:1.9;color:#b3c5cd}
 .g-hero-note{padding:26px;border-radius:14px;border:1px solid #34505b;background:radial-gradient(circle at 100% 0%,#244144,#131f2a 65%)}
 .g-hero-note .g-eyebrow{margin:0 0 16px}.g-hero-note strong{display:block;font:italic clamp(17px,2vw,24px) Georgia,serif;line-height:1.6;color:#e7f3ef}
@@ -15,21 +15,21 @@ body{background:#0b1017}
 .g-main-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start;margin-top:30px}
 .g-toc{position:sticky;top:22px;padding:21px 17px;border:1px solid #2d4451;border-radius:12px;background:#111c26}
 .g-toc strong{font-size:11px;letter-spacing:.14em;color:var(--g-sea);display:block;margin-bottom:12px}
-.g-toc a{display:block;padding:9px 9px;color:#aac1c9;font-size:13px;line-height:1.4;border-radius:6px}
+.g-toc a{display:block;padding:10px 9px;color:#aac1c9;font-size:14px;line-height:1.4;border-radius:6px}
 .g-toc a:hover,.g-toc a:focus-visible{color:#e5faf7;background:#20323c}
 .g-content{min-width:0}
 .g-section{scroll-margin-top:24px;margin:0 0 54px;padding:0 0 37px;border-bottom:1px solid #253a45}
 .g-section-head{margin:0 0 20px}
 .g-section-head .g-eyebrow{margin:0 0 9px}
 .g-section h2{font-size:clamp(25px,2.5vw,33px);line-height:1.25;letter-spacing:-.035em;margin:0 0 14px}
-.g-section h3{font-size:17px;line-height:1.5;margin:24px 0 9px}
-.g-section p,.g-section li{font-size:14px;color:#b5c7d0;line-height:1.95}
+.g-section h3{font-size:18px;line-height:1.5;margin:24px 0 9px}
+.g-section p,.g-section li{font-size:16px;color:#b5c7d0;line-height:1.95}
 .g-section strong{color:#e8f4f2}
 .g-section a{color:var(--g-sea);text-decoration:underline;text-underline-offset:4px}
 .g-section ul,.g-section ol{padding-left:22px}
-.g-math{margin:16px 0;padding:20px 18px;border:1px solid #37505c;border-left:3px solid var(--g-sea);border-radius:8px;background:#13222c;overflow-x:auto;color:#eff8f5;line-height:1.8;text-align:center;white-space:nowrap;font:clamp(16px,1.5vw,21px) Georgia,"Cambria Math",serif}
+.g-math{margin:22px 0;padding:12px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow-x:auto;color:#eff8f5;line-height:1.8;text-align:center;white-space:nowrap;font:clamp(16px,1.5vw,21px) Georgia,"Cambria Math",serif}
 .g-math small,.g-eq-label{display:block;color:#a3c4c7;font:11px Inter,"Segoe UI",sans-serif;letter-spacing:.08em;text-align:left;margin-bottom:8px}
-.g-math--alt{border-left-color:var(--g-gold);background:#201f22}
+.g-math--alt{border:0;background:transparent}
 .g-inline{font-family:Georgia,"Cambria Math",serif;color:#d8eee8;white-space:nowrap}
 .g-hint{border-left:2px solid #cfac6a;padding:11px 17px;background:#23262a;border-radius:0 8px 8px 0;font-size:13px;line-height:1.9;color:#d2bd95;margin:18px 0}
 .g-two,.g-three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:19px 0}
@@ -84,7 +84,7 @@ body{background:#0b1017}
 .g-figure{margin:23px 0 21px;border:1px solid #34505a;border-radius:13px;background:#101c26;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.09)}
 .g-figure-scroll{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-color:#48616c #14252d;overscroll-behavior-inline:contain}
 .g-figure-scroll img{display:block;width:100%;max-width:none;height:auto;background:#0c1720}
-.g-figure figcaption{padding:13px 19px 16px;font-size:12px;line-height:1.85;color:#a4b9c2;border-top:1px solid #293f4c;background:#14232b}
+.g-figure figcaption{padding:15px 19px 18px;font-size:14px;line-height:1.85;color:#a4b9c2;border-top:1px solid #293f4c;background:#14232b}
 .g-figure figcaption strong{color:#deede9;font-weight:690}
 .g-figure + p{margin-top:15px}
 .g-chart-region{position:relative;min-width:0}
@@ -121,4 +121,40 @@ body{background:#0b1017}
   .g-geometry{overflow-x:auto}
   .g-geometry svg{min-width:550px;max-width:none}
   .g-chart-region:after{content:"曲线可横向滑动 · 可用下方滑块准确设置观察点";display:block;color:#90aeb6;font-size:10px;margin:6px 0 0}
+}
+
+/* Reading rhythm shared by all study-note articles. Equations stay unboxed. */
+.g-content{max-width:1020px}
+.g-section-head{margin-bottom:26px}
+.g-section p{margin:14px 0}
+.g-section .g-math{border:0;border-radius:0;background:transparent;box-shadow:none;padding:14px 4px}
+.g-section .g-math small,.g-section .g-eq-label{font-size:12px;line-height:1.6}
+.g-figure>.g-draw{max-width:660px;margin-inline:auto!important}
+.g-derivation{margin-top:32px}
+.g-derivation-step{padding:0 0 22px;margin:0 0 25px;border-bottom:1px solid #253a45}
+.g-derivation-step:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.g-derivation-step h3{margin-top:0}
+.g-diagram-pair{display:grid;grid-template-columns:1fr;gap:20px;margin:28px 0}
+.g-diagram-pair .g-figure{margin:0;box-shadow:none}
+.g-tangency-figure h3{padding:20px 22px 0;margin:0;font-size:17px;line-height:1.6}
+.g-tangency-figure .g-figure-scroll img{width:100%;min-width:480px;max-width:720px;margin-inline:auto;background:transparent}
+.g-tangency-figure .g-figure-scroll:focus-visible{outline:2px solid var(--g-sea);outline-offset:-3px}
+.g-tangency-figure figcaption{background:transparent}
+.g-tangency-figure .math-inline{white-space:normal}
+.g-hero-note strong{font-family:inherit;font-style:normal;font-size:20px}
+.g-hero-note p{font-size:14px}
+@media(min-width:1300px){
+  .g-diagram-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .g-tangency-figure{display:flex;flex-direction:column;min-width:0}
+  .g-tangency-figure .g-figure-scroll img{min-width:0}
+  .g-tangency-figure figcaption{flex:1}
+}
+@media(max-width:700px){
+  .g-hero{gap:24px}
+  .g-hero h1{font-size:32px;line-height:1.3}
+  .g-hero h1 em{font-size:21px;margin-top:12px}
+  .g-section p,.g-section li{font-size:16px;line-height:1.9}
+  .g-tangency-figure h3{padding:16px 14px 4px;font-size:16px}
+  .g-derivation{margin-top:24px}
+  .g-section .g-math{margin:18px 0;padding:12px 2px}
 }

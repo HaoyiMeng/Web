@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+  <title id="title">翼面上的不可穿透条件</title>
+  <desc id="desc">翼面点 P 的总速度沿局部切线，法线与切线垂直。来流与 x 轴夹角为 α，局部切线夹角为 θ，通常二者不同。翼型厚度和角度为示意。</desc>
+  <defs>
+    <marker id="sea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9" fill="none" stroke="#69d9cc" stroke-width="1.5"/></marker>
+    <marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#a4bdc8" stroke-width="1.5"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#9cbfff" stroke-width="1.5"/></marker>
+  </defs>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:17px;fill:#b9cbd4}.math{font-family:Georgia,"Cambria Math",serif;font-size:20px;font-style:italic}.small{font-size:14px}.sea{fill:#69d9cc}.blue{fill:#9cbfff}</style>
+  <path d="M60 240 C100 205 180 200 260 180 C340 160 440 185 550 240 C400 268 185 280 60 240Z" fill="#1b3039" stroke="#819eaa" stroke-width="1.6"/>
+  <path d="M40 240H570" fill="none" stroke="#657f90" stroke-width="1.2" stroke-dasharray="5 6" marker-end="url(#muted)"/>
+  <path d="M60 290V180" stroke="#657f90" stroke-width="1.2" marker-end="url(#muted)"/>
+  <text x="567" y="264" class="math">x</text><text x="40" y="180" class="math">y</text>
+  <path d="M60 112H177" stroke="#506a7d" stroke-dasharray="4 5"/>
+  <path d="M60 112 178 100.2" stroke="#9cbfff" stroke-width="2.3" marker-end="url(#blue)"/>
+  <path d="M124 112 A64 64 0 0 0 123.68 105.63" stroke="#9cbfff" fill="none"/>
+  <text x="90" y="83" class="math blue">U∞</text><text x="143" y="136" class="math blue">α</text>
+  <text x="36" y="44" class="small">来流方向 ≠ 局部翼面方向</text>
+  <path d="M140 210 475 126.25" stroke="#69d9cc" stroke-width="1.4" stroke-dasharray="6 6"/>
+  <text x="440" y="108" class="sea">局部切线</text>
+  <path d="M260 180 420 140" stroke="#69d9cc" stroke-width="3" marker-end="url(#sea)"/>
+  <text x="325" y="137" class="math sea">Vtotal</text>
+  <path d="M260 180 232 68" stroke="#a4bdc8" stroke-width="2" marker-end="url(#muted)"/>
+  <text x="202" y="65" class="math">n</text><text x="254" y="77" class="small">局部法线</text>
+  <path d="M276 176 272 160 256 164" stroke="#a4bdc8" stroke-width="1.2" fill="none"/>
+  <path d="M260 180H370" stroke="#657f90" stroke-dasharray="4 5"/>
+  <path d="M317 180 A57 57 0 0 0 315.3 166.2" stroke="#f1ce8d" fill="none" stroke-width="1.5"/>
+  <text x="329" y="177" class="math" style="fill:#f1ce8d">θ</text>
+  <circle cx="260" cy="180" r="4.5" fill="#eef7f4"/>
+  <text x="241" y="208" class="math">P</text>
+  <text x="362" y="213" class="math">y = yₛ(x)</text>
+  <text x="275" y="250" class="small">翼型内部</text>
+  <text x="36" y="318">θ 是切线倾角；只有总速度必须与翼面相切。</text>
+</svg>

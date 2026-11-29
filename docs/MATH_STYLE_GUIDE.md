@@ -51,6 +51,10 @@ document.dispatchEvent(new CustomEvent('haoyi:math-update', {
 
 **卡片摘要**使用 `js/math-notation.mjs` 的 `mathSymbol()`，为中文标题旁的数学摘要提供统一的正体/斜体和脚标规则。新增有代表性的卡片符号请在该文件中登记。
 
+### 学习笔记的公式外观
+
+学习笔记使用无边框、透明背景的独立公式排版，靠留白、分节标题和公式标签建立层级。不要使用 `\\boxed{…}`、`\\fbox{…}` 或给 `.g-math` 添加外框、彩色侧边线和底色。多步推导优先用 `aligned` 对齐；长公式保留横向滚动，避免缩小字号。
+
 ## 三、页面与兼容
 
 - 样式：`assets/math-standards.css`

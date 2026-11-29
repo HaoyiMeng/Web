@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+  <title id="title">总速度的矢量叠加与分量</title>
+  <desc id="desc">以同一点 P 为起点，来流 U∞ 与首尾相接的扰动 V′ 相加得到总速度 Vtotal。总速度水平分量 Vx 为 U∞cosα 加 u′，竖直分量 Vy 为 U∞sinα 加 v′。总速度与水平线的夹角 θ 满足 tanθ 等于 Vy 除以 Vx。</desc>
+  <defs>
+    <marker id="sea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#69d9cc" stroke-width="1.5"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#9cbfff" stroke-width="1.5"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#f1ce8d" stroke-width="1.5"/></marker>
+    <marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9" fill="none" stroke="#a4bdc8" stroke-width="1.5"/></marker>
+  </defs>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:17px;fill:#b9cbd4}.math{font-family:Georgia,"Cambria Math",serif;font-size:20px;font-style:italic}.small{font-size:14px}</style>
+  <text x="36" y="44" class="small">同一点的速度叠加 · 扰动矢量平移后首尾相接</text>
+  <text x="36" y="83" class="math">Vtotal = U∞ + V′</text>
+  <path d="M80 250 440 160" stroke="#69d9cc" stroke-width="3" marker-end="url(#sea)"/>
+  <text x="250" y="181" class="math" style="fill:#69d9cc">Vtotal</text>
+  <path d="M80 250 350 223" stroke="#9cbfff" stroke-width="2.3" marker-end="url(#blue)"/>
+  <text x="264" y="218" class="math" style="fill:#9cbfff">U∞</text>
+  <path d="M350 223 440 160" stroke="#f1ce8d" stroke-width="2.3" marker-end="url(#gold)"/>
+  <text x="366" y="166" class="math" style="fill:#f1ce8d">V′ = (u′, v′)</text>
+  <path d="M80 250H440" stroke="#a4bdc8" stroke-width="1.6" marker-end="url(#muted)"/>
+  <path d="M440 250V160" stroke="#a4bdc8" stroke-width="1.6" marker-end="url(#muted)"/>
+  <path d="M426 250V236H440" stroke="#718f9f" fill="none"/>
+  <text x="262" y="279" class="math">Vx</text><text x="455" y="215" class="math">Vy</text>
+  <path d="M172 250 A92 92 0 0 0 169.25 227.69" stroke="#69d9cc" fill="none"/>
+  <text x="184" y="241" class="math" style="fill:#69d9cc">θ</text>
+  <circle cx="80" cy="250" r="4.5" fill="#eef7f4"/><text x="55" y="274" class="math">P</text>
+  <text x="36" y="318">Vy / Vx = tan θ = 翼面在 P 点的斜率</text>
+</svg>
