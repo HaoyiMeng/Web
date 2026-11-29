@@ -9,17 +9,17 @@
   </defs>
   <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:17px;fill:#b9cbd4}.math{font-family:Georgia,"Cambria Math",serif;font-size:20px;font-style:italic}.small{font-size:14px}</style>
   <text x="36" y="44" class="small">同一点的速度叠加 · 扰动矢量平移后首尾相接</text>
-  <text x="36" y="83" class="math">Vtotal = U∞ + V′</text>
+  <text x="36" y="83" class="math">V<tspan baseline-shift="sub" font-size="13" font-style="normal">total</tspan> = U∞ + V′</text>
   <path d="M80 250 440 160" stroke="#69d9cc" stroke-width="3" marker-end="url(#sea)"/>
-  <text x="250" y="181" class="math" style="fill:#69d9cc">Vtotal</text>
+  <text x="250" y="181" class="math" style="fill:#69d9cc">V<tspan baseline-shift="sub" font-size="13" font-style="normal">total</tspan></text>
   <path d="M80 250 350 223" stroke="#9cbfff" stroke-width="2.3" marker-end="url(#blue)"/>
-  <text x="264" y="218" class="math" style="fill:#9cbfff">U∞</text>
+  <text x="264" y="218" class="math" style="fill:#9cbfff">U<tspan baseline-shift="sub" font-size="13" font-style="normal">∞</tspan></text>
   <path d="M350 223 440 160" stroke="#f1ce8d" stroke-width="2.3" marker-end="url(#gold)"/>
-  <text x="366" y="166" class="math" style="fill:#f1ce8d">V′ = (u′, v′)</text>
+  <text x="356" y="132" class="math" style="fill:#f1ce8d">V′ = (u′, v′)</text>
   <path d="M80 250H440" stroke="#a4bdc8" stroke-width="1.6" marker-end="url(#muted)"/>
   <path d="M440 250V160" stroke="#a4bdc8" stroke-width="1.6" marker-end="url(#muted)"/>
   <path d="M426 250V236H440" stroke="#718f9f" fill="none"/>
-  <text x="262" y="279" class="math">Vx</text><text x="455" y="215" class="math">Vy</text>
+  <text x="262" y="279" class="math">V<tspan baseline-shift="sub" font-size="13" font-style="normal">x</tspan></text><text x="455" y="215" class="math">V<tspan baseline-shift="sub" font-size="13" font-style="normal">y</tspan></text>
   <path d="M172 250 A92 92 0 0 0 169.25 227.69" stroke="#69d9cc" fill="none"/>
   <text x="184" y="241" class="math" style="fill:#69d9cc">θ</text>
   <circle cx="80" cy="250" r="4.5" fill="#eef7f4"/><text x="55" y="274" class="math">P</text>

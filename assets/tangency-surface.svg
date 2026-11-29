@@ -14,12 +14,12 @@
   <path d="M60 112H177" stroke="#506a7d" stroke-dasharray="4 5"/>
   <path d="M60 112 178 100.2" stroke="#9cbfff" stroke-width="2.3" marker-end="url(#blue)"/>
   <path d="M124 112 A64 64 0 0 0 123.68 105.63" stroke="#9cbfff" fill="none"/>
-  <text x="90" y="83" class="math blue">U∞</text><text x="143" y="136" class="math blue">α</text>
+  <text x="90" y="83" class="math blue">U<tspan baseline-shift="sub" font-size="13" font-style="normal">∞</tspan></text><text x="143" y="136" class="math blue">α</text>
   <text x="36" y="44" class="small">来流方向 ≠ 局部翼面方向</text>
   <path d="M140 210 475 126.25" stroke="#69d9cc" stroke-width="1.4" stroke-dasharray="6 6"/>
   <text x="440" y="108" class="sea">局部切线</text>
   <path d="M260 180 420 140" stroke="#69d9cc" stroke-width="3" marker-end="url(#sea)"/>
-  <text x="325" y="137" class="math sea">Vtotal</text>
+  <text x="325" y="137" class="math sea">V<tspan baseline-shift="sub" font-size="13" font-style="normal">total</tspan></text>
   <path d="M260 180 232 68" stroke="#a4bdc8" stroke-width="2" marker-end="url(#muted)"/>
   <text x="202" y="65" class="math">n</text><text x="254" y="77" class="small">局部法线</text>
   <path d="M276 176 272 160 256 164" stroke="#a4bdc8" stroke-width="1.2" fill="none"/>
