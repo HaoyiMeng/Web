@@ -27,9 +27,9 @@ body{background:#0b1017}
 .g-section strong{color:#e8f4f2}
 .g-section a{color:var(--g-sea);text-decoration:underline;text-underline-offset:4px}
 .g-section ul,.g-section ol{padding-left:22px}
-.g-math{margin:22px 0;padding:12px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow-x:auto;color:#eff8f5;line-height:1.8;text-align:center;white-space:nowrap;font:clamp(16px,1.5vw,21px) Georgia,"Cambria Math",serif}
+.g-math{margin:16px 0;padding:20px 18px;border:1px solid #37505c;border-left:3px solid var(--g-sea);border-radius:8px;background:#13222c;overflow-x:auto;color:#eff8f5;line-height:1.8;text-align:center;white-space:nowrap;font:clamp(16px,1.5vw,21px) Georgia,"Cambria Math",serif}
 .g-math small,.g-eq-label{display:block;color:#a3c4c7;font:11px Inter,"Segoe UI",sans-serif;letter-spacing:.08em;text-align:left;margin-bottom:8px}
-.g-math--alt{border:0;background:transparent}
+.g-math--alt{border-left-color:var(--g-gold);background:#201f22}
 .g-inline{font-family:Georgia,"Cambria Math",serif;color:#d8eee8;white-space:nowrap}
 .g-hint{border-left:2px solid #cfac6a;padding:11px 17px;background:#23262a;border-radius:0 8px 8px 0;font-size:13px;line-height:1.9;color:#d2bd95;margin:18px 0}
 .g-two,.g-three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:19px 0}
@@ -123,12 +123,10 @@ body{background:#0b1017}
   .g-chart-region:after{content:"曲线可横向滑动 · 可用下方滑块准确设置观察点";display:block;color:#90aeb6;font-size:10px;margin:6px 0 0}
 }
 
-/* Reading rhythm shared by all study-note articles. Equations stay unboxed. */
+/* Reading rhythm shared by all study-note articles; preserve formula panels. */
 .g-content{max-width:1020px}
 .g-section-head{margin-bottom:26px}
 .g-section p{margin:14px 0}
-.g-section .g-math{border:0;border-radius:0;background:transparent;box-shadow:none;padding:14px 4px}
-.g-section .g-math small,.g-section .g-eq-label{font-size:12px;line-height:1.6}
 .g-figure>.g-draw{max-width:660px;margin-inline:auto!important}
 .g-derivation{margin-top:32px}
 .g-derivation-step{padding:0 0 22px;margin:0 0 25px;border-bottom:1px solid #253a45}
@@ -156,5 +154,4 @@ body{background:#0b1017}
   .g-section p,.g-section li{font-size:16px;line-height:1.9}
   .g-tangency-figure h3{padding:16px 14px 4px;font-size:16px}
   .g-derivation{margin-top:24px}
-  .g-section .g-math{margin:18px 0;padding:12px 2px}
 }
