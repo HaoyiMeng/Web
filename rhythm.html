@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0e1116" />
+<meta name="description" content="随机节奏训练：八分与十六分混合节奏、双小节切换、可视化踩拍和节拍器。" />
+<title>随机节奏训练 | Rhythm Trainer — Haoyi Studio</title>
+<link rel="canonical" href="https://haoyistudio.com/rhythm.html" />
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<link rel="stylesheet" href="./assets/sections.css" />
+<link rel="stylesheet" href="./assets/rhythm.css" />
+<script type="module" src="./js/navigation.mjs"></script>
+<script type="module" src="./js/site.mjs"></script>
+<script type="module" src="./js/rhythm.mjs"></script>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-header" id="top">
+<a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a>
+<button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开导航菜单"><span></span><span></span><span></span></button>
+<nav class="nav" id="primary-nav" aria-label="主要导航"><a class="nav-direct" href="./physics.html">Physics Lab</a><a class="nav-direct" href="./music.html" aria-current="page">Music Lab</a><a class="nav-direct" href="./library.html">Library</a><a class="nav-direct" href="./focus.html">Focus Mode</a></nav>
+<span class="nav-pill"><span class="live-dot"></span>Independent learning space</span>
+</header>
+<main class="page-main" id="main-content">
+<section class="page-intro section">
+<nav class="breadcrumbs" aria-label="页面位置"><a href="./index.html">首页</a><span aria-hidden="true">/</span><a href="./music.html">Music Lab</a><span aria-hidden="true">/</span><span aria-current="page">节奏训练</span></nav>
+<div class="overline">MUSIC LAB / RHYTHMIC INDEPENDENCE</div>
+<h1>随机节奏训练 <em>Rhythm Trainer.</em></h1>
+<p>脚保持四分音符，手自由切换节奏。只弹一个音，练习反拍、细分与休止，不再依赖固定的手指运动周期。</p>
+</section>
+<section class="lab-surface rhythm-lab" aria-label="随机节奏生成器">
+<div class="rh-top"><span class="overline">4/4 / RANDOM RHYTHM ENGINE</span><span id="rh-state" role="status">READY</span></div>
+<div class="rh-controls">
+<label>细分 / Subdivision<select id="rh-sub"><option value="2">八分音符 · 1 &amp;</option><option value="4" selected>十六分音符 · 1 e &amp; a</option></select></label>
+<label>小节 / Bars<select id="rh-bars"><option value="1">1 小节</option><option value="2" selected>2 小节</option></select></label>
+<label>每小节拨弦次数 / Hits <output id="rh-density-value" for="rh-density">8</output><input id="rh-density" type="range" min="2" max="16" value="8" /></label>
+<label>速度 / BPM <output id="rh-bpm-value" for="rh-bpm">60</output><input id="rh-bpm" type="range" min="30" max="240" value="60" /></label>
+</div>
+<div class="rh-actions">
+<button id="rh-random" type="button" class="btn btn-primary">⤨ 生成新节奏</button>
+<button id="rh-switch" type="button">稀疏 ↔ 密集</button>
+<button id="rh-offbeat" type="button">正拍 ↔ 反拍</button>
+</div>
+<div class="rh-legend"><span><i class="rh-foot-dot"></i> 脚：每拍踩一次</span><span><i class="rh-hit-dot"></i> 手：拨弦</span><span><i class="rh-rest-dot"></i> 不拨弦</span></div>
+<div id="rh-pattern"></div>
+<div class="rh-player">
+<button class="btn btn-primary" type="button" id="rh-play">▶ Start</button>
+<label class="rh-check"><input type="checkbox" id="rh-reference" checked /> 节奏示范音 / Guide</label>
+<label class="rh-check"><input type="checkbox" id="rh-cursor" checked /> 播放位置 / Cursor</label>
+<span id="rh-count">循环 0</span>
+</div>
+<p class="rh-note">点击任意手部圆点可编辑节奏。Start 后先预备一小节，再循环播放；示范音可以关闭，只保留四分音符节拍器。更改速度、节奏或小节数会停止播放，以便重新起拍。</p>
+</section>
+<section class="rh-practice">
+<div class="overline">PRACTICE ROUTINE</div><h2>怎么练 / How to practice</h2>
+<p>① 60 BPM，只弹 E 空弦或拍桌子。脚始终踩在 1、2、3、4 上。② 先开示范音，熟悉拨弦位置，再关掉示范音独立演奏。③ 连续八轮不丢拍，生成下一组陌生节奏。④ 双小节模式重点练习密度变化，不要在小节交界重新找拍。</p>
+<p>圆点只标记拨弦时刻，不规定音符持续时间。可以另练短音、闷音和延音。浏览器后台或锁屏时会停止练习，请保持页面在前台。</p>
+<a class="text-link" href="./metronome.html">独立节拍器 ↗</a>
+</section>
+</main>
+<footer class="footer"><span>✳ HAOYI STUDIO</span><span>Built out of curiosity. © <span id="current-year">2026</span></span><span>Made to learn, not to impress.</span></footer>
+</div>
+</body></html>
