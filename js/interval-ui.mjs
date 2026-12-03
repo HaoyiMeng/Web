@@ -95,33 +95,52 @@ function answer(choice) {
   $('play-status').textContent = '答案已揭晓。重听巩固，准备好再下一题。';
   renderStats(); refresh();
 }
-// A stable absolute-pitch axis makes equal semitone distances equally tall.
-function renderPitchChart({ notes, semitones, direction }) {
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const node = (tag, attrs, text) => {
-    const el = document.createElementNS(svgNS, tag);
-    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
-    if (text !== undefined) el.textContent = text;
-    return el;
-  };
-  const svg = node('svg', { viewBox: '0 0 400 290', role: 'img', 'aria-labelledby': 'pitch-chart-title pitch-chart-description' });
-  svg.append(node('title', { id: 'pitch-chart-title' }, '两音音高距离 · Pitch distance'));
-  svg.append(node('desc', { id: 'pitch-chart-description' }, `${notes.map(noteName).join(' → ')}，${direction === 'up' ? '上行' : '下行'} ${semitones} 个半音。纵轴每格一个半音，横轴为播放顺序。`));
-  const y = midi => 234 - (midi - 48) * 5.5;
-  for (let midi = 48; midi <= 83; midi++) {
-    svg.append(node('line', { x1: 58, x2: 374, y1: y(midi), y2: y(midi), class: midi % 12 === 0 ? 'ear-grid-octave' : 'ear-grid-semitone' }));
-    if (midi % 12 === 0 || midi === 83) svg.append(node('text', { x: 48, y: y(midi) + 4, 'text-anchor': 'end', class: 'ear-axis-label' }, noteName(midi)));
+// Show the heard pitches and a playable bass mapping only after an answer.
+function bassPositions(notes) {
+  const tuning = [28,33,38,43];
+  let shift = 0;
+  while (Math.max(...notes) - shift > 67) shift += 12;
+  const pitches = notes.map(midi => midi - shift);
+  const positions = midi => tuning.map((open, string) => ({string, fret:midi-open, midi})).filter(p => p.fret >= 0 && p.fret <= 24);
+  let best = null, bestScore = Infinity;
+  for (const a of positions(pitches[0])) for (const b of positions(pitches[1])) {
+    const score = Math.abs(a.fret-b.fret)*3 + Math.abs(a.string-b.string)*2 + Math.max(a.fret,b.fret)*0.12;
+    if (score < bestScore) { best = [a,b]; bestScore = score; }
   }
-  svg.append(node('text', { x: 58, y: 18, class: 'ear-axis-label' }, '音高 ↑ · 每格 1 半音'));
-  svg.append(node('path', { d: `M 120 ${y(notes[0])} L 310 ${y(notes[1])}`, class: 'ear-pitch-line' }));
-  notes.forEach((midi, i) => {
-    const x = i === 0 ? 120 : 310;
-    svg.append(node('circle', { cx: x, cy: y(midi), r: 6, class: 'ear-pitch-point' }));
-    svg.append(node('text', { x, y: y(midi) - 13, 'text-anchor': 'middle', class: 'ear-pitch-name' }, noteName(midi)));
-    svg.append(node('text', { x, y: 257, 'text-anchor': 'middle', class: 'ear-axis-label' }, `第 ${i + 1} 音`));
-  });
-  svg.append(node('text', { x: 215, y: 282, 'text-anchor': 'middle', class: 'ear-pitch-name' }, `${direction === 'up' ? '上行 ↗' : '下行 ↘'} · ${semitones} 个半音`));
-  $('pitch-chart').replaceChildren(svg);
+  if (!best) return null;
+  const low = Math.min(...best.map(p=>p.fret)), high = Math.max(...best.map(p=>p.fret));
+  const count = Math.max(8,high-low+3);
+  const start = Math.max(0,Math.min(low-2,25-count));
+  return {positions:best, shift, start, end:start+count-1};
+}
+function renderPitchChart({notes,semitones,direction}) {
+  const low = Math.min(...notes);
+  const x = step => 25 + step * 25.8;
+  const colors = ['ear-tone-first','ear-tone-second'];
+  const dots = notes.map((midi,i) => {
+    const cx = x(midi-low);
+    return `<circle cx="${cx}" cy="38" r="10" class="${colors[i]} ear-distance-dot"/><text x="${cx}" y="38" class="ear-dot-number">${i+1}</text>`;
+  }).join('');
+  const ticks = Array.from({length:13},(_,i)=>`<line x1="${x(i)}" x2="${x(i)}" y1="53" y2="${i%3===0?64:60}" class="ear-ruler-tick"/><text x="${x(i)}" y="77" class="ear-ruler-number">${i}</text>`).join('');
+  const noteCards = notes.map((midi,i)=>`<div class="ear-tone"><span class="ear-tone-index ${colors[i]}">${i+1}</span><div><span class="ear-tone-caption">第 ${i+1} 音</span><strong>${noteName(midi)}</strong><small>${(440*2**((midi-69)/12)).toFixed(1)} Hz</small></div></div>`);
+  const bass = bassPositions(notes);
+  let fretboard = '';
+  if (bass) {
+    const {positions,shift,start,end} = bass;
+    const columns = end-start+1, left=44, step=298/columns;
+    const fx = fret => left+(fret-start+0.5)*step;
+    const sy = string => 39+(3-string)*25;
+    const fretLabels = Array.from({length:columns},(_,i)=>`<text x="${fx(start+i)}" y="16" class="ear-fret-label">${start+i===0?'0':start+i}</text>`).join('');
+    const fretLines = Array.from({length:columns+1},(_,i)=>`<line x1="${left+i*step}" x2="${left+i*step}" y1="25" y2="128" class="ear-fret-wire${start===0&&i===1?' ear-fret-nut':''}"/>`).join('');
+    const stringLines = ['E','A','D','G'].map((name,i)=>`<text x="30" y="${sy(i)}" class="ear-string-label">${name}</text><line x1="${left}" x2="342" y1="${sy(i)}" y2="${sy(i)}" class="ear-fret-string" stroke-width="${1+(3-i)*0.36}"/>`).join('');
+    const inlays = Array.from({length:columns},(_,i)=>start+i).filter(f=>[3,5,7,9,12,15,17,19,21,24].includes(f)).map(f=>[12,24].includes(f)?`<circle cx="${fx(f)}" cy="63" r="2.5" class="ear-inlay"/><circle cx="${fx(f)}" cy="89" r="2.5" class="ear-inlay"/>`:`<circle cx="${fx(f)}" cy="76" r="2.5" class="ear-inlay"/>`).join('');
+    const [a,b] = positions;
+    const markers = positions.map((p,i)=>`<circle cx="${fx(p.fret)}" cy="${sy(p.string)}" r="10" class="${colors[i]} ear-distance-dot"/><text x="${fx(p.fret)}" y="${sy(p.string)}" class="ear-dot-number">${i+1}</text>`).join('');
+    const legend = positions.map((p,i)=>`<span><i class="ear-tone-index ${colors[i]}">${i+1}</i><strong>${noteName(p.midi)}</strong> · ${['E','A','D','G'][p.string]} 弦 ${p.fret===0?'空弦':p.fret+' 品'}</span>`).join('');
+    const desc = positions.map(p=>`${noteName(p.midi)}，${['E','A','D','G'][p.string]} 弦 ${p.fret} 品`).join('；');
+    fretboard = `<div class="ear-viz-section"><div class="ear-viz-heading"><strong>贝斯指板</strong><span>4 弦 · E1 A1 D2 G2</span></div><svg viewBox="0 0 360 142" role="img" aria-label="${desc}"><rect x="${left}" y="25" width="298" height="103" rx="5" class="ear-fret-background"/>${fretLabels}${fretLines}${inlays}${stringLines}<line x1="${fx(a.fret)}" y1="${sy(a.string)}" x2="${fx(b.fret)}" y2="${sy(b.string)}" class="ear-fret-connection"/>${markers}</svg><div class="ear-fret-legend">${legend}</div><p class="ear-viz-note">${shift?`实际播放音高超出 24 品贝斯音域；两音统一降低 ${shift/12} 个八度展示，音程和方向不变。`:'显示实际播放音高的一组可演奏位置；同一音也可能出现在其他弦上。'}</p></div>`;
+  }
+  $('pitch-chart').innerHTML = `<div class="ear-viz-section"><div class="ear-viz-heading"><strong>音高距离</strong><span>十二平均律 · 1 格 = 1 半音</span></div><div class="ear-tone-row">${noteCards[0]}<div class="ear-tone-distance"><strong>${semitones}</strong><span>半音 · ${direction==='up'?'上行 ↗':'下行 ↘'}</span></div>${noteCards[1]}</div><svg viewBox="0 0 360 88" role="img" aria-label="${notes.map(noteName).join(' → ')}，${direction==='up'?'上行':'下行'} ${semitones} 个半音"><text x="25" y="15" class="ear-ruler-caption">低音</text><text x="335" y="15" text-anchor="end" class="ear-ruler-caption">高音 →</text><line x1="${x(0)}" x2="${x(12)}" y1="38" y2="38" class="ear-ruler-track"/><line x1="${x(0)}" x2="${x(semitones)}" y1="38" y2="38" class="ear-ruler-active"/>${ticks}${dots}</svg><p class="ear-viz-note">数字为相对较低音的半音数；① → ② 为实际播放顺序。</p></div>${fretboard}`;
 }
 function renderStats() {
   $('stat-total').textContent = total;
