@@ -3,6 +3,7 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const RECENT_KEY = 'haoyi-studio-recent-v1';
 const pages = {
+  'intervals.html': { kind: 'music', title: '音程听辨训练', subtitle: 'Interval Ear Trainer · 自选题库练耳', icon: 'M5 18V5l14-2v13M5 8l14-2M2 18h3M16 16h3' },
   'potential-flow.html': { kind: 'physics', title: '势流与流场叠加', subtitle: 'Potential Flow · 圆柱绕流', icon: 'M4 8c5-5 11-5 16 0M4 16c5 5 11 5 16 0' },
   'glauert.html': { kind: 'library', title: 'Glauert 薄翼理论', subtitle: 'Fourier Coefficients · 涡片与环量', icon: 'M2 17c5-8 13-12 20-8M3 19h18M5 13l3-4 3 4' },
   'perturbation.html': { kind: 'physics', title: '薄翼小扰动理论', subtitle: 'Thin Airfoil Theory · 压力与升力', icon: 'M2 15c5-7 10-8 20-3-8 1-14 3-20 3zM2 15h20' },
@@ -70,4 +71,5 @@ if (panel && recent.length) {
     }
   });
 }
+
 

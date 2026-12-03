@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0e13" />
+  <meta name="description" content="随机双音音程听辨训练：12种音程、可选题库、上行与下行、重复播放和歌曲记忆提示。从纯四度、纯五度、纯八度开始练耳。" />
+  <title>音程听辨训练 | Interval Ear Trainer — Haoyi Studio</title>
+  <link rel="canonical" href="https://haoyistudio.com/intervals.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/sections.css" />
+  <link rel="stylesheet" href="./assets/workspace-v3.css" />
+  <link rel="stylesheet" href="./assets/intervals.css" />
+  <script type="module" src="./js/site.mjs"></script>
+  <script type="module" src="./js/interval-ui.mjs"></script>
+</head>
+<body class="workspace-page interval-page">
+<div class="site-shell workspace-shell">
+  <header class="site-header workspace-header"><a class="brand" href="./index.html"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Music Lab</span></header>
+  <main class="workspace-main" id="main-content">
+    <section class="workspace-intro" aria-labelledby="workspace-title">
+      <a class="workspace-back" href="./music.html">← 返回 Music Lab</a>
+      <span class="workspace-kicker">EAR TRAINING / 01</span>
+      <h1 id="workspace-title">听见两个音，<em>认出它们的距离。</em></h1>
+      <p>不需要五线谱。听一听，选一个音程，再用熟悉的旋律记住它。</p>
+    </section>
+    <noscript>请开启 JavaScript，以播放声音并进行音程训练。</noscript>
+    <div class="ear-layout">
+      <section class="ear-practice ear-panel" aria-labelledby="practice-title">
+        <div class="ear-panel-top"><h2 id="practice-title">音程听辨 <span>Interval trainer</span></h2><span id="question-number">准备开始</span></div>
+        <div class="ear-listen" id="listen-area">
+          <div class="ear-pair" aria-hidden="true"><span>♪</span><i></i><span>♪</span></div>
+          <p id="play-status" role="status">点击开始，依次听两个随机音。</p>
+          <div class="ear-actions"><button class="ear-primary" id="next-question" type="button">▶ 开始练习</button><button id="replay" type="button" disabled>↻ 再听一次</button></div>
+        </div>
+        <div class="ear-answer-heading"><h3>它们相隔什么音程？</h3><span>点击即提交</span></div>
+        <div id="answer-grid" class="ear-answer-grid" role="group" aria-label="选择音程答案"></div>
+        <p class="ear-small" id="answer-hint">灰色选项不在本次题库内。</p>
+        <section class="ear-feedback" id="feedback" aria-label="答题反馈" aria-live="polite" hidden>
+          <p class="ear-result" id="result-label"></p>
+          <h3 id="result-name"></h3>
+          <p id="result-notes" class="ear-notes"></p>
+          <div class="ear-song"><span class="ear-eyebrow">旋律记忆 · 上行参考</span><strong id="song-title"></strong><p id="song-cue"></p><button id="reference-play" type="button">♫ 听上行参考音程</button></div>
+          <p class="ear-small" id="direction-note"></p>
+        </section>
+        <div class="ear-stats" aria-label="本轮成绩"><span>已答 <strong id="stat-total">0</strong></span><span>正确率 <strong id="stat-rate">—</strong></span><span>连续答对 <strong id="stat-streak">0</strong></span><button id="reset-score" type="button">重置成绩</button></div>
+      </section>
+      <aside class="ear-panel ear-settings" aria-labelledby="settings-title">
+        <span class="ear-eyebrow">YOUR PRACTICE</span><h2 id="settings-title">今天，听哪些？</h2><p class="ear-small">勾选想练的音程。每题随机起音，选中的音程等概率出现。</p>
+        <div class="ear-presets" role="group" aria-label="题库快捷选择"><button id="preset-basic" type="button">纯四 · 纯五 · 纯八</button><button id="preset-all" type="button">全选</button><button id="preset-none" type="button">清空</button></div>
+        <fieldset class="ear-pool"><legend class="ear-sr-only">出题音程</legend><div id="pool-grid"></div></fieldset>
+        <p id="pool-status" class="ear-small" role="status"></p>
+        <div class="ear-option"><label for="direction">播放方向</label><select id="direction"><option value="mixed">随机上行 / 下行</option><option value="up">只听上行 ↗</option><option value="down">只听下行 ↘</option></select></div>
+        <div class="ear-option"><label for="gap">两音间隔</label><select id="gap"><option value="0.25">标准 · 0.25 秒</option><option value="0.65">慢一点 · 0.65 秒</option><option value="0.05">紧凑 · 0.05 秒</option></select></div>
+        <div class="ear-option"><label for="volume">音量 <output id="volume-value" for="volume">35%</output></label><input id="volume" type="range" min="0" max="100" value="35" /></div>
+        <p class="ear-small">更换题库或方向会结束当前题；成绩保留。练习设置会记在此浏览器中。</p>
+      </aside>
+    </div>
+    <details class="ear-guide"><summary>怎么练？为什么是 12 个按钮？</summary><p>先用三种音程练习：纯四度 5 个半音、纯五度 7 个半音、纯八度 12 个半音。熟悉后再逐渐加入其他选项。可以重复听，也可以跟着哼出两个音。</p><p>本工具训练十二平均律中 1–12 个半音的距离，不含同度。增四度与减五度声音相同，合为三全音；其余等音拼写也按常见音程名称归类。题目音域为 C3–C5，反馈用 CDEFGAB 音名与八度编号表示实际声音。</p><p>歌曲是帮助回忆的线索，提示均为上行参考；下行题不能直接套用上行旋律。参考播放只演示移调后的两个音，不播放整首歌。歌曲线索参考 <a href="https://www.earmaster.com/products/free-tools/interval-song-chart-generator.html" target="_blank" rel="noopener noreferrer">EarMaster 音程歌曲表 ↗</a>。</p><p>声音在浏览器中合成，无需麦克风。手机请调高媒体音量并保持页面在前台。</p></details>
+    <div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>One interval at a time.</span></div>
+  </main>
+  <footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+</div>
+</body>
+</html>
