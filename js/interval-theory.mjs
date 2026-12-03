@@ -14,17 +14,21 @@ export const INTERVALS = [
   [12, '纯八度', 'P8', '《Over the Rainbow》', '主唱旋律开头两个音，相同音名相隔一个八度。'],
 ].map(([semitones, name, short, song, cue]) => ({ semitones, name, short, song, cue }));
 
-export const DEFAULT_POOL = [5, 7, 12];
+export const DEFAULT_POOL = INTERVALS.map(item => item.semitones);
+export const START_NOTES = Array.from({ length: 12 }, (_, i) => 60 + i);
 export function validPool(values) {
   return [...new Set(Array.isArray(values) ? values : [])].filter(n => Number.isInteger(n) && n >= 1 && n <= 12).sort((a,b) => a-b);
 }
-export function makeQuestion(pool, direction = 'mixed', random = Math.random) {
+export function makeQuestion(pool, direction = 'mixed', random = Math.random, startNote = null) {
   const allowed = validPool(pool);
   if (!allowed.length) throw new RangeError('Choose at least one interval');
   const pick = count => Math.min(count - 1, Math.floor(Math.max(0, random()) * count));
   const semitones = allowed[pick(allowed.length)];
   const descending = direction === 'down' || (direction !== 'up' && pick(2) === 1);
-  // Both notes fit C3–C5, with a new chromatic starting pitch each time.
+  if (START_NOTES.includes(startNote)) {
+    return { semitones, notes: [startNote, startNote + (descending ? -semitones : semitones)], direction: descending ? 'down' : 'up' };
+  }
+  // Random mode keeps both notes within C3–C5.
   const low = 48 + pick(25 - semitones);
   return { semitones, notes: descending ? [low + semitones, low] : [low, low + semitones], direction: descending ? 'down' : 'up' };
 }

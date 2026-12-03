@@ -41,6 +41,10 @@ jobs:
             command: |
               node tests/perturbation.test.mjs
               node tests/perturbation-ui.test.mjs
+          - suite: intervals
+            command: |
+              node tests/intervals.test.mjs
+              node tests/interval-ui.test.mjs
           - suite: bass
             command: |
               node tests/bass-theory.test.mjs
