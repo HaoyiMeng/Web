@@ -45,6 +45,8 @@ jobs:
             command: |
               node tests/intervals.test.mjs
               node tests/interval-ui.test.mjs
+              node tests/interval-compare.test.mjs
+              node tests/interval-compare-ui.test.mjs
           - suite: bass
             command: |
               node tests/bass-theory.test.mjs

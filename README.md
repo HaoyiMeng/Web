@@ -104,3 +104,12 @@ Focus history and tasks, as well as metronome preferences, are saved in the brow
 The repository remains under the owner's GitHub account. Never commit passwords, API keys, or private documents. Cloudflare Pages can redeploy automatically when new commits are pushed to `main`.
 
 
+
+
+## Interval comparison trainer
+
+`interval-compare.html` is a separate Music Lab exercise. It imports the existing `interval-audio.mjs` and interval names without changing the identification trainer. Each question plays two sequential note pairs (A, then B) with a 600 ms group pause. Replay A, B or the whole question replaces any active playback; next, settings, reset, page hide and backgrounding cancel active and queued notes.
+
+Defaults: ascending, shared random starting pitch C3–B3, 1–12 semitone intervals, minimum unequal difference 1, equality off. Starting-pitch bounds apply only to the first note. Independent roots, descending/mixed direction, interval bounds and minimum unequal difference are configurable. When equality is enabled, available answer categories are sampled equally; pairs inside a category are uniform. Impossible configurations disable starting. Settings use a separate browser storage key; scores are session-only. Accuracy and current streak are shown without a streak target. Skipped questions do not count.
+
+Validation: `node tests/interval-compare.test.mjs` and `node tests/interval-compare-ui.test.mjs`, also included in the existing intervals CI suite. Publish through the existing Cloudflare Pages integration by updating `main`; no build step or new service is needed.

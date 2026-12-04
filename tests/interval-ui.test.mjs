@@ -13,7 +13,7 @@ class Element extends EventTarget {
 const html=readFileSync(new URL('../intervals.html',import.meta.url),'utf8');
 const elements=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(([,id])=>[id,new Element()]));
 elements.feedback.hidden=true;
-const document=new EventTarget();document.hidden=false;
+const document=new EventTarget();document.hidden=false;document.head=new Element();
 document.getElementById=id=>{assert(elements[id],`Unknown element ${id}`);return elements[id];};
 document.createElement=()=>new Element();document.createElementNS=()=>new Element();document.createTextNode=text=>text;
 globalThis.document=document;globalThis.window=new EventTarget();
@@ -41,8 +41,9 @@ elements.replay.click();await settle();assert.deepEqual(played.slice(-2),pair);
 answers[distance-1].click();assert.equal(elements['stat-total'].textContent,1);assert.equal(elements['stat-rate'].textContent,'100%');
 assert.equal(elements.feedback.hidden,false);assert.equal(elements.feedback.dataset.correct,'true');
 answers[distance-1].dispatchEvent(new Event('click'));assert.equal(elements['stat-total'].textContent,1);
-assert.equal(elements['pitch-chart'].children.length,1);
-assert(elements['pitch-chart'].children[0].children[1].textContent.includes(`${distance} 个半音`));
+assert(elements['pitch-chart'].innerHTML.includes(`${distance} 个半音`));
+assert(elements['pitch-chart'].innerHTML.includes('ear-ruler-active'));
+assert.equal(document.head.children[0].id,'ear-feedback-renderer-v2');
 elements['reference-play'].click();await settle();assert(played.at(-1).hz>played.at(-2).hz);
 elements['next-question'].click();assert.equal(elements['pitch-chart'].children.length,0);await settle();
 const n=Math.abs(Math.round(12*Math.log2(played.at(-1).hz/played.at(-2).hz)));
@@ -70,10 +71,10 @@ for (const start of [60, 66, 71]) {
     assert.equal(midi(played.at(-2).hz),start);
     assert.equal(midi(played.at(-1).hz),start+(direction==='up'?12:-12));
     answers[11].click();
-    const svg=elements['pitch-chart'].children[0];
-    const points=svg.children.filter(el=>el.attributes.r===6);
-    assert.equal(Math.abs(points[1].attributes.cy-points[0].attributes.cy),66);
-    assert(svg.children[1].textContent.includes(direction==='up'?'上行':'下行'));
+    const markup=elements['pitch-chart'].innerHTML;
+    assert(markup.includes(`${direction==='up'?'上行':'下行'} 12 个半音`));
+    assert(markup.includes('ear-ruler-active'));
+    assert(markup.includes('ear-fret-background'));
   }
 }
 assert.equal(JSON.parse(storage.get('haoyi-interval-trainer-v1')).startNote,'71');

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0e13" />
+  <meta name="description" content="随机双音音程听辨训练：12种音程、可选题库、上行与下行、重复播放和歌曲记忆提示。随机或固定起始音，答题后直观看见音高距离。" />
+  <title>音程大小比较 | Interval Comparison — Haoyi Studio</title>
+  <link rel="canonical" href="https://haoyistudio.com/interval-compare.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/sections.css" />
+  <link rel="stylesheet" href="./assets/workspace-v3.css" />
+  <link rel="stylesheet" href="./assets/intervals.css" />
+  <link rel="stylesheet" href="./assets/interval-feedback-v2.css" />
+  <script type="module" src="./js/site.mjs"></script>
+  <script type="module" src="./js/interval-compare-ui.mjs?v=20261203-2"></script>
+<link rel="stylesheet" href="./assets/interval-compare.css" />
+</head>
+<body class="workspace-page interval-page compare-page">
+<div class="site-shell workspace-shell">
+<header class="site-header workspace-header"><a class="brand" href="./index.html"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Music Lab</span></header>
+<main class="workspace-main" id="main-content">
+<section class="workspace-intro" aria-labelledby="workspace-title">
+<a class="workspace-back" href="./music.html">← 返回 Music Lab</a><span class="workspace-kicker">EAR TRAINING / 02</span>
+<h1 id="workspace-title">两段距离，<em>哪一段更远？</em></h1>
+<p>先听 A，再听 B。比较每组两个音之间的距离，不用先认出音程名称。</p></section>
+<noscript>请开启 JavaScript，以播放声音并进行音程比较。</noscript>
+<div class="ear-layout">
+<section class="ear-practice ear-panel" aria-labelledby="practice-title">
+<div class="ear-panel-top"><h2 id="practice-title">音程大小比较 <span>Compare intervals</span></h2><span id="question-number">准备开始</span></div>
+<div class="ear-listen" id="listen-area"><div class="compare-pairs" aria-hidden="true"><div><b>A</b><span>♪ → ♪</span></div><i>vs</i><div><b>B</b><span>♪ → ♪</span></div></div>
+<p id="play-status" role="status">点击开始，依次听 A、B 两组音。</p>
+<div class="ear-actions"><button class="ear-primary" id="next-question" type="button">▶ 开始练习</button><button id="replay" type="button" disabled>↻ 重听整题</button></div>
+<div class="ear-actions compare-replay"><button id="replay-a" type="button" disabled>重听 A</button><button id="replay-b" type="button" disabled>重听 B</button><button id="stop-play" type="button" disabled>停止播放</button></div></div>
+<div class="ear-answer-heading"><h3>哪组音程更大？</h3><span>听完 A、B 后选择</span></div>
+<div class="ear-answer-grid compare-answers" role="group" aria-label="比较音程大小"><button id="answer-a" type="button" disabled>A 更大</button><button id="answer-b" type="button" disabled>B 更大</button><button id="answer-equal" type="button" disabled hidden>相等</button></div>
+<p class="ear-small">“更大”指两音相距更远。可以反复听；下一题会停止当前播放，未答题不计分。</p>
+<section class="ear-feedback" id="feedback" aria-label="答题反馈" aria-live="polite" hidden><p class="ear-result" id="result-label"></p><h3 id="result-name"></h3><p class="ear-notes" id="result-a"></p><p class="ear-notes" id="result-b"></p></section>
+<div class="ear-stats" aria-label="本轮成绩"><span>已答 <strong id="stat-total">0</strong></span><span>正确率 <strong id="stat-rate">—</strong></span><span>连续答对 <strong id="stat-streak">0</strong></span><button id="reset-score" type="button">重置本轮</button></div>
+</section>
+<aside class="ear-panel ear-settings" aria-labelledby="settings-title"><span class="ear-eyebrow">YOUR PRACTICE</span><h2 id="settings-title">先比较，再命名。</h2><p class="ear-small">先用相同起音熟悉距离，再切换独立起音，练习忽略整体音高。</p>
+<div class="ear-option"><label for="roots">两组起始音</label><select id="roots"><option value="same">同起始音 · 每题随机</option><option value="independent">独立随机起始音</option></select></div>
+<div class="compare-range"><div class="ear-option"><label for="startMin">最低起始音</label><select id="startMin"></select></div><div class="ear-option"><label for="startMax">最高起始音</label><select id="startMax"></select></div></div><p class="ear-small">默认 C3–B3，只限制每组第一个音；第二音可超出此范围。</p>
+<div class="compare-range"><div class="ear-option"><label for="min">最小音程</label><select id="min"></select></div><div class="ear-option"><label for="max">最大音程</label><select id="max"></select></div></div>
+<div class="ear-option"><label for="difference">两音程最小差值</label><select id="difference"><option value="1">1 半音</option><option value="2">2 半音</option><option value="3">3 半音</option><option value="4">4 半音</option><option value="5">5 半音</option><option value="6">6 半音</option><option value="7">7 半音</option><option value="8">8 半音</option><option value="9">9 半音</option><option value="10">10 半音</option><option value="11">11 半音</option></select></div>
+<div class="ear-option"><label class="compare-check" for="equal"><input id="equal" type="checkbox" />加入相等题</label><p class="ear-small">开启后，“A 更大 / B 更大 / 相等”在可出题时等概率出现。相等题不受最小差值限制。</p></div>
+<p class="ear-small" id="pool-status" role="status"></p>
+<div class="ear-option"><label for="direction">播放方向</label><select id="direction"><option value="up">上行 ↗</option><option value="down">下行 ↘</option><option value="mixed">随机上行 / 下行</option></select><p class="ear-small">同一题两组方向一致，只比较距离。</p></div>
+<div class="ear-option"><label for="volume">音量 <output id="volume-value" for="volume">35%</output></label><input id="volume" type="range" min="0" max="100" value="35" /></div>
+<p class="ear-small">更换出题设置会结束当前题，成绩保留。设置仅保存在此浏览器；重置本轮会清零成绩。</p></aside></div>
+<details class="ear-guide"><summary>怎么练？</summary><p>先从同起始音、较大的半音差开始。听 A、B 各自的两个音，比较它们的距离；不要只比较两组的最高音。熟悉后减小差值，再切换独立随机起音。</p><p>本工具比较十二平均律中 1–12 半音的距离，不含同度。反馈按常见音程名称归类；增四度与减五度同为 6 半音，合并显示。音名表示实际音高，不代表唯一的乐谱拼写。相等指半音距离相同，即使两组起音不同。</p><p>声音沿用音程听辨的浏览器合成音色，无需麦克风。切换题目、设置或离开页面会停止播放。手机请调高媒体音量并保持页面在前台。</p></details>
+<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>One comparison at a time.</span></div>
+</main><footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer></div></body></html>
