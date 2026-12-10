@@ -4,6 +4,8 @@ import {navierStokesFormula} from './formulas-navier-stokes.mjs';
 import {vectorToolsFormula} from './formulas-vector.mjs';
 import {theoremFormulas} from './formulas-theorems.mjs';
 
+import {texEquation as T} from './formula-math.mjs';
+const R=String.raw;
 import {glauertFormula} from './formulas-glauert.mjs';
 import {thinAirfoilFormula} from './formulas-thin-airfoil.mjs';
 
@@ -84,6 +86,50 @@ const coreFormulas=[
 
 ];
 
+
+const glauertIntegralFormula = {
+  id:'glauert-integral',group:'theorems',name:'Glauert 积分',italian:'Integrale di Glauert',symbol:'Gₙ',category:'奇异积分 · Fourier 展开',
+  summary:'从柯西主值、初值与三角递推推导 Gₙ，并连接三维升力线理论。',
+  question:'为什么 Fourier 环量展开代入下洗积分后，可以直接得到诱导迎角？',
+  equations:[
+    T('Glauert 积分通式','Gₙ = π sin(nθ)/sinθ',R`G_n(\theta)=\operatorname{PV}\!\int_0^\pi\frac{\cos(n\theta')}{\cos\theta'-\cos\theta}\,\mathrm{d}\theta'=\pi\frac{\sin(n\theta)}{\sin\theta}`),
+  ],
+  terms:[['θ','固定观察点的映射坐标，0 < θ < π。'],['θ′','积分变量，遍历整个区间。'],['n','非负整数，Fourier 阶数。'],['PV','柯西主值：在奇点两侧对称排除小区间后取极限。']],
+  steps:[
+    {title:'先求 G₀：处理奇点',text:'令 t = tan(θ′/2)，a = tan(θ/2) > 0。原积分变为有一个简单极点的有理函数积分。对数原函数在 0 与无穷远均为零，奇点两侧的对数发散在主值极限中抵消。',equations:[
+      T('半角代换','G₀ = (1+a²) PV∫₀∞ dt/(a²−t²)',R`G_0=(1+a^2)\operatorname{PV}\!\int_0^\infty\frac{\mathrm{d}t}{a^2-t^2}`),
+      T('原函数与结果','G₀ = 0',R`\int\frac{\mathrm{d}t}{a^2-t^2}=\frac{1}{2a}\ln\left|\frac{a+t}{a-t}\right|,\qquad G_0=0`),
+    ]},
+    {title:'求 G₁：分子加减 cosθ',text:'拆成常数 1 与 G₀ 的倍数，因此只剩区间长度 π。',equations:[
+      T('第一阶','G₁ = π + cosθ G₀ = π',R`G_1=\int_0^\pi 1\,\mathrm{d}\theta'+\cos\theta\,G_0=\pi`),
+    ]},
+    {title:'建立递推关系',text:'使用余弦加法公式，将 cosθ′ 写成 (cosθ′−cosθ)+cosθ。第一部分约去分母，剩下的 cos(nθ′) 在 0 到 π 上积分为零（n ≥ 1）。',equations:[
+      T('三角递推','cos((n+1)θ′) = 2cosθ′cos(nθ′)−cos((n−1)θ′)',R`\cos((n+1)\theta')=2\cos\theta'\cos(n\theta')-\cos((n-1)\theta')`),
+      T('积分递推','Gₙ₊₁ = 2cosθ Gₙ − Gₙ₋₁',R`G_{n+1}=2\underbrace{\int_0^\pi\cos(n\theta')\,\mathrm{d}\theta'}_{0}+2\cos\theta\,G_n-G_{n-1}`),
+    ]},
+    {title:'由初值和递推得到通项',text:'sin(nθ) 满足同样的递推关系；乘以 π/sinθ 后，n = 0 和 n = 1 的初值也完全一致，因此由归纳法得到通项。',equations:[
+      T('正弦递推','sin((n+1)θ) = 2cosθ sin(nθ) − sin((n−1)θ)',R`\sin((n+1)\theta)=2\cos\theta\sin(n\theta)-\sin((n-1)\theta)`),
+      T('通项','Gₙ = π sin(nθ)/sinθ',R`G_n=\pi\frac{\sin(n\theta)}{\sin\theta}`),
+    ]},
+    {title:'应用到三维升力线：从环量到诱导迎角',text:'采用课堂约定 y = (b/2)cosθ，b 为全翼展。正弦展开自动满足翼尖环量为零，2V∞b 用于无量纲化。对环量微分后代入尾迹自由涡的诱导积分；交换积分上下限使分母符号反转。',equations:[
+      T('环量展开','Γ = 2V∞b Σ Aₙ sin(nθ)',R`\Gamma(\theta)=2V_\infty b\sum_{n=1}^\infty A_n\sin(n\theta)`),
+      T('环量微分','dΓ = 2V∞b Σ nAₙ cos(nθ′)dθ′',R`\mathrm{d}\Gamma(\theta')=2V_\infty b\sum_{n=1}^\infty nA_n\cos(n\theta')\,\mathrm{d}\theta'`),
+      T('诱导迎角积分','αᵢ = (1/4πV∞) PV∫ dΓ(y′)/(y−y′)',R`\alpha_i(y)=\frac{1}{4\pi V_\infty}\operatorname{PV}\!\int_{-b/2}^{b/2}\frac{\mathrm{d}\Gamma(y')}{y-y'}`),
+      T('代入坐标变换与 Gₙ','αᵢ = (1/π) Σ nAₙGₙ',R`\alpha_i(\theta)=\frac{1}{\pi}\sum_{n=1}^\infty nA_n\underbrace{\operatorname{PV}\!\int_0^\pi\frac{\cos(n\theta')}{\cos\theta'-\cos\theta}\,\mathrm{d}\theta'}_{G_n}`),
+      T('一般诱导迎角','αᵢ = Σ nAₙ sin(nθ)/sinθ',R`\alpha_i(\theta)=\sum_{n=1}^\infty nA_n\frac{\sin(n\theta)}{\sin\theta}`),
+    ]},
+  ],
+  meaning:['Gₙ 是纯数学积分恒等式，不是空气动力学定律。它把每一阶环量分量对应的奇异积分化成显式函数。','三维升力线的 Γ 是展向环量（m²/s），不同于二维薄翼的弦向涡片强度 γ（m/s）；两者的 Fourier 系数不可混用。'],
+  example:{title:'前几阶与椭圆分布校验',text:'只有 A₁ 非零时，环量呈椭圆分布，诱导迎角沿翼展为常数 A₁。',equations:[
+    T('前几阶','G₀=0，G₁=π，G₂=2πcosθ，G₃=π(4cos²θ−1)',R`\begin{aligned}G_0&=0,\quad G_1=\pi,\\G_2&=2\pi\cos\theta,\\G_3&=\pi(4\cos^2\theta-1).\end{aligned}`),
+    T('椭圆分布','αᵢ = A₁',R`\Gamma=2V_\infty b A_1\sin\theta\quad\Rightarrow\quad\alpha_i=A_1`),
+  ]},
+  conditions:['积分恒等式适用于 0 < θ < π；翼尖不能直接代入奇异积分，须另行考察极限。','积分必须取柯西主值，不能当作普通反常积分。','升力线应用采用经典小迎角、直尾迹模型；无限级数逐项运算要求足够的收敛性。'],
+  related:['glauert','thin-airfoil'],
+  sources:[{title:'学习笔记：升力线理论',url:'./lifting-line-theory.html'},{title:'学习笔记：Glauert 薄翼理论',url:'./glauert.html'}],
+  sourceNote:'积分定义与升力线应用沿用课堂笔记；G₀ 的半角代换和递推证明为补充数学推导。',
+};
+
 export const formulaGroups = [
   {id:'operations',label:'基础运算规则',description:'按 nabla 算子整理定义、输入输出和乘积规则。'},
   {id:'theorems',label:'积分与输运定理',description:'连接局部与整体，以及物质系统与控制体。'},
@@ -96,9 +142,10 @@ export const formulas = [
   ...energyFormulas.filter(item=>item.id!=='entropy'),
   navierStokesFormula,
   thinAirfoilFormula,
-  glauertFormula,
+  {...glauertFormula,related:[...glauertFormula.related,'glauert-integral']},
   ...energyFormulas.filter(item=>item.id==='entropy'),
   vectorToolsFormula,
   ...theoremFormulas,
+  glauertIntegralFormula,
 ].map(item=>({...item,group:item.group || (item.id==='vector-tools'?'operations':item.id==='navier-stokes'?'models':theoremFormulas.some(theorem=>theorem.id===item.id)?'theorems':'balance')}));
 
