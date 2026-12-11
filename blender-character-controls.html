@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<meta name="description" content="Blender 4.5 角色摆姿势操作笔记：区分 R 轴心与中键视图中心，理解 FK/IK、骨骼集合、嘴型与注视、相机灯光，回顾 ROSE 模型的实际排查过程。">
+<title>Blender 角色控制与视图操作笔记 | Haoyi Studio</title>
+<link rel="canonical" href="https://haoyistudio.com/blender-character-controls.html">
+<meta property="og:title" content="Blender 角色控制与视图操作笔记 | Haoyi Studio">
+<meta property="og:description" content="从关节摆姿势到相机取景，把旋转中心、FK/IK、骨骼显示和渲染排查分别弄清楚。">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/blender-notes.css">
+<script type="module" src="./js/site.mjs"></script>
+<script type="module" src="./js/blender-notes.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="studio-header" id="top">
+  <a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a>
+  <nav aria-label="页面位置"><a href="./library.html">学习资料库</a><span>/</span><a href="./study-notes.html">学习笔记</a></nav>
+</header>
+<main id="main-content" class="notes-page">
+<section class="hero" aria-labelledby="page-title">
+  <div><p class="eyebrow">CREATIVE TOOLS / BLENDER 4.5</p><h1 id="page-title">角色控制，<br>从摆姿势到取景。</h1><p class="lead">从一次 ROSE 模型的实际操作回顾出发，弄清楚“谁在动、绕哪里动、为什么没反应”。需要时直接查步骤，想理解时再看原理。</p><div class="meta"><span>Windows · 默认 Blender 键位</span><span>2026-12-11 整理</span><span>含模型专用名称</span></div></div>
+  <aside class="hero-note"><span class="eyebrow">先分清三个动作</span><p><kbd>R</kbd><strong>摆动角色</strong><small>变换轴心点决定绕哪里转</small></p><p><span class="key">中键</span><strong>绕角色观察</strong><small>视图兴趣点决定绕哪里看</small></p><p><span class="key">Camera</span><strong>安排最终镜头</strong><small>活动相机决定最终渲染画面</small></p></aside>
+</section>
+<div class="reading-layout">
+<aside class="toc" aria-label="章节目录"><strong>按任务查阅</strong><a href="#start">先恢复顺手的操作</a><a href="#journey">这次经历了什么</a><a href="#pivot">R 的中心与旋转轴</a><a href="#orbit">中键与视图中心</a><a href="#rig">FK、IK 与骨骼名字</a><a href="#face">嘴型与双眼注视</a><a href="#collections">让骨架显示清爽</a><a href="#camera">相机、画幅与广角</a><a href="#lights">灯光与操纵器</a><a href="#render">噪点与三角阴影</a><a href="#diagnose">没反应时怎么查</a><a href="#practice">练习与快捷键速查</a><a href="#references">原始资料</a></aside>
+<div class="content">
+<section id="start" class="chapter">
+<p class="eyebrow">START HERE</p><h2>先确认模式、选中项和鼠标位置</h2>
+<p>快捷键作用于<strong>鼠标所在的编辑器</strong>。在时间轴上按键，与在人物所在的三维视图内按键，结果可能不同。右侧显示过某根骨骼的名字，也不代表当前真的选中了它。</p>
+<ol class="steps"><li>鼠标移到三维视图；若正处于一次未完成的移动或旋转，先按 <kbd>Esc</kbd> 取消。</li><li>摆身体时选 <code>ROSE_high_arm</code>，切到 <strong>Pose Mode／姿态模式</strong>。移动相机、灯光或整个人物物体时用 <strong>Object Mode／物体模式</strong>。<strong>Edit Mode／编辑模式</strong>用于修改基础网格或骨架结构。</li><li>只选需要操作的一根控制骨，核对左上角显示的名称。普通手臂关节先用 <kbd>R</kbd>；脚部 IK 用 <kbd>G</kbd>。</li><li>摆关节先把顶栏 <strong>Pivot Point／变换轴心点</strong>设为 <strong>Median Point／质心点</strong>，暂时关闭磁铁吸附。</li><li>视图迷路时，选目标后用<strong>小键盘句号</strong>聚焦。若已固定视图目标，先在 <kbd>N</kbd> → View → View Lock 清除锁定目标，再聚焦局部。</li></ol>
+<div class="callout"><strong>一次只改一件事。</strong>关节不动时，先查模式、选择和约束；中键转得奇怪时，查视图中心；渲染有黑斑时，查灯光、表面与引擎。这样容易判断是哪一步生效。</div>
+</section>
+
+<section id="journey" class="chapter">
+<p class="eyebrow">SESSION REVIEW</p><h2>从模型资源，到一个能顺手摆姿势的工程</h2>
+<ol class="timeline">
+<li><strong>先确认来源和用途。</strong>最初想收集 Roselia、RAS 等角色。核对条款后，友希那与六花的部分同人包只保留原始 PMX，没有转换成 Blender 可用包。官方「夢ノ結唱」五个衍生角色完成了八份独立 .blend，并检查了重新打开及贴图打包。<strong>ROSE 是官方衍生角色，并非友希那本人；免费配布也不等于开源。</strong>模型使用、转换与再分发分别看原作者条款。本页只整理操作知识，不提供模型文件。</li>
+<li><strong>青色、黄色大色块来自辅助物。</strong>最初以为模型导入坏了，实际是 MMD 碰撞体、关节辅助对象挡住了人物。隐藏辅助对象后，人物表面恢复可见。</li>
+<li><strong>手臂、嘴巴、眼睛使用不同入口。</strong>手臂在姿态模式转骨骼，嘴型在网格的 Shape Keys 调值；这份 ROSE 的共同注视方向用头顶上方的 <code>両目</code> 控制骨。</li>
+<li><strong>抬腿需要找对 IK 控制器。</strong>普通腿骨的位置锁定本来就是绑定的一部分。拖脚应选 <code>左足ＩＫ</code>，而非小腿、脚踝或脚尖 IK。前面将它解释为修改旋转中心，偏离了这个操作目标，后来通过实际检查纠正。</li>
+<li><strong>取景参数散落在不同位置。</strong>相机位置、镜头、输出画幅、视窗线框大小分别有自己的设置。正交相机用 Orthographic Scale；透视相机才有焦距和近大远小。</li>
+<li><strong>噪点和三角黑斑分开查。</strong>提高采样、开启降噪用于随机噪点；鼻部固定三角阴影转向排查表面自阴影、法线与低模几何。<strong>鼻部问题没有确认彻底解决。</strong></li>
+<li><strong>最后整理控制与视图。</strong>指尖末端骨没有皮肤权重，换成真正的 <code>右中指２</code> 后旋转测试有效。隐藏了 847 个可见物理辅助对象，建立了含 62 根常用骨骼的显示集合，关闭视口细分。最初只把视图重新居中，随后中心再次偏移，最终改为锁定躯干并测试旋转、缩放、换选骨骼。</li>
+</ol>
+<p class="fine">操作检查使用 Blender 4.5.0。骨骼姿势和相机参数与修复前备份做过比对；本次降低了视口负担，但没有测量帧率，不能据此断言所有卡顿已经消失。</p>
+</section>
+
+<section id="pivot" class="chapter">
+<p class="eyebrow">TRANSFORM</p><h2>R：旋转中心和旋转轴是两件事</h2>
+<p><strong>中心回答“绕哪一个点”，轴回答“沿哪个方向转”。</strong>例如肘部是中心，前臂可以绕穿过肘部的不同轴弯曲或扭转。单选一根普通姿态骨、使用默认轴心时，旋转中心通常在骨骼根部；最终姿势还会受父子关系和约束影响。</p>
+<div class="table-scroll"><table><caption>轴心点菜单：普通键盘句号 <kbd>.</kbd></caption><thead><tr><th>选项</th><th>作用与适用场景</th></tr></thead><tbody><tr><td>Median Point／质心点</td><td>以所选元素的中心处理变换。单根普通姿态骨从关节处旋转；日常摆姿势先用它。</td></tr><tr><td>3D Cursor／3D 游标</td><td>以红白游标的位置为中心。例如让相机绕人物腰部转一圈。操作完成可切回质心点。</td></tr><tr><td>Individual Origins／各自的原点</td><td>多个独立物体各绕自身原点。多根姿态骨还受骨骼层级和约束影响，行为需要实际检查。</td></tr></tbody></table></div>
+<p>物体的<strong>原点</strong>、场景<strong>世界原点</strong>、<strong>3D 游标</strong>和<strong>鼠标指针</strong>是不同的东西。<kbd>Shift</kbd> + <kbd>S</kbd> → <strong>Cursor to Selected</strong> 只把游标移到选中项，随后还要选“3D Cursor”轴心才会用它做 R 旋转。<strong>Cursor to Grid</strong> 是把游标吸附到网格。</p>
+<div class="table-scroll"><table><caption>顶栏为 Global 时，下面按键依次输入</caption><thead><tr><th>输入</th><th>结果</th></tr></thead><tbody><tr><td><kbd>R</kbd></td><td>开始旋转；再按一次 R 进入轨迹球旋转。</td></tr><tr><td><kbd>R</kbd> <kbd>X</kbd></td><td>绕世界 X 轴。</td></tr><tr><td><kbd>R</kbd> <kbd>X</kbd> <kbd>X</kbd></td><td>绕所选骨骼／物体自身的局部 X 轴。</td></tr><tr><td><kbd>R</kbd> <kbd>Y</kbd> <kbd>Y</kbd></td><td>骨骼局部 Y 轴沿骨头长度，常表现为扭转。</td></tr><tr><td><kbd>G</kbd> <kbd>Z</kbd></td><td>沿世界 Z 轴移动。G 本身没有“绕中心转”的含义。</td></tr></tbody></table></div>
+<p>输入角度后回车可精确旋转，例如 <kbd>R</kbd> <kbd>X</kbd> <kbd>X</kbd> <kbd>1</kbd> <kbd>5</kbd> <kbd>Enter</kbd>。这只是局部 X 转 15°的例子，不代表所有关节都应绕 X 弯曲。</p>
+
+<figure class="demo" aria-labelledby="demo-title"><figcaption id="demo-title"><strong>动手比较：摆关节，与绕人观察</strong><span>简化示意，未模拟真实骨架约束。</span></figcaption><div class="demo-actions" role="group" aria-label="选择演示"><button type="button" data-demo-mode="pose" aria-pressed="true">R · 弯前臂</button><button type="button" data-demo-mode="orbit" aria-pressed="false">中键 · 绕人看</button><button type="button" id="demo-reset">复位</button></div>
+<svg viewBox="0 0 640 290" role="img" aria-labelledby="demo-svg-title demo-svg-desc"><title id="demo-svg-title">关节旋转与视角绕转的区别</title><desc id="demo-svg-desc">第一种演示保持肘部固定并旋转前臂；第二种演示人物位置不变，观察者围绕人物移动。</desc><defs><pattern id="demo-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#253540" stroke-width="1"/></pattern></defs><rect width="640" height="290" fill="url(#demo-grid)"/><g id="pose-diagram"><text x="36" y="38" class="svg-small">侧面 · 角色在动</text><circle cx="180" cy="75" r="28" class="body-line"/><path d="M180 104V206M180 140L277 150M180 206L149 260M180 206L211 260" class="body-line"/><g id="forearm"><path d="M277 150L390 150" class="control-line"/><circle cx="390" cy="150" r="9" fill="#69d9cc"/></g><circle cx="277" cy="150" r="8" fill="#f1ce8d"/><text x="252" y="185" class="svg-small">肘部轴心</text><text x="415" y="133" class="svg-small">前臂绕肘部转</text><text x="415" y="157" class="svg-small">观察位置不变</text></g><g id="orbit-diagram" hidden><text x="36" y="38" class="svg-small">俯视 · 观察者在动</text><circle cx="320" cy="150" r="104" fill="none" stroke="#3c5962" stroke-dasharray="5 5"/><ellipse cx="320" cy="150" rx="25" ry="17" fill="#213f47" stroke="#69d9cc" stroke-width="3"/><path d="M320 135V108" stroke="#69d9cc" stroke-width="3"/><text x="282" y="187" class="svg-small">人物躯干</text><g id="observer"><path d="M320 46V150" stroke="#f1ce8d" stroke-dasharray="4 5"/><rect x="306" y="27" width="28" height="20" rx="4" fill="#f1ce8d"/><path d="M314 47L320 56L326 47" fill="#f1ce8d"/></g><text x="465" y="133" class="svg-small">人物姿势不变</text><text x="465" y="157" class="svg-small">只改变观察角度</text></g></svg>
+<label class="range-label" for="demo-angle">转动角度 <output id="demo-angle-output" for="demo-angle">0°</output></label><input id="demo-angle" type="range" min="-90" max="90" value="0" step="1"><p id="demo-explanation" aria-live="polite">肘部留在原处，前臂发生旋转。改变的是人物姿势。</p></figure>
+<p class="source">原理对照：<a href="https://docs.blender.org/manual/en/4.5/animation/armatures/posing/editing/introduction.html">姿态骨骼变换</a> · <a href="https://docs.blender.org/manual/en/4.5/editors/3dview/controls/pivot_point/index.html">变换轴心点</a></p>
+</section>
+
+<section id="orbit" class="chapter">
+<p class="eyebrow">VIEWPORT NAVIGATION</p><h2>中键：视图有自己的观察中心</h2>
+<p>中键拖动围绕<strong>视图兴趣点</strong>观察，Shift + 中键平移视图，滚轮缩放。自由导航下，平移、聚焦等操作会改变观察中心；中心通常没有明显标记，因此偏离人物后会觉得“绕着随机点转”。切换 R 的轴心不会自动设置这个中心。</p>
+<div class="two-up"><div class="panel"><h3>自由查看手、脸等局部</h3><ol><li>在 <kbd>N</kbd> → View → View Lock 清除 Lock to Object，并取消 To 3D Cursor。</li><li>选中目标附近的骨骼或物体。</li><li>按<strong>小键盘句号</strong>聚焦，再中键绕转。没有小键盘可用 F3 搜索 <strong>Frame Selected</strong>。</li></ol></div><div class="panel"><h3>始终围绕躯干看</h3><ol><li><kbd>N</kbd> → View → View Lock。</li><li><strong>Lock to Object</strong> 选 <code>ROSE_high_arm</code>。</li><li>骨骼目标选 <code>上半身2</code>。这就是本次最后保存的设置。</li></ol></div></div>
+<p>想围绕游标看：先清除物体锁定，再勾选 <strong>To 3D Cursor</strong>。只执行 <strong>Center View to Cursor</strong> 是当次重新居中；持续锁定才会保持以游标为观察目标。</p>
+<div class="callout"><strong>两个句号要分清：</strong>普通 <kbd>.</kbd> 打开 R／S 的轴心菜单；<strong>小键盘 <kbd>.</kbd></strong> 聚焦选中项。<strong>Camera to View</strong> 则是相机跟随视图导航，和锁定观察目标是不同的开关。</div>
+<p>偏好设置 → Navigation 里，<strong>Orbit Around Selection</strong> 会参考选择，<strong>Auto Depth</strong> 会参考鼠标下方深度。本次关闭了这两项，以减少自动中心变化；并未保存为全局偏好设置。需要固定角色中心时，优先使用明确的视图锁定目标。</p>
+<p class="source">对照：<a href="https://docs.blender.org/manual/en/4.5/editors/3dview/sidebar.html">View Lock</a> · <a href="https://docs.blender.org/manual/en/4.5/editors/3dview/navigate/align.html">居中与持续锁定</a> · <a href="https://docs.blender.org/manual/en/4.5/editors/3dview/navigate/navigation.html">视图导航</a></p>
+</section>
+
+<section id="rig" class="chapter">
+<p class="eyebrow">POSING / FK &amp; IK</p><h2>手臂转关节，腿部拖脚的目标</h2>
+<div class="two-up"><div class="panel"><h3>FK · 正向运动学</h3><p>从身体向末端逐节调整：肩膀 → 上臂 → 前臂 → 手腕。父骨骼带动子骨骼，通常用 R 旋转。</p></div><div class="panel"><h3>IK · 逆向运动学</h3><p>先指定末端要去哪里，再由约束求出各关节的弯曲。像提线木偶的把手：拖脚部控制器，腿跟着弯。</p></div></div>
+<p>本次检查的 ROSE <strong>腿部已有 IK，手臂没有手部 IK 控制器</strong>。这只是这份模型的情况，其他模型的绑定方式可能不同。想让髋部保持连接、用 G 拖脚抬腿，无需重新添加约束，也无需把普通腿骨的位置锁都打开。</p>
+<div class="table-scroll"><table><caption>ROSE 实际骨骼名；左右以角色自己为准</caption><thead><tr><th>部位</th><th>左侧</th><th>右侧</th><th>常用操作</th></tr></thead><tbody>
+<tr><td>肩膀</td><td><code>左肩</code></td><td><code>右肩</code></td><td>R</td></tr><tr><td>上臂</td><td><code>左腕</code></td><td><code>右腕</code></td><td>R，抬胳膊</td></tr><tr><td>前臂／肘</td><td><code>左ひじ</code></td><td><code>右ひじ</code></td><td>R，弯肘</td></tr><tr><td>手腕</td><td><code>左手首</code></td><td><code>右手首</code></td><td>R</td></tr><tr><td>大腿</td><td><code>左足</code></td><td><code>右足</code></td><td>受腿部 IK 影响</td></tr><tr><td>小腿／膝</td><td><code>左ひざ</code></td><td><code>右ひざ</code></td><td>受腿部 IK 影响</td></tr><tr><td>脚踝</td><td><code>左足首</code></td><td><code>右足首</code></td><td>与脚部控制链相关</td></tr><tr><td>脚部 IK</td><td><code>左足ＩＫ</code></td><td><code>右足ＩＫ</code></td><td><strong>G，抬腿／摆脚位置</strong></td></tr><tr><td>脚尖 IK</td><td><code>左つま先ＩＫ</code></td><td><code>右つま先ＩＫ</code></td><td>调脚尖，并非抬整条腿的目标</td></tr>
+</tbody></table></div>
+<p>名字中的 <code>ＩＫ</code>、<code>２</code> 是<strong>全角字符</strong>。搜索找不到时，直接复制完整名字；也要先打开所在的骨骼集合。可用 F3 → Select Pattern 查找，但要检查确认最终选中的是哪根。</p>
+<h3>抬左腿的实际步骤</h3>
+<ol class="steps"><li>进入姿态模式，取消其他选择，只选 <code>左足ＩＫ</code>。</li><li>鼠标移到三维视图，按 <kbd>G</kbd> <kbd>Z</kbd>，向上移动少量；需要向前伸时再调前后位置。世界轴的方向要结合模型朝向判断。</li><li>确认脚与小腿一起移动。膝盖弯曲由原有 IK 链求解；超出腿长的目标不一定能到达。</li></ol>
+<details><summary>看原有 IK 约束，理解为什么它能控制整条腿</summary><p>选 <code>左ひざ</code>，打开 <strong>Bone Constraints／骨骼约束</strong>，这份工程的 IK 是：Target = <code>ROSE_high_arm</code>；Bone = <code>左足ＩＫ</code>；Chain Length = <strong>2</strong>；Influence = <strong>1</strong>。两节指小腿和它上方的大腿。名字叫 IK 本身不会产生控制能力，真正起作用的是这条约束。</p><p>普通腿骨的 Location 锁定和 IK 约束是两个系统。变换小锁在 <kbd>N</kbd> → Item → Transform；约束在骨骼约束面板。<strong>不要为了让 G 有反应而批量解锁变形骨骼。</strong></p></details>
+<h3>手指转了却看不到变化</h3><p>本次误选的 <code>MiddleFinger4_End_Right</code> 没有绑定皮肤顶点；实际有效的是 <code>右中指２</code> 等指节。对这根骨骼做过小角度旋转测试，确认顶点发生位移，随后恢复了原姿势。并非所有带 End 的骨骼都无用，但应先找真正驱动关节的骨骼，而不是凭外形猜。</p>
+<p class="source">原理对照：<a href="https://docs.blender.org/manual/en/4.5/animation/constraints/tracking/ik_solver.html">IK 约束与链长</a></p>
+</section>
+
+<section id="face" class="chapter">
+<p class="eyebrow">FACE &amp; GAZE</p><h2>嘴型调网格，注视方向转控制骨</h2>
+<div class="two-up"><div class="panel"><h3>张嘴、微笑、眨眼</h3><ol><li>物体模式选 <code>ROSE_high_mesh</code>。</li><li>绿色三角形图标 → <strong>Shape Keys／形态键</strong>。</li><li>选 <code>あ</code>，Value 从 0 调到 0.5 观察张嘴。<code>い／う／え／お</code> 是其他口型，<code>Bs_Mouth_Smile</code> 用于微笑。</li></ol><p>通常在 0～1 之间调强度；不同形态键叠加可能互相影响。先记下原值再试。</p></div><div class="panel"><h3>双眼共同看向哪里</h3><ol><li>选骨架，进入姿态模式。</li><li>找 <code>両目</code>，位置在<strong>头顶上方</strong>。</li><li>用 R 小幅旋转。<code>左目</code>、<code>右目</code> 是单眼骨骼，但已有共同控制关系。</li></ol><p>这份 ROSE 的眼部形态键包含眨眼等表情，没有左右注视滑块。其他模型需要另查。</p></div></div>
+<p>选骨架时，绿色小人图标显示骨架数据；选网格时，绿色三角形显示网格数据。找不到 Shape Keys，先确认选中的对象类型。</p>
+</section>
+
+<section id="collections" class="chapter">
+<p class="eyebrow">RIG VISIBILITY</p><h2>骨架显示清爽，是把常用控制单独归组</h2>
+<p>本次保留了原有 435 根骨骼，新增 <strong>“摆姿势_常用控制”</strong>骨骼集合，把躯干、四肢、手指、眼睛和脚部 IK 中的 62 根常用骨骼加入其中，再隐藏其他集合。原有父子关系、约束、蒙皮和物理数据仍在。</p>
+<ol class="steps"><li>选骨架 → 姿态模式 → 选好要归组的骨骼。</li><li>右侧绿色小人图标 → <strong>Bone Collections／骨骼集合</strong>，点 ＋ 新建集合并命名。</li><li>选中集合，点 <strong>Assign／指派</strong>。同一根骨骼可以属于多个集合，加入新集合可以保留原归属。</li><li>用集合旁的<strong>眼睛</strong>控制显示；星标 Solo 用于单独显示集合。</li></ol>
+<div class="table-scroll"><table><caption>临时隐藏与集合隐藏分开管理</caption><thead><tr><th>操作</th><th>用途</th></tr></thead><tbody><tr><td><kbd>H</kbd></td><td>临时隐藏选中骨骼。</td></tr><tr><td><kbd>Shift</kbd> + <kbd>H</kbd></td><td>临时隐藏未选骨骼，只看选中部分。</td></tr><tr><td><kbd>Alt</kbd> + <kbd>H</kbd></td><td>恢复逐根隐藏的骨骼。<strong>不会代替打开隐藏的骨骼集合。</strong></td></tr><tr><td>Armature → Viewport Display → Names</td><td>开关骨骼名字；关闭名字后骨骼仍可显示。</td></tr><tr><td>Armature Object → In Front</td><td>骨架透过人物表面显示，便于选择；会增加画面中的叠加线条。</td></tr></tbody></table></div>
+<h3>那些黑色盒子和球体是什么</h3><p>MMD 的碰撞体和关节辅助对象常在 <code>rigidbodies</code>、<code>joints</code> 层级下。它们是<strong>物体</strong>，与“骨骼集合”不同。在大纲视图中隐藏相应辅助对象，保留角色网格和骨架。隐藏显示不会自动关闭所有物理计算；是否减少计算负担要另查模拟设置。</p>
+<p>只想临时看干净画面可关 Overlays；只隐藏相机、灯等额外线框可关 Overlays 里的 Extras。需要摆骨骼时再开启相应显示。骨骼颜色会受主题、自定义颜色、选中状态和约束状态影响，<strong>不能单凭黄色判断报错或绑定坏了</strong>。</p>
+<p class="source">对照：<a href="https://docs.blender.org/manual/en/4.5/animation/armatures/properties/bone_collections.html">骨骼集合：指派、显示与 Solo</a></p>
+</section>
+
+<section id="camera" class="chapter">
+<p class="eyebrow">CAMERA &amp; COMPOSITION</p><h2>相机位置、镜头、画幅各有一个入口</h2>
+<ol class="steps"><li>切到物体模式，在大纲视图选 <code>Camera</code>，鼠标移回三维视图；G 移动、R 旋转。<strong>小键盘 0 只切到活动相机视角，不会自动选中相机。</strong></li><li>摆好当前观察角度后，<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <strong>小键盘 0</strong>，把活动相机对齐到视图。</li><li>绿色相机图标 → <strong>Lens／镜头</strong>，调整投影和取景。</li></ol>
+<div class="table-scroll"><table><caption>“相机太大”先判断指的是哪一种</caption><thead><tr><th>遇到的情况</th><th>应该改哪里</th></tr></thead><tbody><tr><td>正交画面里人物太小</td><td>Lens → <strong>Orthographic Scale</strong> 调小。正交相机单纯前后移动不会产生透视缩放。</td></tr><tr><td>透视画面里人物太小</td><td>向人物靠近，或增大焦距缩小视野。<kbd>G</kbd> <kbd>Z</kbd> <kbd>Z</kbd> 沿相机局部视线轴移动。</td></tr><tr><td>画面要横屏／竖屏</td><td><strong>Output Properties／输出属性 → Format → Resolution X／Y</strong>，如 1920×1080 或 1080×1920；百分比 100% 为完整尺寸。</td></tr><tr><td>三维场景里的相机线框太大</td><td>相机数据 → <strong>Viewport Display → Size</strong>。只改显示，不改拍摄范围。</td></tr><tr><td>只是相机画框占满了编辑窗口</td><td>Camera to View 关闭时调整相机视图的显示缩放；不等于改变最终构图。Home 可适配相机画框。</td></tr></tbody></table></div>
+<h3>实时调整相机</h3><p>小键盘 0 进入相机视角 → <kbd>N</kbd> → View → View Lock → <strong>Camera to View</strong>，此后视图导航会带动相机。构图完成后取消勾选，防止观察时顺手改了镜头。行走导航可用 <kbd>Shift</kbd> + 反引号键（数字 1 左侧），WASD 移动、Q／E 升降、鼠标转向、左键确认、Esc 取消；也可 F3 搜索 <strong>Walk Navigation</strong>。</p>
+<h3>广角、超级透视、鱼眼</h3>
+<p><strong>Perspective／透视</strong>下，短焦距扩大视野。可先试 24 mm，更夸张时试 16～18 mm；实际视角也受传感器尺寸影响。想要手大、身体小的近大远小，关键是<strong>让镜头靠近前景</strong>，短焦距帮助近距离时仍装得下画面。只在远处改小焦距主要是扩大取景。</p>
+<p><strong>鱼眼</strong>会让画面边缘弯曲。Blender 4.5 的这一路径使用 <strong>Cycles → 相机 Type: Panoramic → Fisheye Equisolid／Equidistant</strong>。Equisolid 可调焦距和视场角；Equidistant 常用于圆形鱼眼／穹顶投影。用 <strong>F12 最终渲染</strong>判断结果，普通实体视图不会正确显示这种投影。当前项目后期切换过 EEVEE，不能把 Cycles 相机选项直接当成 EEVEE 的通用设置。</p>
+<p class="source">对照：<a href="https://docs.blender.org/manual/en/4.5/editors/3dview/navigate/align.html">相机对齐</a> · <a href="https://docs.blender.org/manual/en/4.5/render/cameras.html">相机镜头</a> · <a href="https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/cameras.html">Cycles 鱼眼相机</a></p>
+</section>
+
+<section id="lights" class="chapter">
+<p class="eyebrow">LIGHTING &amp; DISPLAY</p><h2>加灯、拖灯，以及恢复网格</h2>
+<ol class="steps"><li>物体模式下，鼠标在三维视图，<kbd>Shift</kbd> + <kbd>A</kbd> → <strong>Light → Area</strong> 创建区域光。新物体通常在 3D 游标处出现。</li><li>选灯，用 G 移动、R 旋转，让发光面朝向人物。绿色灯泡图标中调 <strong>Power</strong> 和 <strong>Size</strong>；在其他条件相同时，较大的光源通常带来更柔和的阴影。</li><li>需要拖动箭头时，开启顶栏 <strong>Gizmos／操纵器</strong>，并点左侧 <strong>Move／移动工具</strong>。</li><li>需要地面格子时，开启 <strong>Overlays／叠加层 → Floor／地面</strong>；需要灯的线框时确认 Extras 也开启。本次为了清爽曾关闭 Extras。</li></ol>
+<p>Solid／实体显示适合摆动作，不反映真实灯光。Material Preview／材质预览默认可能使用自己的环境光，需要使用场景灯光／场景世界才能对照场景。Rendered／渲染显示用于检查当前引擎的灯光与材质，计算负担也更高。</p>
+</section>
+
+<section id="render" class="chapter">
+<p class="eyebrow">RENDER DIAGNOSIS</p><h2>随机噪点，与固定的三角黑斑分开处理</h2>
+<div class="two-up"><div class="panel"><h3>颗粒随机分布、逐渐变干净</h3><p>更像采样噪点。<strong>Cycles</strong> 渲染属性 → Sampling：分别调整 Viewport 与 Render 采样和 Denoise。可用 Render Max Samples 128～256 作为试验起点，再按画面效果调整；数值并非保证质量的标准。</p></div><div class="panel"><h3>鼻部始终是固定三角轮廓</h3><p>更像几何、自定义法线或自阴影问题。Shadow Terminator 是候选原因之一。<strong>本次没有验证最终根因或彻底修复</strong>；继续加采样不一定能消掉固定黑斑。</p></div></div>
+<ol class="steps"><li>先暂时移开遮挡面部的袖子，其他条件不动，比较阴影；看完撤销。如果袖子移开仍存在，继续查脸部自身。</li><li>用较柔和的正面区域光检查，判断瑕疵是否随光照方向变化。</li><li>若为 Cycles，物体属性 → Shading → <strong>Shadow Terminator</strong>，少量试 Geometry Offset，再按需要试 Shading Offset。EEVEE 4.5 的对应项包含 Normal Offset／Geometry Offset，含义与数值不能直接照搬。</li><li>必要时在副本尝试低级别细分，对比开关。<strong>Simple</strong> 主要增加面密度；<strong>Catmull-Clark</strong> 会平滑并可能改变脸型。是否有效必须看前后对比。</li><li>再检查重叠面、法线与材质。动漫模型可能使用特殊法线，不要未经对比就批量重算、合并顶点或应用修改器。</li></ol>
+<p>本次后期性能整理只关闭了细分修改器的<strong>视口显示</strong>，保留最终渲染开关及原有 Render Levels = 3；这不代表建议所有模型都用三级细分。视口与最终渲染的设置应分别核对。</p>
+<p class="source">对照：<a href="https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html">Cycles 采样与降噪</a> · <a href="https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/object_data.html">Cycles 阴影终止线</a> · <a href="https://docs.blender.org/manual/en/4.5/render/eevee/object_settings/object_data.html">EEVEE 对应设置</a></p>
+</section>
+
+<section id="diagnose" class="chapter">
+<p class="eyebrow">WHEN IT FEELS WRONG</p><h2>“刚才还好，碰一下又不对”时这样查</h2>
+<details open><summary>按 G／R 没反应</summary><ol><li>鼠标是否在三维视图？是否还在一次未完成的变换里？</li><li>当前模式对吗？操作相机和灯用物体模式，摆骨骼用姿态模式。</li><li>是否真的有选中项？相机视角不代表选中相机；显示旧骨骼名字不代表还有选中骨骼。</li><li>是否选到有效控制？脚部 IK 与脚尖 IK 不同；末端辅助骨可能没有蒙皮。</li><li>看变换锁，再看约束与 Influence。普通变形骨不该通过批量解锁来解决。</li></ol></details>
+<details><summary>旋转像绕远处转，或只能扭转</summary><p>R 异常先看 Pivot Point，是否误留在 3D Cursor；只有扭转时换局部旋转轴。中键异常则看视图兴趣点和 View Lock。相机导航是否改变构图，再看 Camera to View。这三项分开判断。</p></details>
+<details><summary>骨骼、名字或灯光线框太多／不见了</summary><p>依次检查：骨骼逐根隐藏、Bone Collections 眼睛／Solo、Names、In Front、Overlays 的 Bones／Extras，以及大纲视图物体可见性。Alt + H 不会打开隐藏的骨骼集合；关闭整个 Overlays 也会把摆姿势需要的骨骼显示藏起来。</p></details>
+<details><summary>视图卡顿</summary><p>先切 Solid，隐藏不需要的辅助对象，检查高等级细分的视口开关。再检查物理、实时渲染和其他高开销修改器。隐藏线框主要减少显示杂乱，不等于停止所有后台计算；要测帧率或逐项开关对比，才能确认具体瓶颈。</p></details>
+<details><summary>想恢复刚才的动作</summary><p>正在变换时 Esc 取消；已经确认的操作可 Ctrl + Z 撤销。Alt + G／Alt + R 清除选中骨骼的位置／旋转通道，不等于回到上一个动作，也不一定移除约束结果。需要保留动作时先另存副本，不要全选后盲目清除。</p></details>
+</section>
+
+<section id="practice" class="chapter">
+<p class="eyebrow">PRACTICE &amp; QUICK REFERENCE</p><h2>按这个顺序练一遍，再查快捷键</h2>
+<ol class="steps"><li><strong>区分动作与观察。</strong>只选前臂，用 R 转少量再 Esc；接着中键绕转，观察姿势是否改变。</li><li><strong>理解局部轴。</strong>同一根骨分别试 R X 与 R X X，每次 Esc 取消，观察两条轴的方向差异。</li><li><strong>理解 IK。</strong>只选左足ＩＫ，G Z 小幅移动再 Esc；对比只转脚踝时的效果。</li><li><strong>分清脸部入口。</strong>网格 Shape Keys 调口型，恢复原值；姿态模式转両目，Esc 取消。</li><li><strong>整理显示。</strong>切换“摆姿势_常用控制”集合与原集合，观察隐藏后人物是否保持姿势。</li><li><strong>安排镜头。</strong>对齐活动相机，进入相机视角，短暂打开 Camera to View 取景，完成后关闭。最后检查输出尺寸。</li></ol>
+<div class="shortcut-search"><label for="shortcut-search">快捷键速查</label><input type="search" id="shortcut-search" placeholder="搜索：相机、IK、句号、隐藏、camera…" aria-describedby="shortcut-help"><p id="shortcut-help">键位以默认 Blender Keymap 为准；中文输入状态或自定义键位可能影响快捷键。</p><p id="shortcut-status" aria-live="polite"></p></div>
+<div class="table-scroll"><table id="shortcut-table"><caption>鼠标先移入三维视图，再操作</caption><thead><tr><th>快捷键／入口</th><th>作用</th><th>注意</th></tr></thead><tbody>
+<tr data-search="移动 translate IK"><td><kbd>G</kbd></td><td>移动选中项</td><td>拖腿选脚部 IK</td></tr><tr data-search="旋转 rotate FK"><td><kbd>R</kbd></td><td>旋转选中项</td><td>关节先核对轴心与局部轴</td></tr><tr data-search="缩放 scale"><td><kbd>S</kbd></td><td>缩放选中项</td><td>摆姿势通常无需缩放骨骼</td></tr><tr data-search="轴向 global local"><td><kbd>X</kbd>／<kbd>Y</kbd>／<kbd>Z</kbd></td><td>G／R 后限制轴；再按一次切局部轴</td><td>此处以 Global 设置为前提</td></tr><tr data-search="pivot 句号 普通"><td>普通 <kbd>.</kbd></td><td>变换轴心点菜单</td><td>控制 R／S 的中心</td></tr><tr data-search="frame selected 句号 聚焦"><td>小键盘 <kbd>.</kbd></td><td>聚焦选择</td><td>固定视图目标时先解除锁定</td></tr><tr data-search="cursor 游标 selected"><td><kbd>Shift</kbd> + <kbd>S</kbd></td><td>吸附菜单，包含 Cursor to Selected</td><td>移游标不会自动切换轴心</td></tr><tr data-search="orbit 中键 观察"><td>中键拖动</td><td>绕视图兴趣点观察</td><td>不改角色姿势</td></tr><tr data-search="pan 平移 观察"><td>Shift + 中键</td><td>平移视图</td><td>自由导航时会改变观察中心</td></tr><tr data-search="camera 相机 视角"><td>小键盘 <kbd>0</kbd></td><td>进入／退出活动相机视角</td><td>不会自动选中相机</td></tr><tr data-search="camera 相机 对齐"><td>Ctrl + Alt + 小键盘 <kbd>0</kbd></td><td>活动相机对齐当前视图</td><td>实际改变相机位置和旋转</td></tr><tr data-search="camera 相机 锁定"><td>N → View → Camera to View</td><td>导航跟随修改相机</td><td>构图完成后关闭</td></tr><tr data-search="walk 行走 导航 相机 camera"><td>Shift + <kbd>`</kbd></td><td>行走导航</td><td>Esc 取消</td></tr><tr data-search="隐藏 hide 骨骼"><td><kbd>H</kbd>／Shift + <kbd>H</kbd></td><td>隐藏选中／隐藏未选骨骼</td><td>姿态模式下操作</td></tr><tr data-search="显示 隐藏 unhide 骨骼"><td>Alt + <kbd>H</kbd></td><td>恢复逐根隐藏的骨骼</td><td>集合隐藏另查眼睛开关</td></tr><tr data-search="恢复 清除 location rotation"><td>Alt + <kbd>G</kbd>／Alt + <kbd>R</kbd></td><td>清除位置／旋转通道</td><td>仅作用于选中项；不等于撤销</td></tr><tr data-search="create light 灯光 创建 物体"><td>Shift + <kbd>A</kbd></td><td>添加菜单</td><td>新建灯光用物体模式</td></tr><tr data-search="search 搜索 无小键盘"><td><kbd>F3</kbd></td><td>搜索操作</td><td>可查 Frame Selected 等操作</td></tr><tr data-search="sidebar 侧栏 参数"><td><kbd>N</kbd></td><td>开关侧栏</td><td>Item 看变换，View 看视图锁定</td></tr><tr data-search="shading 显示 材质 实体 渲染"><td><kbd>Z</kbd></td><td>显示模式菜单</td><td>Solid 适合摆动作</td></tr><tr data-search="overlay 叠加层 网格"><td>顶栏 Overlays</td><td>开关网格、骨骼等叠加显示</td><td>下拉菜单分别检查 Floor、Bones、Extras</td></tr><tr data-search="render 渲染"><td><kbd>F12</kbd></td><td>渲染当前帧</td><td>检查活动相机与输出设置</td></tr><tr data-search="取消 cancel undo 撤销"><td><kbd>Esc</kbd>／Ctrl + <kbd>Z</kbd></td><td>取消当前操作／撤销已确认操作</td><td>先确定要取消还是要撤销</td></tr>
+</tbody></table></div><p id="shortcut-empty" hidden>没有匹配项。可以换成“相机”“旋转”“隐藏”等关键词。</p>
+</section>
+
+<section id="references" class="chapter">
+<p class="eyebrow">READ FURTHER</p><h2>继续学习时，按问题读原始资料</h2>
+<p>下面优先链接 Blender 4.5 手册。换到其他版本或其他绑定模型时，先核对界面与控制器名称；不要把这份 ROSE 的骨骼名当作所有模型的标准。</p>
+<ul class="reference-list"><li><a href="https://docs.blender.org/manual/en/4.5/animation/armatures/posing/editing/introduction.html">姿态模式与骨骼变换</a><span>理解关节根部、局部轴和父子关系。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/animation/constraints/tracking/ik_solver.html">IK 约束</a><span>理解目标、链长、影响与膝盖求解。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/animation/armatures/properties/bone_collections.html">骨骼集合</a><span>整理控制器显示，保留原有绑定。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/animation/shape_keys/shape_keys_panel.html">形态键面板</a><span>了解嘴型、表情值和形变混合。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/editors/3dview/sidebar.html">三维视图侧栏</a><span>区分 Lock to Object、To 3D Cursor、Camera to View。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/render/cameras.html">相机参数</a><span>投影、焦距、正交比例与显示设置。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/render/cycles/object_settings/cameras.html">Cycles 全景与鱼眼</a><span>核对鱼眼投影的引擎与预览限制。</span></li><li><a href="https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html">Cycles 采样与降噪</a><span>区分视口预览与最终渲染。</span></li><li><a href="https://booth.pm/ja/items/5330712">ROSE 官方配布页</a><span>核对模型身份、配布条款与原始说明。</span></li><li><a href="https://extensions.blender.org/add-ons/mmd-tools/">MMD Tools</a> · <a href="https://extensions.blender.org/add-ons/vrm/">VRM Add-on</a><span>PMX／VRM 导入工具。FBX 可用 Blender 对应导入器；已转换并打包的 .blend 静态摆姿势通常无需重新安装导入插件，完整物理另查支持。</span></li></ul>
+<div class="callout"><strong>保存习惯：</strong>探索参数前另存副本，保留原模型 readme 和许可证；检查贴图是否内嵌或使用有效相对路径。本页记录的是操作学习与排查结论，不能代替各模型的使用许可。</div>
+</section>
+</div></div>
+<footer class="page-footer"><span>✳ HAOYI STUDIO · 学习笔记</span><a href="./study-notes.html">全部学习笔记</a><a href="#top">返回顶部</a></footer>
+</main>
+</body>
+</html>
