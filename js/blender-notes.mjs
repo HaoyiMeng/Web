@@ -1,25 +1,30 @@
 const angleInput = document.querySelector('#demo-angle');
 const angleOutput = document.querySelector('#demo-angle-output');
 const modeButtons = [...document.querySelectorAll('[data-demo-mode]')];
-const poseDiagram = document.querySelector('#pose-diagram');
+const objectDiagram = document.querySelector('#object-diagram');
 const orbitDiagram = document.querySelector('#orbit-diagram');
-const forearm = document.querySelector('#forearm');
+const demoObject = document.querySelector('#demo-object');
+const cursorOrbitPath = document.querySelector('#cursor-orbit-path');
 const observer = document.querySelector('#observer');
 const explanation = document.querySelector('#demo-explanation');
-let mode = 'pose';
+let mode = 'origin';
 
 function updateDemo() {
   if (!angleInput) return;
   const angle = Number(angleInput.value);
   angleOutput.textContent = `${angle}°`;
-  forearm.setAttribute('transform', `rotate(${-angle} 277 150)`);
-  observer.setAttribute('transform', `rotate(${angle} 320 150)`);
-  poseDiagram.toggleAttribute('hidden', mode !== 'pose');
+  const centerX = mode === 'cursor' ? 340 : 230;
+  demoObject.setAttribute('transform', `rotate(${-angle} ${centerX} 165)`);
+  observer.setAttribute('transform', `rotate(${angle} 320 165)`);
+  objectDiagram.toggleAttribute('hidden', mode === 'orbit');
   orbitDiagram.toggleAttribute('hidden', mode !== 'orbit');
+  cursorOrbitPath.toggleAttribute('hidden', mode !== 'cursor');
   modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.demoMode === mode)));
-  explanation.textContent = mode === 'pose'
-    ? '肘部留在原处，前臂发生旋转。改变的是人物姿势。'
-    : '人物的位置和姿势保持不变，观察者围绕躯干移动。改变的是观察方向。';
+  explanation.textContent = {
+    origin: '物体绕自己的原点转，原点的位置保持不变。',
+    cursor: '物体围绕外部的 3D 游标转动，自己的原点也沿圆弧移动。',
+    orbit: '物体的位置和姿态保持不变，观察者围绕它移动。改变的是观察方向。',
+  }[mode];
 }
 modeButtons.forEach(button => button.addEventListener('click', () => {
   mode = button.dataset.demoMode;

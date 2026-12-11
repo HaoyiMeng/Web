@@ -4,7 +4,7 @@ A personal interactive study space focused on physics, aerospace and music.
 
 ## Features
 
-- Blender character controls (`blender-character-controls.html`): Chinese Blender 4.5 notes covering transform pivots versus view orbit centers, ROSE FK/IK controls, shape keys and gaze, bone collections, cameras, lights and render troubleshooting. Includes an interactive joint/orbit diagram, searchable shortcut reference, a factual session recap and official sources. Listed under Study Notes; no model assets are redistributed.
+- Blender basics (`blender-character-controls.html`): general Chinese notes explaining the 3D Cursor, object origins, transform pivots, coordinate axes and view navigation, followed by bones, cameras, lights and display basics. Includes an interactive origin/cursor/orbit comparison and searchable shortcuts. Listed under Study Notes.
 
 - Glauert formula reference (`formulas.html#glauert`): Fourier coefficients, ideal and zero-lift incidence, circulation and lift in one card, linked to the full Study Notes derivation. The first-order card retains perturbations and pressure; overlapping solution results are consolidated into Glauert. Pressure formulas use LaTeX; the shared MathML fraction helper groups each operand to ensure exactly two children.
 
