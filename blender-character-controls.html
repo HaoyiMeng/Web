@@ -23,7 +23,7 @@
 <aside class="hero-note"><span class="eyebrow">先记住三个问题</span><p><span class="key">Cursor</span><strong>参照点放在哪里？</strong><small>3D 游标负责标记空间中的位置</small></p><p><span class="key">Pivot</span><strong>物体绕哪里转？</strong><small>变换轴心点决定旋转、缩放中心</small></p><p><span class="key">View</span><strong>你绕哪里观察？</strong><small>视图中心决定中键绕转的目标</small></p></aside>
 </section>
 <div class="reading-layout">
-<aside class="toc" aria-label="章节目录"><strong>概念与操作</strong><a href="#start">模式与基本操作</a><a href="#cursor">3D Cursor 是什么</a><a href="#pivot">怎样更改旋转中心</a><a href="#axes">世界轴与局部轴</a><a href="#orbit">视角的旋转中心</a><a href="#rig">骨骼与 FK／IK</a><a href="#face">表情与注视方向</a><a href="#collections">整理骨骼显示</a><a href="#camera">相机与画幅</a><a href="#lights">灯光与视图显示</a><a href="#render">预览与渲染</a><a href="#practice">快捷键速查</a><a href="#references">继续学习</a></aside>
+<aside class="toc" aria-label="章节目录"><strong>概念与操作</strong><a href="#start">模式与基本操作</a><a href="#cursor">3D Cursor 是什么</a><a href="#pivot">怎样更改旋转中心</a><a href="#axes">世界轴与局部轴</a><a href="#orbit">视角的旋转中心</a><a href="#rig">骨骼与 FK／IK</a><a href="#constraints">约束怎样设置</a><a href="#arm-ik">给手臂添加 IK</a><a href="#face">表情与注视方向</a><a href="#collections">整理骨骼显示</a><a href="#camera">相机与画幅</a><a href="#lights">灯光与视图显示</a><a href="#render">预览与渲染</a><a href="#practice">快捷键速查</a><a href="#references">继续学习</a></aside>
 <div class="content">
 
 <section id="start" class="chapter"><p class="eyebrow">BASIC OPERATIONS</p><h2>先确定要改的是物体、结构，还是姿势</h2>
@@ -82,6 +82,29 @@
 <p>想用 G 拖脚让腿弯曲，需要模型已经设置 IK 控制链。不同模型的控制器名字、位置和外形都可能不同，有的还提供 IK／FK 切换。先找控制器或绑定说明，再操作；骨骼数量多并不意味着每一根都要手动调整。</p>
 <p><strong>变换锁</strong>限制某个位置、旋转或缩放通道；<strong>约束</strong>让骨骼遵循目标或运动规则。关节拖不动时，先确认自己选的是控制器还是变形骨，再查锁与约束。普通关节常通过旋转摆动，平移可能本来就受到限制。</p>
 <p class="source">手册：<a href="https://docs.blender.org/manual/en/4.5/animation/armatures/posing/editing/introduction.html">姿态模式</a> · <a href="https://docs.blender.org/manual/en/4.5/animation/constraints/tracking/ik_solver.html">IK 约束</a></p>
+</section>
+
+<section id="constraints" class="chapter"><p class="eyebrow">CONSTRAINTS</p><h2>约束：让物体或骨骼按规则运动</h2>
+<p>约束把“跟着谁、限制到哪里、朝向哪里”交给 Blender 计算。<strong>Owner／拥有者</strong>是被约束的物体或骨骼，<strong>Target／目标</strong>是它参考的对象。添加约束通常不会自动建立父子关系，也不会替你完成网格蒙皮。</p>
+<div class="table-scroll"><table><thead><tr><th>约束</th><th>常见用途</th></tr></thead><tbody><tr><td>Copy Location／复制位置</td><td>跟随目标的位置。</td></tr><tr><td>Copy Rotation／复制旋转</td><td>跟随目标的旋转。</td></tr><tr><td>Limit Rotation／限制旋转</td><td>限制允许的旋转范围。</td></tr><tr><td>Track To／Damped Track</td><td>让某个轴朝向目标，例如镜头或视线。</td></tr><tr><td>Inverse Kinematics／IK</td><td>让一条骨骼链配合末端目标运动。</td></tr></tbody></table></div>
+<h3>添加约束的基本步骤</h3><ol class="steps"><li>先选中<strong>需要被控制的对象</strong>。约束物体时用物体模式；约束骨骼时选骨架，进入姿态模式，再选具体骨骼。</li><li>打开右侧 <strong>Object Constraints／物体约束</strong>或<strong>Bone Constraints／骨骼约束</strong>，点 Add Constraint 选择类型。选中骨骼后要用骨骼约束面板，避免把约束加到整个骨架物体上。</li><li>在 Target 中选参考对象；若目标是骨架，通常还要在 Bone 中指定目标骨骼。</li><li>检查需要的轴、Owner／Target Space 和 Influence，再小幅移动目标测试。</li></ol>
+<p><strong>Space／空间</strong>决定在世界还是局部坐标中比较位置、旋转；空间不同，复制旋转的结果也可能不同。<strong>Influence／影响</strong>通常控制约束参与程度。多条约束可能相互影响；IK 还具有自己的求解规则，不能只靠拖动约束列表顺序判断结果。</p>
+<p>变换数值旁的小锁限制你直接编辑某条通道；约束负责计算跟随关系。想排查时，可以先用约束的开关暂时停用一条做对比，避免一上来就删除整套绑定或解锁全部通道。</p>
+<p class="source">手册：<a href="https://docs.blender.org/manual/en/4.5/animation/constraints/interface/common.html">约束的通用设置</a></p></section>
+
+<section id="arm-ik" class="chapter"><p class="eyebrow">BUILD AN ARM IK</p><h2>自己给手臂加 IK：拖手，让整条胳膊跟着弯</h2>
+<p>下面以<strong>上臂 → 前臂 → 手掌</strong>的普通骨架为例：IK 加在<strong>前臂骨</strong>上，让前臂末端的手腕追踪一个目标，向上带动前臂和上臂两节。手掌作为子骨骼跟随。先在简单骨架或基础姿势的副本上练习；有现成 IK 的成品角色先查原控制器，避免在同一条链上重复添加。</p>
+<figure class="demo"><figcaption><strong>两个目标各管一件事</strong><span>Hand_Target 管手腕到哪里；Elbow_Pole 管肘部朝哪边弯。</span></figcaption><svg viewBox="0 0 640 290" role="img" aria-label="上臂与前臂组成两节 IK 链，前臂末端跟随手部空物体，肘部朝向由另一极向目标控制。"><path d="M90 190L285 130L460 190" fill="none" stroke="#69d9cc" stroke-width="12" stroke-linecap="round"/><path d="M460 190L525 200" fill="none" stroke="#839fac" stroke-width="9"/><g fill="#f1ce8d"><circle cx="90" cy="190" r="9"/><circle cx="285" cy="130" r="9"/><circle cx="460" cy="190" r="9"/></g><path d="M285 55V115" stroke="#f1ce8d" stroke-width="2" stroke-dasharray="5 5"/><g stroke="#e8f0ed" fill="none" stroke-width="2"><circle cx="460" cy="190" r="20"/><path d="M430 190H490M460 160V220"/><circle cx="285" cy="48" r="13"/></g><g class="svg-small"><text x="57" y="235">肩部</text><text x="135" y="138">上臂</text><text x="330" y="138">前臂</text><text x="405" y="255">Hand_Target</text><text x="309" y="54">Elbow_Pole</text><text x="251" y="171">肘部</text></g></svg></figure>
+<h3>1. 准备一条真正连接的手臂链</h3><p>检查前臂以肘部为根、手腕为末端，上臂是前臂的父骨骼；肩部是链的根。练习骨架的肘部留一点弯曲，便于求解器判断弯曲平面。模型若没有骨骼或蒙皮权重，还需先完成绑定，单加 IK 不会让皮肤自动跟随。</p>
+<h3>2. 在手腕位置创建目标空物体</h3><ol class="steps"><li>在骨架<strong>编辑模式</strong>中，只选前臂末端的手腕端点，Shift + S → <strong>Cursor to Selected</strong>，把游标放在那里。这里仅用来选端点，不要移动现成角色的基础骨架。</li><li>切到<strong>物体模式</strong>，Shift + A → <strong>Empty → Plain Axes</strong>，在游标处创建空物体，命名为 <code>Hand_Target</code>。</li><li>让它独立于这条受 IK 控制的手臂链。若需要随整个角色移动，可以归到角色根控制层级；不要把它设为手掌、前臂或上臂的子级，以免产生依赖循环。</li></ol>
+<p>这是在基础姿势下对齐手腕的做法。若原角色已经摆好动作，编辑模式显示的是基础骨架，位置可能与当前手腕不同；应先在副本的基础姿势练习，或将目标对齐到当前姿态的实际手腕，避免约束开启时跳位。</p>
+<h3>3. 给前臂骨添加 IK 约束</h3><p>选骨架 → <strong>Pose Mode</strong> → 选<strong>前臂骨</strong> → <strong>Bone Constraints → Add Constraint → Inverse Kinematics</strong>。</p>
+<div class="table-scroll"><table><caption>普通两节手臂的起始设置</caption><thead><tr><th>设置</th><th>填什么、为什么</th></tr></thead><tbody><tr><td>Target</td><td>选 <code>Hand_Target</code>。它是空物体，因此无需填写目标 Bone。</td></tr><tr><td>Chain Length</td><td><strong>2</strong>：前臂自己加上父级上臂。真实骨架若含扭转骨等额外结构，应按实际链调整；0 会向上包含整条链。</td></tr><tr><td>Use Tail</td><td>开启，让前臂<strong>末端</strong>追踪手腕目标。</td></tr><tr><td>Influence</td><td>先用 1，让这条 IK 完整参与求解。</td></tr><tr><td>Stretch</td><td>先关闭，便于按固定骨长练习；距离超过总臂长时，手腕可能无法到达目标。</td></tr><tr><td>Rotation</td><td>此处先只做位置跟随，保持关闭；手掌朝向后面单独调整。</td></tr></tbody></table></div>
+<h3>4. 用 G 拖手部目标</h3><p>切到<strong>物体模式</strong>，选 <code>Hand_Target</code>，把鼠标移回三维视图，按 <kbd>G</kbd> 小幅移动。应看到手腕跟随目标，前臂和上臂一起弯曲，肩部根点保持在原处。这里拖的是目标空物体，选择普通手掌变形骨后按 G，不会自动变成这个控制方式。</p>
+<h3>5. 用 Pole Target 决定肘部朝向</h3><ol class="steps"><li>在物体模式再建一个 Empty，命名 <code>Elbow_Pole</code>，放到<strong>肘部外侧、希望肘部弯向的方向</strong>。它应离开肩到手腕的直线，且同样不要挂在受控手臂骨骼下面。</li><li>回到前臂的 IK 约束，把 <strong>Pole Target</strong> 设为 <code>Elbow_Pole</code>。它控制弯曲平面的方向，肘部并不会直接移动到这个空物体上。</li><li>如果整条手臂扭转，检查 <strong>Pole Angle</strong>。它取决于骨骼局部轴和 Roll，没有所有模型通用的角度；可从 0 开始，比较 ±90° 或 180° 后再微调。</li><li>拖 Hand_Target 检查手的位置，拖 Elbow_Pole 检查肘部朝向。手臂完全伸直时容易翻转，调整目标和肘部方向，尽量避免经过奇异位置。</li></ol>
+<details><summary>希望手掌朝向也跟着目标，或者目标必须是一根骨骼？</summary><p>上面的设置解决手腕<strong>位置</strong>。手掌朝向可以继续转手掌骨，也可以另设计 Copy Rotation 等旋转控制；需要同时检查坐标空间和初始朝向，避免一加约束就跳转。</p><p>正式绑定常把空物体换成非变形的控制骨：在编辑模式创建独立手部控制骨，关闭其 Deform，并让它脱离受控手臂链；IK 的 Target 选骨架物体，Bone 选这根控制骨。随后在姿态模式 G 拖控制骨即可。肘部控制骨则填写在 Pole Target 的骨架／Bone 中。原理与空物体方案相同。</p></details>
+<details><summary>不动、只扭转、肩膀也跑了，先检查哪里？</summary><ul><li><strong>完全不动：</strong>是否选中目标、约束是否加在前臂、Target 是否正确、约束是否启用。</li><li><strong>只跟着一小节：</strong>检查 Chain Length 和前臂的父子关系。</li><li><strong>肩膀或躯干也卷进来：</strong>检查链长是否过大或设成 0。</li><li><strong>骨骼动了，皮肤没动：</strong>检查 Armature 修改器、权重以及所操作的骨链。</li><li><strong>跳位或翻肘：</strong>检查目标初始位置、极向目标、Pole Angle、肘部预弯和原有约束；不要靠批量解锁来替代检查。</li></ul></details>
+<p class="source">手册：<a href="https://docs.blender.org/manual/en/4.5/animation/constraints/tracking/ik_solver.html">IK 约束参数</a> · <a href="https://docs.blender.org/manual/en/4.5/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html">骨骼 IK 与限制</a></p>
 </section>
 
 <section id="face" class="chapter"><p class="eyebrow">EXPRESSIONS</p><h2>表情可以由骨骼，也可以由形态键控制</h2>
