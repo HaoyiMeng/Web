@@ -3,6 +3,7 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const RECENT_KEY = 'haoyi-studio-recent-v1';
 const pages = {
+  'blender-outline.html': { kind: 'library', title: '手部描边与反向外壳', subtitle: 'Blender · 几何节点与材质', icon: 'M2 4h6v5H2zM2 15h6v5H2zM16 9h6v6h-6zM8 6h2q2 0 2 3v6q0 2-2 2H8M12 12h4' },
   'intervals.html': { kind: 'music', title: '音程听辨训练', subtitle: 'Interval Ear Trainer · 自选题库练耳', icon: 'M5 18V5l14-2v13M5 8l14-2M2 18h3M16 16h3' },
   'potential-flow.html': { kind: 'physics', title: '势流与流场叠加', subtitle: 'Potential Flow · 圆柱绕流', icon: 'M4 8c5-5 11-5 16 0M4 16c5 5 11 5 16 0' },
   'glauert.html': { kind: 'library', title: 'Glauert 薄翼理论', subtitle: 'Fourier Coefficients · 涡片与环量', icon: 'M2 17c5-8 13-12 20-8M3 19h18M5 13l3-4 3 4' },

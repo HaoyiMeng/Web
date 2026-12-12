@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<title>Blender 三渲二 · 手部描边与反向外壳 | Haoyi Studio</title>
+<meta name="description" content="以左手为例，用顶点组、几何节点修改器和背面材质实现局部描边。逐条对照接口、调节线宽，并检查外壳没有出现的原因。">
+<link rel="canonical" href="https://haoyistudio.com/blender-outline.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/blender-notes.css?v=general-2">
+<link rel="stylesheet" href="./assets/blender-outline.css">
+<script type="module" src="./js/site.mjs"></script>
+<script type="module" src="./js/blender-outline.mjs"></script>
+</head>
+<body class="ink-page">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="studio-header" id="top"><a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a><nav aria-label="页面位置"><a href="./library.html">学习资料库</a><span>/</span><a href="./study-notes.html">学习笔记</a></nav></header>
+<main id="main-content" class="notes-page">
+<section class="hero" aria-labelledby="page-title">
+<div><p class="eyebrow">3D STUDIO / BLENDER · 三渲二</p>
+<h1 id="page-title">手部描边与<br>反向外壳</h1>
+<p class="lead">三根手指蜷在掌心，光照一平，指节就连成了一块。让左手多一层略厚的外壳，再把朝向镜头的那一面藏起来，手指相互遮挡的地方就能露出细线。</p>
+<div class="meta"><span>Blender 4.5 · Cycles</span><a href="#geometry">几何节点 · 9 条连线</a><a href="#shader">材质节点 · 4 条连线</a></div></div>
+<figure class="ink-preview">
+<svg viewBox="0 0 400 193" role="img" aria-label="弯曲的手指叠在掌心上，线宽越大，指间的轮廓越明显">
+<defs><clipPath id="window"><rect width="400" height="193" rx="10"/></clipPath>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#62708f" opacity=".35"/></pattern></defs>
+<g clip-path="url(#window)">
+<rect width="400" height="193" fill="#23273b"/><rect width="400" height="193" fill="url(#grid)"/>
+<g fill="#f3d9ce" stroke="#48283c" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" id="sample-lines">
+<path d="M427 165L310 171Q286 176 252 194L126 222 85 146 86 55 206 13 274 30Q305 49 321 60L430 68Z"/>
+<path fill="#deb9bb" stroke="none" d="M424 165L310 171Q286 176 252 194L126 222 85 146 86 55 206 13 275 30Q221 83 274 144Q282 152 310 151L430 139Z"/>
+<path d="M135 139Q117 157 137 179L158 197Q167 203 181 200L245 187Q263 183 264 169Q266 150 245 149L200 150 185 128Z"/>
+<path d="M107 86Q84 106 103 133L126 155Q133 162 150 161L228 153Q252 150 250 128Q249 108 225 107L168 108 151 81Z"/>
+<path d="M84 34Q59 56 70 78L88 102Q96 113 114 114L208 107Q232 104 231 83Q229 63 205 62L154 61 136 29Z"/>
+<path d="M153 61L116 57Q59 56 15 50Q-12 44 -16 25Q-12 6 19 6L139 -3 185 -28 275 -14 316 52" />
+<path stroke="none" d="M142 39L158 60 206 61 237 70 305 58 314 52 275 0Z"/>
+<path stroke="none" fill="#eac4be" d="M91 96L111 102 200 98Q221 97 227 85Q226 100 207 104L115 111Q99 111 91 96M125 144L156 150 219 145Q238 143 246 134Q244 148 225 150L150 158Q133 159 125 144M157 187L191 187 239 180 259 172Q257 181 243 184L179 197Q164 199 157 187"/>
+</g></g></svg>
+<figcaption><label for="width">外壳偏移量</label><output id="mm" for="width">1.0 mm</output></figcaption>
+<input type="range" id="width" min="0" max="3" step="0.1" value="1" disabled>
+<div class="readout"><span id="scale">Scale = 0.0010</span><button id="reset" type="button" disabled>复位</button></div>
+<small>拖到 0 看指间的变化。示意图放大了线宽，实际粗细随相机距离变化。</small></figure>
+</section>
+<div class="reading-layout">
+<aside class="toc" aria-label="章节目录"><strong>手部描边</strong>
+<a href="#principle">01　为什么能看见线</a><a href="#mask">02　选区与修改器</a><a href="#geometry">03　几何节点接线</a><a href="#shader">04　材质节点接线</a><a href="#check">05　预览与排查</a><a href="#weight">06　手腕渐隐</a></aside>
+<div class="content">
+<section class="chapter" id="principle"><p class="eyebrow">01 / INVERTED HULL</p><h2>镜头看到的是外壳露出来的那一圈</h2>
+<p>想象沿镜头方向看一根手指。在手指中央，光线穿过外壳的透明正面，先碰到原本的皮肤。到了轮廓边缘，有些光线刚好擦过皮肤，打在外壳的深色背面。两条轮廓之间的距离，就形成了线宽。</p>
+<div class="callout"><strong>外壳顶点 = 原顶点 + 偏移量 × 单位法线</strong><br>
+<span class="equation" aria-label="外壳位置向量等于原位置向量加偏移量乘单位法线"><b>p</b>′ = <b>p</b> + δ <b>n</b></span>
+<p>p 是顶点位置，n 是朝外的单位法线，δ 是外壳厚度。沿法线移动可以让手指四周一起变厚，直接放大整只手还会把指尖推离手腕。</p></div>
+<p>这套做法保留原来的法线方向，用 <code>Backfacing</code> 控制可见面，无需再加 Flip Faces。手指叠在掌心前方时可以形成内部轮廓，平坦皮肤上的掌纹或没有遮挡的指节折痕需要另外绘制。</p></section>
+<section class="chapter" id="mask"><p class="eyebrow">02 / VERTEX GROUP &amp; MODIFIER</p><h2>先让修改器知道哪一片是左手</h2>
+<ol class="steps">
+<li>在 <strong>Object Mode</strong> 选角色网格。鼠标移到三维视图，按 <kbd>Tab</kbd> 进入编辑模式，按主键盘 <kbd>1</kbd> 切到顶点选择，再按 <kbd>Alt</kbd> + <kbd>A</kbd> 清空选区。</li>
+<li>点右侧绿色倒三角 <strong>Object Data Properties → Vertex Groups</strong>。逐个点已有的骨骼组，再点下方的 <strong>Select</strong> 累加选区。也可以直接选中手掌和五指的顶点。</li>
+<li>检查橙色选区只覆盖左手。点列表旁的 <strong>＋</strong>，给新组取名 <code>左手描边</code>，将 Weight 设为 <code>1.000</code>，确认选中的是新组，再点 <strong>Assign</strong>。清空选区后，点新组的 Select，整只左手应重新变橙。</li>
+<li>按 <kbd>Tab</kbd> 回物体模式。扳手图标 → <strong>Add Modifier → Geometry Nodes → New</strong>。让它排在 Armature 和需要保留的形变修改器之后，这样外壳会按摆好姿势的手生成。无需应用修改器。</li>
+</ol>
+<details><summary>这个模型的左手要选哪 16 个组？</summary><p>手掌是 <code>Hand.L</code>。食指、中指、无名指、小指、拇指依次用 <code>Index</code>、<code>Middle</code>、<code>Ring</code>、<code>Pinky</code>、<code>Thumb</code>。每根手指依次选 1、2、3 三节，例如 <code>Index1.L</code>、<code>Index2.L</code>、<code>Index3.L</code>。其他模型以实际绑定名称为准。</p></details>
+<p class="callout"><strong>Select 从组里取出选区，Assign 把选区写进组里。</strong> 给修改器起名不会创建顶点组。后面 Named Attribute 读取的是顶点组名，两个地方要逐字一致。</p></section>
+<section class="chapter" id="geometry"><p class="eyebrow">03 / GEOMETRY NODES</p><h2>一条线保留人物，另一条线制作外壳</h2>
+<p>修改器会按顺序接收网格、计算并输出结果，原始顶点仍可编辑。在 Geometry Nodes 工作区确认选中刚建的节点组。保留 Group Input 和 Group Output。鼠标放在节点编辑器内，用 <kbd>Shift</kbd> + <kbd>A</kbd> 搜索图中其余七个节点。先把 <strong>Join Geometry</strong> 插到原有绿线上，再从 Group Input 同一个输出拉出第二条线。</p>
+<p><strong>Named Attribute</strong> 选 Float，名称填 <code>左手描边</code>。<strong>Separate Geometry</strong> 选 Point。添加 <strong>Vector Math</strong> 后把运算改为 Scale，填 <code>0.001</code>。Set Position 的 Position 留空，Set Material 的材质在下一节建好后回来选。</p>
+<div class="wiring" data-network="0">
+<div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="几何节点接线图，可横向滚动"></div>
+<div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>
+<p class="wire-note"></p></div>
+<ol class="wire-list">
+<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Separate Geometry</b> <em>Geometry</em></span></div><p>把修改器收到的完整网格交给分离节点。</p></li>
+<li><div><span><b>Named Attribute</b> <em>Attribute</em></span><i aria-hidden="true">→</i><span><b>Separate Geometry</b> <em>Selection</em></span></div><p>读取「左手描边」的权重。这里会转成布尔值，正权重入选，零权重排除。</p></li>
+<li><div><span><b>Separate Geometry</b> <em>Selection</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Geometry</em></span></div><p>取上方绿色接口输出的左手网格。下方 Inverted 是其余部分。</p></li>
+<li><div><span><b>Normal</b> <em>Normal</em></span><i aria-hidden="true">→</i><span><b>Vector Math</b> <em>Vector</em></span></div><p>取每个顶点的法线，告诉外壳往哪个方向移动。</p></li>
+<li><div><span><b>Vector Math</b> <em>Vector</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Offset</em></span></div><p>把法线乘以 Scale 得到位移。接到 Position 会把位移当作绝对坐标。</p></li>
+<li><div><span><b>Set Position</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Set Material</b> <em>Geometry</em></span></div><p>把偏移后的左手外壳交给材质节点，原手不改色。</p></li>
+<li><div><span><b>Set Material</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>将带有 left_ink 材质的外壳送入合并节点。</p></li>
+<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>同一个输出再拉一条线，保留完整人物。与上一条插在同一个多输入接口。</p></li>
+<li><div><span><b>Join Geometry</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Group Output</b> <em>Geometry</em></span></div><p>一起输出原人物和外壳，两层几何仍各自独立。</p></li>
+</ol></div>
+<p class="fine">按 1 Blender 单位等于 1 米、物体缩放为 1 计算，0.001 对应 1 mm。非均匀物体缩放会使不同方向的实际线宽产生差异。</p></section>
+<section class="chapter" id="shader"><p class="eyebrow">04 / SHADER EDITOR</p><h2>让正面透明，背面显色</h2>
+<p>在材质属性中点材质槽旁的 <strong>＋</strong>，再点 <strong>New</strong>，命名为 <code>left_ink</code>。切到 Shading 工作区，确认编辑器左上角为 Object，当前材质是新建的 left_ink。移除这个新材质的 Principled BSDF，留下 Material Output。</p>
+<p>在 Shader Editor 中搜索 <strong>Geometry</strong>、<strong>Transparent BSDF</strong>、<strong>Emission</strong> 和 <strong>Mix Shader</strong>。透明节点保留白色，Emission 的颜色可先用 <span class="swatch"></span> <code>#48283C</code>，Strength 设为 <code>1.000</code>。</p>
+<div class="wiring" data-network="1">
+<div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="材质节点接线图，可横向滚动"></div>
+<div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>
+<p class="wire-note"></p></div>
+<ol class="wire-list">
+<li><div><span><b>Geometry</b> <em>Backfacing</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Fac</em></span></div><p>以当前视线区分正背面。正面为 0，背面为 1。</p></li>
+<li><div><span><b>Transparent BSDF</b> <em>BSDF</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Shader ↑</em></span></div><p>接上方 Shader。正面透明，透出原手的肤色。</p></li>
+<li><div><span><b>Emission</b> <em>Emission</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Shader ↓</em></span></div><p>接下方 Shader。背面用所选的墨色显示。</p></li>
+<li><div><span><b>Mix Shader</b> <em>Shader</em></span><i aria-hidden="true">→</i><span><b>Material Output</b> <em>Surface</em></span></div><p>把混合结果交给材质表面，保留能从相机看到的外壳边缘。</p></li>
+</ol></div>
+<p class="callout"><strong>最后回到几何节点，点开 Set Material 的材质下拉框，选 left_ink。</strong> 只在材质槽里选中它，外壳不会自动使用它。若这里仍指向另一套描边材质，修改 left_ink 的颜色就不会生效。</p>
+</section>
+<section class="chapter" id="check"><p class="eyebrow">05 / CHECK &amp; DEBUG</p><h2>没有结果时，先确认外壳有没有生成</h2>
+<p>回到物体模式，用 <kbd>Z</kbd> 选择 Rendered，放大左手。临时将 Scale 从 0.001 调到 0.003，再调回去。如果线明显变粗，说明位移和材质都在工作。最后换个角度，按 <kbd>F12</kbd> 检查相机中的线宽。</p>
+<details open><summary>接线都对，左手却完全没有线</summary><p>先在 Vertex Groups 搜索 <code>左手描边</code>。搜不到就新建，搜得到就清空选区、点 Select 验证。若没有任何顶点被选中，重新选好手掌和手指，确认新组高亮后点 Assign。</p>
+<p>再看 Geometry Nodes 工作区的 Spreadsheet，选择 Evaluated → Mesh → Vertex。在物体模式下，只切换左手修改器的显示器图标。按本页接法，启用后顶点数应增加。没有增加就查顶点组名、Selection 和 Join Geometry 的两路输入。增加了就查 Scale、材质和预览模式。</p></details>
+<details><summary>点了 Select，连橙色顶点都看不到</summary><p>进入编辑模式，检查三维视图右上角两个重叠圆的 Show Overlays。鼠标在三维视图中按 <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>Z</kbd> 可切换。顶点和边线都看不到时先查这一项。</p></details>
+<details><summary>手变成一整块墨色，或者只剩一只手</summary><p>整块变黑时检查 Backfacing 是否接 Fac，透明在上、发光在下，并检查面朝向。若只剩手，检查 Group Input 直连 Join Geometry 的那根绿线。若外壳缩到原点，检查紫色线是否误接了 Position。</p></details>
+<details><summary>指缝糊成一团，或轮廓上有断口</summary><p>先减小 Scale 并换角度查看。两根手指本身穿插时，先调指骨，给指尖和掌心留出合理空间。若断口固定在同一片网格，检查选区有无漏点、法线是否一致以及接缝是否分裂。</p></details>
+</section>
+<section class="chapter" id="weight"><p class="eyebrow">06 / WEIGHTED OFFSET</p><h2>让描边在手腕处逐渐变细</h2>
+<p>基础接法用权重决定顶点是否入选。只把手腕权重从 1 改成 0.3，入选顶点仍会移动同样的距离。要让权重控制线宽，可以再加一个 <strong>Math → Multiply</strong>。</p>
+<ol class="steps"><li>保留 Attribute 到 Selection 的连线。从同一个 Attribute 输出再拉一条线，接到 Multiply 的第一个 Value。第二个 Value 填 <code>0.001</code>。</li>
+<li>把 Multiply 的 Value 输出接到 Vector Math 的 <strong>Scale 数值接口</strong>，Normal 仍接 Vector。现在位移为 <strong>δ × 权重 × 单位法线</strong>。</li>
+<li>只调整「左手描边」组的权重。手指保持 1，向手腕逐圈减到 0.6、0.3、0，对应 1、0.6、0.3、0 mm。不要改动骨骼原本的绑定权重。</li></ol>
+<p class="fine">需要找回视图或检查骨骼时，参阅<a href="./blender-character-controls.html">游标、旋转中心与视图</a>。继续查阅 Blender 手册的 <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_groups.html">Vertex Groups</a>、<a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/separate_geometry.html">Separate Geometry</a> 和 <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/input/geometry.html">Geometry</a>。</p>
+</section>
+</div></div><footer class="page-footer"><span>✳ HAOYI STUDIO · 学习笔记</span><a href="./study-notes.html">全部学习笔记</a><a href="#top">返回顶部</a></footer>
+</main></body></html>

@@ -1,0 +1,63 @@
+.outline-entry{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 26px;background:linear-gradient(112deg,#183037,#181f2f);border:1px solid #3b5863;border-radius:12px;text-decoration:none}
+.outline-entry:hover,.outline-entry:focus-visible{border-color:var(--accent)}
+.outline-entry strong,.outline-entry small{display:block}
+.outline-entry strong{font-size:1.26rem;color:var(--ink)}
+.outline-entry small{letter-spacing:.11em;font-weight:700}
+.outline-entry span span{font-size:.92rem;color:var(--muted)}
+.outline-entry b{margin-left:auto;font-size:1.45rem}
+.ink-page .hero{grid-template-columns:1.12fr 1fr}
+.ink-page .hero>div,.ink-preview{min-width:0}
+.ink-preview{margin:0;border:1px solid #435367;border-radius:16px;background:#131e2b;padding:18px}
+.ink-preview svg{width:100%;height:auto;display:block}
+.ink-preview figcaption,.readout{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ink-preview figcaption{margin-top:14px;font-weight:650}
+.ink-preview output{color:var(--gold);font-variant-numeric:tabular-nums}
+.ink-preview input{margin:2px 0;min-height:26px}
+.ink-preview small{display:block;color:var(--muted);margin-top:8px;line-height:1.65}
+.readout{font:.92rem Consolas,monospace;color:var(--accent)}
+.readout button{font:500 .85rem system-ui;padding:5px 13px}
+.ink-page .chapter .eyebrow{color:var(--accent)}
+.equation{display:block;font:1.62rem/1.6 Cambria,Georgia,serif;color:var(--gold);margin-top:10px}
+.ink-page .callout p{margin:5px 0 0}
+.swatch{display:inline-block;background:#48283c;border:1px solid #e6bace;width:1em;height:1em;vertical-align:middle;border-radius:50%}
+.node-view{overflow:hidden;border:1px solid #39515f;border-radius:12px;margin:24px 0 18px;background:#101b25}
+.pan{max-width:100%;overflow-x:auto;background:radial-gradient(#294051 1px,transparent 1px) 0 0/16px 16px,#101923;scrollbar-color:#466472 #11202a}
+.pan:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.pan svg{display:block;max-width:100%;min-width:850px;height:auto;margin:auto}
+[data-network="1"] svg{min-width:610px}
+.pan text{fill:#fff;font:13px "Segoe UI","Microsoft YaHei",sans-serif}
+.pan text[font-weight]{font-weight:700}
+.mesh .node-title{fill:#1e665a}
+.vector .node-title{fill:#534588}
+.value .node-title{fill:#873e59}
+.shader .node-title{fill:#36653e}
+.picker{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
+.picker span{font-size:.9rem;text-align:center;line-height:1.6;color:var(--accent);font-weight:650;overflow-wrap:anywhere}
+.picker button{min-width:42px;padding:6px 12px;flex-shrink:0}
+.picker button:hover{border-color:var(--accent)}
+.chapter .wire-note{margin:0;padding:10px 18px 16px;font-size:.92rem;line-height:1.65}
+.wire-list{list-style:none;padding:0;counter-reset:wire}
+.wire-list li{position:relative;padding:14px 0 14px 44px;border-bottom:1px solid var(--line);counter-increment:wire}
+.wire-list li:before{content:counter(wire,decimal-leading-zero);position:absolute;top:21px;left:2px;color:var(--accent);font:600 .91rem Consolas,monospace}
+.wire-list li>div,.wire-list button{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;text-align:left;width:100%;background:#162632;border:1px solid #283f50;padding:8px 14px;line-height:1.5;font-size:.95rem;color:var(--ink);gap:10px}
+.wire-list button[aria-pressed=true],.wire-list button:hover{background:#1b3941;border-color:var(--accent);color:white}
+.wire-list em,.wire-list i{font-style:normal;color:var(--gold);font-weight:500}
+.wire-list i{text-align:center;color:var(--accent)}
+.wire-list em{display:inline-block;font-size:.9rem}
+.chapter .wire-list p{margin:5px 0 0;font-size:.92rem;line-height:1.7}
+@media(max-width:760px){
+  .ink-page .hero{grid-template-columns:minmax(0,1fr)}
+  .ink-page .hero h1 br{display:none}
+  .ink-page .hero h1{font-size:clamp(1.7rem,7.6vw,2.4rem)}
+  .outline-entry{padding:16px;gap:14px}
+  .outline-entry svg{display:none}
+  .ink-preview{padding:12px}
+  .wire-list li{padding-left:0}
+  .wire-list li:before{display:block;position:static;margin-bottom:6px}
+  .wire-list li>div,.wire-list button{grid-template-columns:1fr 18px 1fr;font-size:.88rem;padding:10px 8px;gap:4px}
+  .wire-list em{display:block;font-size:.82rem}
+  .picker{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:12px 12px 0}
+  .picker span{grid-row:1;grid-column:1/-1}
+  .chapter .wire-note{padding:10px 12px 14px}
+}
+@media print{.node-view,.ink-preview,.outline-entry{display:none}.wire-list li{break-inside:avoid}.wire-list button,.wire-list em,.wire-list b,.wire-list i{color:#111!important;background:white}}

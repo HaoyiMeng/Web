@@ -4,6 +4,8 @@ A personal interactive study space focused on physics, aerospace and music.
 
 ## Features
 
+- Blender hand outlines (`blender-outline.html`), linked from 3D Studio and Study Notes. The width preview is a schematic. The geometry and shader diagrams are built from the socket lists, which remain readable without JavaScript.
+
 - Blender basics (`blender-character-controls.html`): general Chinese notes explaining the 3D Cursor, object origins, transform pivots, coordinate axes and view navigation, followed by bones, cameras, lights and display basics. Includes an interactive origin/cursor/orbit comparison and searchable shortcuts. Listed under Study Notes.
 
 - Glauert formula reference (`formulas.html#glauert`): Fourier coefficients, ideal and zero-lift incidence, circulation and lift in one card, linked to the full Study Notes derivation. The first-order card retains perturbations and pressure; overlapping solution results are consolidated into Glauert. Pressure formulas use LaTeX; the shared MathML fraction helper groups each operand to ensure exactly two children.
