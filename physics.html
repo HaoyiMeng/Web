@@ -14,26 +14,24 @@
 <link rel="stylesheet" href="./assets/sections.css" />
 <link rel="stylesheet" href="./assets/workspace-v3.css" />
 <link rel="stylesheet" href="./assets/physics-catalog.css?v=20261123b" />
-<script type="module" src="./js/navigation.mjs"></script>
-<script type="module" src="./js/site.mjs"></script>
 
+
+
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page physics-catalog">
+<body class="workspace-page physics-catalog" data-area="physics" data-page="physics" data-hub>
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header" id="top"><a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Physics Lab</span></header>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics" aria-current="page">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
 <main id="main-content" class="workspace-main"><section class="workspace-intro" aria-labelledby="workspace-title">
-  <a class="workspace-back" href="./index.html">← Back to workspace</a>
+  
   <span class="workspace-kicker">03 / VISUAL SCIENCE</span>
-  <h1 id="workspace-title">航空航天物理<em>可视化实验。</em></h1>
-  <p>把公式、假设和曲线变成可以操作的模型。</p></section><div class="desk-label"><strong>EXPERIMENTS</strong><span>5 个交互实验</span></div>
-<div class="physics-categories" aria-label="学科分类"><span class="category-propulsion">推进系统 · 1 个实验</span><span class="category-aero">空气动力学 · 4 个实验</span></div>
-<nav class="space-grid space-grid--submenu" aria-label="Physics Lab 工具目录"><a href="./nozzle.html" class="space-card physics-card physics-card--propulsion">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4l5 5h3l5-5h3M2 19h4l5-5h3l5 5h3M3 12h18"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--nozzle" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M4 10C35 10 40 48 70 48s40-38 72-38M4 95C35 95 40 57 70 57s40 38 72 38"/><path d="M2 53h144" stroke-dasharray="4 7"/><path d="M97 19v75" stroke-dasharray="2 5"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">DE LAVAL NOZZLE</span><strong class="space-title">拉瓦尔喷管与可压缩流</strong><span class="space-description">从背压到阻塞流与正激波。</span></div>
-   <div class="tile-tags"><span>可压缩流</span><span>准一维模型</span></div>
- </a>
-<a href="./potential-flow.html" class="space-card physics-card physics-card--aero">
+  <h1 id="workspace-title">物理实验</h1><p>从流场到机翼，改变参数，观察模型怎样响应。</p></section><section class="hs-group"><h2>空气动力学<small>AERODYNAMICS</small></h2><nav aria-label="空气动力学" class="space-grid space-grid--submenu"><a href="./potential-flow.html" class="space-card physics-card physics-card--aero">
    <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 7c5-8 15-8 20 0M2 17c5 8 15 8 20 0M3 12h4m10 0h4M12 3v4m0 10v4"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
    <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><circle cx="52" cy="53" r="8"/><circle cx="95" cy="53" r="8"/><path d="M52 45C40-10 110-10 95 45M52 61C40 116 110 116 95 61M52 45C30-35 125-35 95 45M52 61C30 142 125 142 95 61M60 53h27"/></svg></span>
    <div class="tile-main"><span class="tile-overline">POTENTIAL FLOW &amp; SUPERPOSITION</span><strong class="space-title">势流与流场叠加</strong><span class="space-description">自由组合源、汇、点涡与偶极子，探索 φ 与 ψ。</span></div>
@@ -51,10 +49,16 @@
   <div class="tile-main"><span class="tile-overline">THIN AIRFOIL &amp; SMALL PERTURBATIONS</span><strong class="space-title">薄翼小扰动理论</strong><span class="space-description">从切向条件到 Cp：迎角、弯度、厚度的各自贡献。</span></div>
   <div class="tile-tags"><span>薄翼理论</span><span>压力与升力</span></div>
  </a>
-<a href="./finite-wing-wake.html#wake-model" class="space-card physics-card physics-card--aero"><div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 9h20M5 9v12m5-12v12m4-12v12m5-12v12"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div><span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M10 40Q74-20 138 40M10 50h128v12H10zM25 98V66m24 20V66m50 0v20m24-20v32"/><path d="M20 73l5-7 5 7m14 0 5-7 5 7m40 6 5 7 5-7m14 12 5 7 5-7"/></svg></span><div class="tile-main"><span class="tile-overline">FINITE WING WAKE</span><strong class="space-title">附着环量与尾迹涡</strong><span class="space-description">改变环量形状、峰值和翼展，观察尾迹方向及强度。</span></div><div class="tile-tags"><span>三维涡面</span><span>环量导数</span></div></a></nav>
+<a href="./finite-wing-wake.html#wake-model" class="space-card physics-card physics-card--aero"><div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 9h20M5 9v12m5-12v12m4-12v12m5-12v12"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div><span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M10 40Q74-20 138 40M10 50h128v12H10zM25 98V66m24 20V66m50 0v20m24-20v32"/><path d="M20 73l5-7 5 7m14 0 5-7 5 7m40 6 5 7 5-7m14 12 5 7 5-7"/></svg></span><div class="tile-main"><span class="tile-overline">FINITE WING WAKE</span><strong class="space-title">附着环量与尾迹涡</strong><span class="space-description">改变环量形状、峰值和翼展，观察尾迹方向及强度。</span></div><div class="tile-tags"><span>三维涡面</span><span>环量导数</span></div></a></nav></section>
+<section class="hs-group"><h2>推进与可压缩流<small>PROPULSION</small></h2><nav aria-label="推进与可压缩流" class="space-grid space-grid--submenu"><a href="./nozzle.html" class="space-card physics-card physics-card--propulsion">
+   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4l5 5h3l5-5h3M2 19h4l5-5h3l5 5h3M3 12h18"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+   <span class="tile-art tile-art--nozzle" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M4 10C35 10 40 48 70 48s40-38 72-38M4 95C35 95 40 57 70 57s40 38 72 38"/><path d="M2 53h144" stroke-dasharray="4 7"/><path d="M97 19v75" stroke-dasharray="2 5"/></svg></span>
+   <div class="tile-main"><span class="tile-overline">DE LAVAL NOZZLE</span><strong class="space-title">拉瓦尔喷管与可压缩流</strong><span class="space-description">从背压到阻塞流与正激波。</span></div>
+   <div class="tile-tags"><span>可压缩流</span><span>准一维模型</span></div>
+ </a></nav></section><a class="hs-related" href="./study-notes.html#foundation-title"><strong>空气动力学笔记 ↗</strong><span>从理论假设与推导回到实验</span></a>
 <div class="desk-subnote"><strong>STUDIO NOTE</strong><span>每个实验都尽量标注物理假设和适用范围。可视化帮助理解，但不能代替模型验证。</span></div>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>Back anytime. Keep exploring.</span></div></main>
-<footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+</main>
+<footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
 </body>
 </html>

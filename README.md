@@ -2,6 +2,10 @@
 
 A personal interactive study space focused on physics, aerospace and music.
 
+## Workspace layout
+
+The six sections share `assets/studio.css` for responsive layouts and `js/studio.mjs` for page search and the active table of contents. The global navigation and return links work without JavaScript. For a new public page, reuse the header, set the section in `data-area`, register the page in `js/studio-catalog.mjs` and add it to `sitemap.xml`. Run `node --test tests/studio-directory.test.mjs` to check the directory.
+
 ## Features
 
 - 3D Studio (`blender.html`) links to two task guides and a bilingual Blender 4.5 reference. Keep deep links stable when changing the guides.

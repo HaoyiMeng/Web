@@ -13,17 +13,24 @@
   <link rel="stylesheet" href="./assets/workspace-v3.css" />
   <link rel="stylesheet" href="./assets/intervals.css" />
   <link rel="stylesheet" href="./assets/interval-feedback-v2.css" />
-  <script type="module" src="./js/site.mjs"></script>
+  
   <script type="module" src="./js/interval-compare-ui.mjs?v=20261203-2"></script>
 <link rel="stylesheet" href="./assets/interval-compare.css" />
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page interval-page compare-page">
+<body class="workspace-page interval-page compare-page" data-area="music" data-page="interval-compare">
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header"><a class="brand" href="./index.html"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Music Lab</span></header>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music" aria-current="true">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
 <main class="workspace-main" id="main-content">
 <section class="workspace-intro" aria-labelledby="workspace-title">
-<a class="workspace-back" href="./music.html">← 返回 Music Lab</a><span class="workspace-kicker">EAR TRAINING / 02</span>
-<h1 id="workspace-title">两段距离，<em>哪一段更远？</em></h1>
+<a class="workspace-back" href="./music.html">← 音乐练习</a><span class="workspace-kicker">EAR TRAINING / 02</span>
+<h1 id="workspace-title">音程大小比较</h1>
 <p>先听 A，再听 B。比较每组两个音之间的距离，不用先认出音程名称。</p></section>
 <noscript>请开启 JavaScript，以播放声音并进行音程比较。</noscript>
 <div class="ear-layout">
@@ -50,5 +57,5 @@
 <div class="ear-option"><label for="volume">音量 <output id="volume-value" for="volume">35%</output></label><input id="volume" type="range" min="0" max="100" value="35" /></div>
 <p class="ear-small">更换出题设置会结束当前题，成绩保留。设置仅保存在此浏览器；重置本轮会清零成绩。</p></aside></div>
 <details class="ear-guide"><summary>怎么练？</summary><p>先从同起始音、较大的半音差开始。听 A、B 各自的两个音，比较它们的距离；不要只比较两组的最高音。熟悉后减小差值，再切换独立随机起音。</p><p>本工具比较十二平均律中 1–12 半音的距离，不含同度。反馈按常见音程名称归类；增四度与减五度同为 6 半音，合并显示。音名表示实际音高，不代表唯一的乐谱拼写。相等指半音距离相同，即使两组起音不同。</p><p>声音沿用音程听辨的浏览器合成音色，无需麦克风。切换题目、设置或离开页面会停止播放。手机请调高媒体音量并保持页面在前台。</p></details>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>One comparison at a time.</span></div>
-</main><footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer></div></body></html>
+
+</main><footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>

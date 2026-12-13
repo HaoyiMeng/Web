@@ -13,34 +13,31 @@
   <link rel="stylesheet" href="./assets/styles.css" />
   <link rel="stylesheet" href="./assets/sections.css" />
   <link rel="stylesheet" href="./assets/bass.css" />
-  <script type="module" src="./js/navigation.mjs"></script>
-  <script type="module" src="./js/site.mjs"></script>
+  
+  
   <script type="module" src="./js/bass-ui.mjs"></script>
   <link rel="stylesheet" href="./assets/math-standards.css?v=20261123a">
   <script type="module" src="./js/math-typeset.mjs?v=20261123a"></script>
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="bass-page">
+<body class="bass-page" data-area="music" data-page="bass">
   <div class="site-shell">
-    <header class="site-header" id="top">
-      <a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a>
-      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开导航菜单"><span></span><span></span><span></span></button>
-      <nav class="nav" id="primary-nav" aria-label="主要导航">
-        <a class="nav-direct" href="./physics.html">Physics Lab</a>
-        <a class="nav-direct" href="./music.html" aria-current="page">Music Lab</a>
-        <a class="nav-direct" href="./library.html">Library</a>
-        <a class="nav-direct" href="./focus.html">Focus Mode</a>
-      </nav>
-      <span class="nav-pill"><span class="live-dot"></span>Independent learning space</span>
-    </header>
+    <a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music" aria-current="true">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
     <main id="main-content" class="page-main">
       <section class="page-intro section" aria-labelledby="page-title">
         <nav class="breadcrumbs" aria-label="页面位置"><a href="./index.html">首页</a><span aria-hidden="true"> / </span><a href="./music.html">Music Lab</a><span aria-hidden="true"> / </span><span aria-current="page">贝斯指板 · Bass Fretboard</span></nav>
         <div class="overline">MUSIC LAB / EXPERIMENT</div>
-        <h1 id="page-title">贝斯指板与<em>音程和弦。</em></h1>
-        <p>认一个音，比较两个音，或从一个根音展开整个和弦。</p>
+        <h1 id="page-title">贝斯指板与乐理</h1>
+        <p>四弦标准调弦 E1–A1–D2–G2。点一个音查音名，点两个音看音程，或从根音展开和弦。</p>
       </section>
       <section class="lab section music-section" id="fretboard-lab" aria-labelledby="bass-heading">
-        <div class="section-heading"><div><div class="overline">FRETBOARD EXPLORER</div><h2 id="bass-heading">把声音看清楚<span class="period">.</span></h2></div><p>标准四弦贝斯 · 实际发声音高<br />E1–A1–D2–G2 · 0–12 品</p></div>
+        <h2 class="hs-sr" id="bass-heading">四弦贝斯指板</h2>
         <div class="lab-surface bass-surface">
           <div class="bass-toolbar"><div><strong>点选 · 比较 · 聆听</strong><p id="selection-help">点击任一位置，查看音名与实际音高。</p></div><div class="sound-controls"><button id="sound-toggle" class="bass-button sound-toggle" type="button" role="switch" aria-checked="false" aria-describedby="sound-status">声音：关</button><label for="bass-volume">音量 <output id="volume-value" for="bass-volume">80%</output><input id="bass-volume" type="range" min="0" max="100" step="1" value="80" /></label></div></div>
           <fieldset class="fret-modes"><legend>练习模式</legend><label><input type="radio" name="fret-mode" value="single" checked /><span><strong>单音探索</strong><small>点击认音与试听</small></span></label><label><input type="radio" name="fret-mode" value="interval" /><span><strong>音程辨识</strong><small>比较两个音</small></span></label><label><input type="radio" name="fret-mode" value="chord" /><span><strong>和弦探索</strong><small>标出和弦音并合奏</small></span></label></fieldset>
@@ -71,7 +68,7 @@
         <noscript><p>请开启 JavaScript，以使用单音、音程与和弦探索功能。</p></noscript>
       </section>
     </main>
-    <footer class="footer"><span>✳ HAOYI STUDIO</span><span>Built out of curiosity. © <span id="current-year">2026</span></span><span>Made to learn, not to impress.</span></footer>
+    <footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
   </div>
 </body>
 </html>

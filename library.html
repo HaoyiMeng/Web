@@ -13,47 +13,50 @@
 <link rel="stylesheet" href="./assets/styles.css" />
 <link rel="stylesheet" href="./assets/sections.css" />
 <link rel="stylesheet" href="./assets/workspace-v3.css" />
-<script type="module" src="./js/navigation.mjs"></script>
-<script type="module" src="./js/site.mjs"></script>
 
+
+
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page">
+<body class="workspace-page" data-area="library" data-page="library" data-hub>
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header" id="top"><a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Library</span></header>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="page">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
 <main id="main-content" class="workspace-main"><section class="workspace-intro" aria-labelledby="workspace-title">
-  <a class="workspace-back" href="./index.html">← Back to workspace</a>
+  
   <span class="workspace-kicker">04 / KNOWLEDGE</span>
-  <h1 id="workspace-title">工程科学知识与<em>学习资料。</em></h1>
-  <p>把零散的问题慢慢串成自己的知识地图。</p></section><div class="desk-label"><strong>YOUR COLLECTION</strong><span>04 LIVE</span></div>
-<nav class="space-grid space-grid--submenu" aria-label="Library 工具目录">
-
-<a href="./numbers.html" class="space-card space-card--numbers">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-4 18M18 3l-4 18M3 9h18M2 15h18"/></svg></span></div>
-   <span class="tile-art tile-art--numbers" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M8 24c36 0 39-14 66-14s39 14 65 14M8 44c33 0 35-14 66-14s35 14 65 14M8 70c33 0 35 14 66 14s35-14 65-14M8 90c36 0 39 14 66 14s39-14 65-14M43 57c15-17 45-12 71 0-28 8-56 11-71 0Z"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">DIMENSIONLESS NUMBERS</span><strong class="space-title">无量纲数</strong><span class="space-description">从公式读懂流动，连接物理与应用。</span></div>
-   <div class="tile-tags"><span>Re · Ma · Nu</span><span>13 个数字</span></div>
- </a>
-<a href="./formulas.html" class="space-card space-card--formulas">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l7 8-7 8h12M4 4h2M4 20h2"/></svg></span></div>
-   <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="42" y="19" width="65" height="68" rx="5" stroke-dasharray="4 4"/><path d="M8 53h33M107 53h33M56 37h36M56 53h24M56 69h36"/><circle cx="91" cy="53" r="3"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">FLUID MECHANICS EQUATIONS</span><strong class="space-title">流体力学公式</strong><span class="space-description">从平衡方程到推导，读懂每一项的意义。</span></div>
-   <div class="tile-tags"><span>质量 · 动量 · 能量</span><span>逐步推导</span></div>
+  <h1 id="workspace-title">学习资料库</h1><p>从问题出发选一条阅读路线，或直接查找公式和无量纲数。</p></section><section class="hs-group"><h2>系统学习<small>STUDY</small></h2><nav aria-label="系统学习" class="space-grid space-grid--submenu"><a href="./study-notes.html" class="space-card space-card--notes">
+   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 4v14H7V3Zm10 0v4h4M10 12h8M10 16h6M3 7v14"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+   <span class="tile-art tile-art--notes" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="27" y="14" width="77" height="88" rx="6"/><path d="M46 39h40M46 53h40M46 67h31M46 81h24"/><path d="M89 13v18h18"/></svg></span>
+   <div class="tile-main"><span class="tile-overline">STUDY NOTES</span><strong class="space-title">学习笔记</strong><span class="space-description">按学科与理论关系分类的学习笔记。</span></div>
+   <div class="tile-tags"><span>工程科学 · Blender</span><span>原理 · 操作</span></div>
  </a>
 <a href="./reading-paths.html" class="space-card space-card--book">
    <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1m0-14v14"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
    <span class="tile-art tile-art--book" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M10 21c25-6 43-3 61 10v63C53 80 35 77 10 84V21ZM71 31c18-13 37-16 61-10v63c-24-7-43-4-61 10V31Z"/><path d="M20 37h34M20 49h34M90 37h30M90 49h30"/></svg></span>
    <div class="tile-main"><span class="tile-overline">TOPIC READING PATHS</span><strong class="space-title">专题阅读路线</strong><span class="space-description">跟着问题寻找下一份资料。</span></div>
    <div class="tile-tags"><span>Physics</span><span>Music</span></div>
+ </a></nav></section>
+<section class="hs-group"><h2>公式速查<small>REFERENCE</small></h2><nav aria-label="公式速查" class="space-grid space-grid--submenu"><a href="./formulas.html" class="space-card space-card--formulas">
+   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l7 8-7 8h12M4 4h2M4 20h2"/></svg></span><span aria-hidden="true" class="tile-arrow">↗</span></div>
+   <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="42" y="19" width="65" height="68" rx="5" stroke-dasharray="4 4"/><path d="M8 53h33M107 53h33M56 37h36M56 53h24M56 69h36"/><circle cx="91" cy="53" r="3"/></svg></span>
+   <div class="tile-main"><span class="tile-overline">FLUID MECHANICS EQUATIONS</span><strong class="space-title">流体力学公式</strong><span class="space-description">从平衡方程到推导，读懂每一项的意义。</span></div>
+   <div class="tile-tags"><span>质量 · 动量 · 能量</span><span>逐步推导</span></div>
  </a>
-<a href="./study-notes.html" class="space-card space-card--notes">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 4v14H7V3Zm10 0v4h4M10 12h8M10 16h6M3 7v14"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--notes" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="27" y="14" width="77" height="88" rx="6"/><path d="M46 39h40M46 53h40M46 67h31M46 81h24"/><path d="M89 13v18h18"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">STUDY NOTES</span><strong class="space-title">学习笔记</strong><span class="space-description">按学科与理论关系分类的学习笔记。</span></div>
-   <div class="tile-tags"><span>工程科学 · Blender</span><span>原理 · 操作</span></div>
- </a></nav>
-<div class="desk-subnote"><strong>STUDIO NOTE</strong><span>这里会优先整理真正用于学习的内容，而不是为凑数量发布文章。</span></div>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>Back anytime. Keep exploring.</span></div></main>
-<footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+<a href="./numbers.html" class="space-card space-card--numbers">
+   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-4 18M18 3l-4 18M3 9h18M2 15h18"/></svg></span><span aria-hidden="true" class="tile-arrow">↗</span></div>
+   <span class="tile-art tile-art--numbers" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M8 24c36 0 39-14 66-14s39 14 65 14M8 44c33 0 35-14 66-14s35 14 65 14M8 70c33 0 35 14 66 14s35-14 65-14M8 90c36 0 39 14 66 14s39-14 65-14M43 57c15-17 45-12 71 0-28 8-56 11-71 0Z"/></svg></span>
+   <div class="tile-main"><span class="tile-overline">DIMENSIONLESS NUMBERS</span><strong class="space-title">无量纲数</strong><span class="space-description">从公式读懂流动，连接物理与应用。</span></div>
+   <div class="tile-tags"><span>Re · Ma · Nu</span><span>13 个数字</span></div>
+ </a></nav></section><a class="hs-related" href="./physics.html"><strong>物理实验 ↗</strong><span>用交互模型验证公式</span></a>
+<div class="desk-subnote"><strong>STUDIO NOTE</strong><span>学习笔记按知识关系组织。专题阅读路线把同一问题的笔记、公式和实验放在一起。</span></div>
+</main>
+<footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
 </body>
 </html>

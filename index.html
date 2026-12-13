@@ -5,55 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0b0e13" />
 <meta name="description" content="Haoyi Studio 个人学习工作台：航空航天物理可视化实验、音乐节拍与贝斯指板、工程科学资料库，以及专注计时。" />
-<title>Haoyi Studio｜物理实验、音乐练习与专注学习</title>
+<title>Haoyi Studio｜专注、音乐、物理、资料库、语言与渲染</title>
 <link rel="canonical" href="https://haoyistudio.com/" />
-<meta property="og:title" content="Haoyi Studio｜物理实验、音乐练习与专注学习" />
+<meta property="og:title" content="Haoyi Studio｜专注、音乐、物理、资料库、语言与渲染" />
 <meta property="og:description" content="Haoyi Studio 个人学习工作台：航空航天物理可视化实验、音乐节拍与贝斯指板、工程科学资料库，以及专注计时。" />
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 <link rel="stylesheet" href="./assets/styles.css" />
 <link rel="stylesheet" href="./assets/sections.css" />
 <link rel="stylesheet" href="./assets/workspace-v3.css" />
-<script type="module" src="./js/navigation.mjs"></script>
-<script type="module" src="./js/site.mjs"></script>
+
+
 <script type="module" src="./js/dashboard.mjs"></script>
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page">
+<body class="workspace-page" data-area="index" data-page="index" data-hub>
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header" id="top"><a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">My workspace</span></header>
-<main id="main-content" class="workspace-main"><section class="workspace-intro" aria-labelledby="workspace-title"><span class="workspace-kicker">A PERSONAL LEARNING WORKSPACE</span><h1 id="workspace-title">物理实验、音乐练习与<em>专注学习。</em></h1><p>你的知识实验室。学习、练琴、专注和收集灵感，都从这里开始。</p></section><div class="desk-label"><strong>YOUR SPACES</strong><span>SIX WAYS TO EXPLORE · 01 — 06</span></div>
-<nav class="space-grid" aria-label="选择空间"><a href="./focus.html" class="space-card space-card--focus">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.2-3.2M9 2h6M12 5V3"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--focus" aria-hidden="true"><svg viewBox="0 0 148 106"><circle cx="78" cy="48" r="37"/><circle cx="78" cy="48" r="28" stroke-dasharray="3 5"/><path d="M78 48l18-18M78 48l-11-20"/><path d="M78 11V1M42 48H31M78 85v11M115 48h11"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">01 / FOCUS & TASKS</span><strong class="space-title">专注与任务</strong><span class="space-description">专注计时、学习任务与每日进度。</span></div>
-   <div class="tile-tags"><span>Timer</span><span>Tasks</span><span>Progress</span></div>
- </a>
-<a href="./music.html" class="space-card space-card--music">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m4-15v18m4-12v6m4-10v14m4-9v4"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--music" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M4 55c8 0 9-37 17-37s8 70 17 70 8-79 17-79 8 92 16 92 8-74 17-74 8 48 16 48 9-37 17-37 8 28 17 28"/><path d="M1 54h144" stroke-dasharray="3 6"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">02 / MUSIC PRACTICE</span><strong class="space-title">音乐练习</strong><span class="space-description">节拍器、贝斯指板、音程与和弦。</span></div>
-   <div class="tile-tags"><span>Metronome</span><span>Bass</span></div>
- </a>
-<a href="./physics.html" class="space-card space-card--physics">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--physics" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M5 26c34 0 39 26 70 26 28 0 41-28 68-28M5 89c34 0 39-26 70-26 28 0 41 29 68 29"/><path d="M0 57H148" stroke-dasharray="4 6"/><path d="M95 34l6 20-6 20M116 27l7 26-7 25"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">03 / PHYSICS LAB</span><strong class="space-title">物理可视化实验</strong><span class="space-description">流体力学、空气动力学与喷管模拟。</span></div>
-   <div class="tile-tags"><span>Fluid Mechanics</span><span>Models</span></div>
- </a>
-<a href="./library.html" class="space-card space-card--library">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v15h5V5H3Zm7-1v16h5V4h-5Zm7 2 3-1 3 14-3 1-3-14Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art tile-art--library" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="14" y="25" width="20" height="71" rx="3" transform="rotate(-10 14 25)"/><rect x="45" y="15" width="20" height="80" rx="3"/><rect x="76" y="29" width="20" height="66" rx="3" transform="rotate(5 76 29)"/><path d="M11 98h103M25 41v35M55 25v51M86 45v35"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">04 / LEARNING LIBRARY</span><strong class="space-title">学习资料库</strong><span class="space-description">无量纲数、工程公式与阅读路线。</span></div>
-   <div class="tile-tags"><span>Notes</span><span>Reading</span></div>
- </a>
-<a href="./language.html" class="space-card space-card--language"><div class="tile-top"><span class="tile-icon" lang="ja">あ</span><span class="tile-arrow" aria-hidden="true">↗</span></div><div class="tile-main"><span class="tile-overline">05 / LANGUAGE LAB</span><strong class="space-title">语言学习</strong><span class="space-description">词汇矩阵、语法与语言结构探索。</span></div><div class="tile-tags"><span>Japanese</span><span>Kana Matrix</span></div></a><a href="./blender.html" class="space-card space-card--library"><div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7l10-5ZM2 7l10 5 10-5M12 12v10"/></svg></span></div><span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="m74 9 44 24v48l-44 24-44-24V33L74 9ZM30 33l44 24 44-24M74 57v48"/><path d="M7 79h18M123 79h18M74 1v6"/></svg></span><div class="tile-main"><span class="tile-overline">06 / 3D STUDIO</span><strong class="space-title">渲染 / 动画</strong><span class="space-description">学旋转中心与描边，查 Blender 修改器和节点。</span></div><div class="tile-tags"><span>Blender</span><span>3D · Animation</span></div></a></nav>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
+<main id="main-content" class="workspace-main"><section class="workspace-intro hs-home-intro" aria-labelledby="workspace-title">
+<div><span class="workspace-kicker">HAOYI STUDIO　/　WORKSPACE</span><h1 id="workspace-title">我的学习空间</h1></div>
+<a class="hs-resume" href="./timer.html"><span>开始专注</span> <b aria-hidden="true">↗</b></a></section>
+<nav class="hs-spaces" aria-label="选择空间">
+<a href="./focus.html" class="hs-space" data-area="focus"><span class="hs-number">01　/　FOCUS</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="71" cy="50" r="37" fill="currentColor" opacity=".14"/><circle cx="71" cy="50" r="33" stroke-width="2.4"/><circle cx="71" cy="50" r="25" stroke-dasharray="1 5.55" stroke-width="3"/><path fill="currentColor" opacity=".55" d="M71 50V25a25 25 0 0 1 21.65 37.5Z"/><path d="M71 26V50L92 62M64 7H78M71 7V16M95 24l6-6" stroke-width="3"/><circle cx="71" cy="50" r="4" fill="currentColor"/><path d="M16 40h12m-19 9h15m-4 9h8"/></svg>
+<strong>专注与任务</strong><span class="hs-desc">计时、任务清单与每日记录</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+<a href="./music.html" class="hs-space" data-area="music"><span class="hs-number">02　/　MUSIC LAB</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><g transform="rotate(-13 70 50)"><circle cx="64" cy="48" r="38" fill="currentColor" opacity=".13"/><circle cx="64" cy="48" r="36" stroke-width="2.5"/><path d="M35 48a29 29 0 0 1 29-29M40 48a24 24 0 0 1 24-24M64 77a29 29 0 0 0 29-29M64 72a24 24 0 0 0 24-24" opacity=".65"/><circle cx="64" cy="48" r="13" fill="currentColor"/><circle cx="64" cy="48" r="3" fill="#382856"/><path d="M119 28v37l-23 13" stroke-width="3"/><rect x="114" y="21" width="10" height="10" rx="3" fill="currentColor"/><path d="m88 82 12-7" stroke-width="6"/></g></svg>
+<strong>音乐练习</strong><span class="hs-desc">节拍、练耳、贝斯与乐队</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+<a href="./physics.html" class="hs-space" data-area="physics"><span class="hs-number">03　/　PHYSICS LAB</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><g transform="rotate(-8 70 50)"><path d="M9 29Q44 5 88 23T134 33M7 39Q37 14 92 33T134 42M8 67Q35 73 79 65T135 60M8 75Q35 83 77 75T135 69" opacity=".62"/><path d="M19 54Q26 26 78 39L130 54Q80 52 47 60Q15 66 19 54Z" fill="currentColor" fill-opacity=".29" stroke-width="2.3"/><path d="M21 54H129" stroke-dasharray="4 5"/><path d="m56 51 9-36m-7 6 7-6 3 8" stroke-width="2.2"/></g></svg>
+<strong>物理实验</strong><span class="hs-desc">势流、翼型与喷管模拟</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+<a href="./library.html" class="hs-space" data-area="library"><span class="hs-number">04　/　LIBRARY</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><g transform="rotate(-7 70 50)"><path d="M21 48 69 70 116 48v13L68 83 21 61Z" fill="#46332c"/><path d="M21 38 68 18 116 38v11L68 70 21 49Z" fill="#674c31"/><path d="M68 57v25M108 59 70 77M108 47 70 65"/><path d="M21 38 69 15 116 37 68 58Z" fill="currentColor" fill-opacity=".42" stroke-width="2"/><path d="M36 31 84 51M63 27l20 9M58 31l14 6" stroke-width="2"/><path d="m90 55 11-5v20l-5-3-6 7Z" fill="currentColor"/></g></svg>
+<strong>学习资料库</strong><span class="hs-desc">公式、笔记与专题阅读路线</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+<a href="./language.html" class="hs-space" data-area="language"><span class="hs-number">05　/　LANGUAGE LAB</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><g transform="rotate(-12 68 48)"><rect x="22" y="11" width="55" height="60" rx="10" fill="currentColor" fill-opacity=".12"/><path d="M32 41h33M49 23v37" stroke-dasharray="3 5"/><text x="49" y="51" text-anchor="middle" fill="currentColor" stroke="none" font-size="32" lang="ja">か</text></g><g transform="rotate(10 92 53)"><rect x="61" y="19" width="57" height="64" rx="11" fill="#482c45" stroke-width="2.3"/><path d="M68 51h42M90 26v50" stroke-dasharray="2 5" opacity=".35"/><text x="90" y="64" font-size="39" text-anchor="middle" stroke="none" fill="currentColor" lang="ja">あ</text></g></svg>
+<strong>语言学习</strong><span class="hs-desc">从日语假名开始探索词汇</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+<a href="./blender.html" class="hs-space" data-area="blender"><span class="hs-number">06　/　3D STUDIO</span>
+<svg class="hs-art" viewBox="0 0 140 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" aria-hidden="true"><path d="m18 68 50 21 55-24M70 14V4M14 74l18-9M110 77l17 8" stroke-dasharray="3 4"/><path d="M32 29 72 9 111 29 111 62 71 83 32 62Z" fill="currentColor" fill-opacity=".1" stroke-width="2"/><path d="M32 29 72 9 111 29 71 50Z" fill="currentColor" fill-opacity=".45"/><path d="M71 50 111 29v33L71 83Z" fill="currentColor" fill-opacity=".23"/><path d="M32 29 71 50V83M71 50l40-21M72 9v32L32 62m40-21 39 21" stroke-dasharray="3 4"/><g fill="currentColor"><circle cx="32" cy="29" r="2.5"/><circle cx="71" cy="50" r="2.5"/><circle cx="71" cy="83" r="2.5"/><circle cx="111" cy="29" r="2.5"/><circle cx="111" cy="62" r="2.5"/><circle cx="32" cy="62" r="2.5"/><circle cx="72" cy="9" r="2.5"/></g></svg>
+<strong>渲染 / 动画</strong><span class="hs-desc">Blender 操作教程与节点词典</span><span class="hs-arrow" aria-hidden="true">↗</span></a>
+</nav>
 <div class="workspace-bottom">
 <section class="today-summary" aria-label="今日学习概览">
- <div class="today-summary-title"><span class="workspace-kicker">TODAY / A LITTLE PROGRESS</span><h2>Every minute counts.</h2><p id="dashboard-activity">从一个小目标开始就好。</p></div>
+ <div class="today-summary-title"><span class="workspace-kicker">TODAY　/　FOCUS</span><h2>今日专注</h2><p id="dashboard-activity">从一个小目标开始就好。</p></div>
  <div class="today-summary-numbers"><div><strong id="dashboard-minutes">0</strong><span>今日专注分钟</span></div><div><strong id="dashboard-sessions">0</strong><span>已完成的轮次</span></div></div>
- <a href="./timer.html" class="today-summary-link">Start a focus session ↗</a>
+ <a href="./timer.html" class="today-summary-link">打开计时器 ↗</a>
 </section>
 <section class="quick-panel" data-quick-panel aria-labelledby="quick-heading">
- <header class="quick-head"><h2 id="quick-heading" data-quick-heading>Quick access</h2><span>JUMP RIGHT IN</span></header>
+ <header class="quick-head"><h2 id="quick-heading" data-quick-heading>常用工具</h2><span>QUICK ACCESS</span></header>
  <div class="quick-grid"><a class="quick-row" href="./nozzle.html" data-quick-row data-category="physics">
 <span class="quick-icon" data-quick-icon><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4l5 5h3l5-5h3M2 19h4l5-5h3l5 5h3M3 12h18"/></svg></span>
 <span class="quick-copy"><strong data-quick-title>拉瓦尔喷管</strong><small data-quick-subtitle>De Laval Nozzle · 可压缩流</small></span>
@@ -72,8 +76,8 @@
 <span class="quick-arrow" aria-hidden="true">↗</span></a></div>
 </section>
 </div>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>A growing archive of things worth understanding.</span></div></main>
-<footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+</main>
+<footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
 </body>
 </html>

@@ -14,35 +14,44 @@
 <link rel="stylesheet" href="./assets/sections.css">
 <link rel="stylesheet" href="./assets/workspace-v3.css">
 <link rel="stylesheet" href="./assets/study-notes.css?v=20261127b">
-<script type="module" src="./js/site.mjs"></script>
+
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page study-notes-page">
+<body class="workspace-page study-notes-page" data-area="library" data-page="study-notes">
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header" id="top"><a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Library / Notes</span></header>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
 <main id="main-content" class="workspace-main">
 <section class="workspace-intro" aria-labelledby="notes-title">
 <a class="workspace-back" href="./library.html">← 返回学习资料库</a>
 <span class="workspace-kicker">04 / KNOWLEDGE / STUDY NOTES</span>
-<h1 id="notes-title">学习笔记<em> · Study Notes.</em></h1>
-<p>按学科和学习任务组织知识。工程科学笔记保留推导与图解，创作工具笔记整理原理、操作和排查过程；从基础出发，也可以直接查阅某个专题。</p>
+<h1 id="notes-title">学习笔记</h1>
+<p>按主题找一篇笔记，或从知识图开始了解各章之间的联系。</p>
+<nav class="hs-jumps" aria-label="学科索引"><a href="#foundation-title">势流基础</a><a href="#airfoil-title">二维翼型</a><a href="#three-title">三维机翼</a><a href="#creative-tools-title" data-area="blender">Blender</a><a href="./reading-paths.html">专题路线 ↗</a></nav>
 </section>
-<div class="notes-guide"><span>SUBJECT / CREATIVE TOOLS</span><span>02 GUIDES · 01 DICTIONARY</span></div>
-<section class="topic-group" aria-labelledby="creative-tools-title"><div class="topic-group-head"><span>CREATIVE TOOLS / 创作工具</span><h2 id="creative-tools-title">Blender 操作与渲染</h2><p>按任务打开教程，或在词典里查工具。<a href="./blender.html">渲染 / 动画目录 ↗</a></p></div><div class="topic-grid">
-<a class="topic-card" href="./blender-character-controls.html"><div class="topic-meta"><span>操作教程 / 01</span><span aria-hidden="true">↗</span></div><h3>如何设置旋转中心？</h3><p>让物体绕指定点转、把原点移到门轴，或围着选中部位观察。比较游标、物体原点和视图中心。</p><small>变换与视图 · 骨骼与 IK · 相机</small></a>
-<a class="topic-card" href="./blender-outline.html"><div class="topic-meta"><span>操作教程 / 02</span><span aria-hidden="true">↗</span></div><h3>如何描边与勾线？</h3><p>分别给整个物体和局部网格描边。对照手、脸、衣服和头发调线宽，给表面细节补线。</p><small>线宽预览 · 3 张接线图 · 常见故障</small></a>
-<a class="topic-card" href="./blender-dictionary.html"><div class="topic-meta"><span>速查词典 / BLENDER</span><span aria-hidden="true">↗</span></div><h3>修改器与节点</h3><p>用「衣服加厚」找 Solidify，用 Backfacing 找到它所属的节点。查用途、常用设置与输入输出接口。</p><small>547 个词条 · 中英文检索 · 本地收藏</small></a></div></section>
-<div class="notes-guide"><span>SUBJECT / AERODYNAMICS</span><span>09 TOPICS · 01 KNOWLEDGE MAP</span></div>
-<section class="topic-map" aria-labelledby="map-title"><div><span class="topic-kicker">START HERE / 学习路线</span><h2 id="map-title">先理解知识的联系，再进入具体推导。</h2><p>势流理论 → 奇点分布 → 二维翼型（完整几何 / 薄翼近似）与三维涡面。不同路线共享基础，不代表所有理论都必须按一条直线学习。</p></div><a href="./aerodynamics-overview.html">查看知识体系 ↗</a></section>
+
+<div class="notes-guide"><span>SUBJECT / AERODYNAMICS</span><span>13 篇笔记 · 1 张知识图</span></div>
+<section class="topic-map" aria-labelledby="map-title"><div><span class="topic-kicker">START HERE / 学习路线</span><h2 id="map-title">空气动力学知识图</h2><p>势流理论 → 奇点分布 → 二维翼型（完整几何 / 薄翼近似）与三维涡面。不同路线共享基础，不代表所有理论都必须按一条直线学习。</p></div><a href="./aerodynamics-overview.html">查看知识体系 ↗</a></section>
 <div class="topic-groups">
 <section class="topic-group" aria-labelledby="foundation-title"><div class="topic-group-head"><span>01 / FOUNDATION</span><h2 id="foundation-title">势流与奇点分布基础</h2><p>先理解用什么数学工具构造流场。后面的二维、三维方法都建立在这一类概念上。</p></div><div class="topic-grid"><a class="topic-card" href="./source-vortex-sheets.html"><div class="topic-meta"><span>1.1 / SINGULARITY SHEETS</span><span aria-hidden="true">↗</span></div><h3>源面与涡面</h3><p>源心、涡心、连续分布、诱导速度、速度跳跃定理、柯西主值积分。</p><small>基础概念 · 含 2 个交互模型</small></a></div></section>
 <section class="topic-group" aria-labelledby="airfoil-title"><div class="topic-group-head"><span>02 / TWO-DIMENSIONAL</span><h2 id="airfoil-title">二维翼型空气动力学</h2><p>目标相同：根据翼型几何和来流求速度、压力及升力；完整几何法与一阶近似法是两条并列路线。</p></div>
-<div class="topic-branch"><h3>路线 A · 完整翼型几何</h3><p>直接求解翼型表面流场，不采用薄翼近似。保角变换属于另一种完整几何求解方法，但目前尚无独立学习笔记。</p><div class="topic-grid"><a class="topic-card" href="./hess-smith-notes.html"><div class="topic-meta"><span>2A.1 / PANEL METHOD</span><span aria-hidden="true">↗</span></div><h3>Hess–Smith 面元法</h3><p>翼面离散、影响系数、不可穿透条件、库塔条件和表面压力。</p><small>前置：源面与涡面</small></a></div></div>
+<div class="topic-branch"><h3>路线 A · 完整翼型几何</h3><p>直接求解翼型表面流场，不采用薄翼近似。也可打开<a href="./conformal.html">保角变换实验</a>，比较另一种完整几何求解方法。</p><div class="topic-grid"><a class="topic-card" href="./hess-smith-notes.html"><div class="topic-meta"><span>2A.1 / PANEL METHOD</span><span aria-hidden="true">↗</span></div><h3>Hess–Smith 面元法</h3><p>翼面离散、影响系数、不可穿透条件、库塔条件和表面压力。</p><small>前置：源面与涡面</small></a></div></div>
 <div class="topic-branch"><h3>路线 B · 一阶小扰动与薄翼理论</h3><p>利用小迎角、小厚度、小弯度等近似简化方程；按建立方程 → 求解涡强 → 计算气动力的顺序阅读。</p><div class="topic-grid"><a class="topic-card" href="./airfoil-small-disturbance.html"><div class="topic-meta"><span>2B.1 / LINEARIZATION</span><span aria-hidden="true">↗</span></div><h3>小扰动理论与切向条件</h3><p>不可穿透条件、线性化、厚度与弯度分解，建立涡面积分方程。</p><small>前置：源面与涡面</small></a><a class="topic-card" href="./glauert.html"><div class="topic-meta"><span>2B.2 / FOURIER SOLUTION</span><span aria-hidden="true">↗</span></div><h3>Glauert 薄翼理论</h3><p>θ 坐标变换、傅里叶正交性、A₀ 与 Aₙ、环量与零升力迎角。</p><small>前置：小扰动理论与切向条件</small></a><a class="topic-card" href="./airfoil-pressure-lift.html"><div class="topic-meta"><span>2B.3 / PRESSURE &amp; LIFT</span><span aria-hidden="true">↗</span></div><h3>压力系数与二维升力</h3><p>伯努利方程、线性化 Cp、上下表面压差、环量积分与升力。</p><small>已知速度或 γ(x) · 含交互模型</small></a></div></div></section>
 <section class="topic-group" aria-labelledby="three-title"><div class="topic-group-head"><span>03 / THREE-DIMENSIONAL</span><h2 id="three-title">三维空气动力学</h2><p>从三维涡面的局部定理，到有限翼展尾迹的连续性，再到升力线的自洽求解。</p></div><div class="topic-grid"><a class="topic-card" href="./three-dimensional-vortex-sheets.html"><div class="topic-meta"><span>3.1 / VORTEX SHEETS</span><span aria-hidden="true">↗</span></div><h3>三维涡面的基本定理</h3><p>从涡量、局部坐标和速度跳跃出发，推导局部压力差；区分体涡量、涡面强度和环量。</p><small>前置：二维涡面</small></a><a class="topic-card" href="./bound-free-vortices.html"><div class="topic-meta"><span>3.2 / BOUND &amp; FREE VORTICES</span><span aria-hidden="true">↗</span></div><h3>附着涡面与自由涡面</h3><p>从压力连续性推导自由涡方向，理解相同速率为何不排除涡量，以及附着涡如何与尾迹连接。</p><small>前置：三维涡面基本定理</small></a><a class="topic-card" href="./finite-wing-wake.html"><div class="topic-meta"><span>3.3 / FINITE WING &amp; WAKE</span><span aria-hidden="true">↗</span></div><h3>有限翼展机翼与尾迹涡系</h3><p>建立三维小扰动与相切条件，推导无散性、截面环量和尾迹涡强度的关系，并通过交互模型验证符号。</p><small>含交互模型 · 前置：附着与自由涡面</small></a><a class="topic-card" href="./lifting-line-theory.html"><div class="topic-meta"><span>3.4 / LIFTING LINE MODEL</span><span aria-hidden="true">↗</span></div><h3>升力线模型与马蹄涡</h3><p>集中涡、控制点与尾迹诱导速度</p><small>前置：有限翼展与尾迹</small></a><a class="topic-card" href="./lifting-line-equation.html"><div class="topic-meta"><span>3.5 / LIFTING LINE EQUATION</span><span aria-hidden="true">↗</span></div><h3>普朗特升力线基本方程</h3><p>有效攻角、环量耦合与气动力积分</p><small>前置：升力线模型与马蹄涡</small></a><a class="topic-card" href="./elliptic-loading.html"><div class="topic-meta"><span>3.6 / ELLIPTIC LOADING</span><span aria-hidden="true">↗</span></div><h3>椭圆升力分布</h3><p>恒定下洗、解析特解与最小诱导阻力</p><small>前置：普朗特升力线基本方程</small></a><a class="topic-card" href="./lifting-line-fourier.html"><div class="topic-meta"><span>3.7 / FOURIER EXPANSION</span><span aria-hidden="true">↗</span></div><h3>一般升力分布与 Fourier 展开</h3><p>正弦展开、Glauert 积分、升阻力与展向效率</p><small>前置：椭圆升力分布</small></a><a class="topic-card" href="./lifting-line-glauert.html"><div class="topic-meta"><span>3.8 / GLAUERT METHOD</span><span aria-hidden="true">↗</span></div><h3>Glauert 数值求解方法</h3><p>配点矩阵、数值实例与收敛性</p><small>前置：一般升力分布与 Fourier 展开</small></a></div></section>
 </div>
-<div class="notes-footer"><strong>学科索引</strong><p>后续学习笔记会继续按学科收录在这里；工具和可操作实验仍保留在 <a href="./physics.html">Physics Lab</a>，公式速查收录在 <a href="./formulas.html">公式资料库</a>。</p></div>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>Back anytime. Keep exploring.</span></div>
-</main><footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+<div class="notes-guide"><span>SUBJECT / CREATIVE TOOLS</span><span>2 篇教程 · 1 部词典</span></div>
+<section class="topic-group" data-area="blender" aria-labelledby="creative-tools-title"><div class="topic-group-head"><span>CREATIVE TOOLS / 创作工具</span><h2 id="creative-tools-title">Blender 操作与渲染</h2><p>按任务打开教程，或在词典里查工具。<a href="./blender.html">渲染 / 动画目录 ↗</a></p></div><div class="topic-grid">
+<a class="topic-card" href="./blender-character-controls.html"><div class="topic-meta"><span>操作教程 / 01</span><span aria-hidden="true">↗</span></div><h3>如何设置旋转中心？</h3><p>让物体绕指定点转、把原点移到门轴，或围着选中部位观察。比较游标、物体原点和视图中心。</p><small>变换与视图 · 骨骼与 IK · 相机</small></a>
+<a class="topic-card" href="./blender-outline.html"><div class="topic-meta"><span>操作教程 / 02</span><span aria-hidden="true">↗</span></div><h3>如何描边与勾线？</h3><p>分别给整个物体和局部网格描边。对照手、脸、衣服和头发调线宽，给表面细节补线。</p><small>线宽预览 · 3 张接线图 · 常见故障</small></a>
+<a class="topic-card" href="./blender-dictionary.html"><div class="topic-meta"><span>速查词典 / BLENDER</span><span aria-hidden="true">↗</span></div><h3>修改器与节点</h3><p>用「衣服加厚」找 Solidify，用 Backfacing 找到它所属的节点。查用途、常用设置与输入输出接口。</p><small>547 个词条 · 中英文检索 · 本地收藏</small></a></div></section>
+<nav class="hs-jumps" aria-label="相关资料"><a href="./physics.html">物理实验 ↗</a><a href="./formulas.html">公式速查 ↗</a><a href="#top">回到顶部 ↑</a></nav>
+
+</main><footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
 </body>
 </html>

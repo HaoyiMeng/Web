@@ -19,19 +19,24 @@
   .music-ryo-wrap img{display:block;width:94px;max-width:25vw;height:auto;opacity:.92;object-fit:contain}
   @media(max-width:600px){.music-ryo-wrap{margin:8px 3px 0}.music-ryo-wrap img{width:78px}}
 </style>
-<script type="module" src="./js/navigation.mjs"></script>
-<script type="module" src="./js/site.mjs"></script>
 
+
+
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body class="workspace-page">
+<body class="workspace-page" data-area="music" data-page="music" data-hub>
 <div class="site-shell workspace-shell">
-<header class="site-header workspace-header" id="top"><a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a><span class="workspace-badge">Music Lab</span></header>
+<a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music" aria-current="page">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
 <main id="main-content" class="workspace-main"><section class="workspace-intro" aria-labelledby="workspace-title">
-  <a class="workspace-back" href="./index.html">← Back to workspace</a>
+  
   <span class="workspace-kicker">02 / SOUND & RHYTHM</span>
-  <h1 id="workspace-title">节奏、音程与<em>音乐练习。</em></h1>
-  <p>从指板、节拍到乐队协作，把音乐理解得更直观。</p></section><div class="desk-label"><strong>PRACTICE &amp; EXPLORATION</strong><span>06 MUSIC SPACES</span></div>
-<nav class="space-grid space-grid--submenu" aria-label="Music Lab 工具目录"><a href="./metronome.html" class="space-card space-card--metro">
+  <h1 id="workspace-title">音乐练习</h1><p>练拍子、听音程，或把刚听到的音放到指板上。</p></section><section class="hs-group"><h2>节奏练习<small>RHYTHM</small></h2><nav aria-label="节奏练习" class="space-grid space-grid--submenu"><a href="./metronome.html" class="space-card space-card--metro">
    <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 12l4-4M12 3v4M4 5l2 2"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
    <span class="tile-art tile-art--metro" aria-hidden="true"><svg viewBox="0 0 148 106"><circle cx="74" cy="53" r="42"/><path d="M74 53l21-21M74 53l-12-27M74 10v8M74 88v8M33 53h8M107 53h8"/><path d="M22 6h22M104 6h22"/></svg></span>
    <div class="tile-main"><span class="tile-overline">INTERACTIVE METRONOME</span><strong class="space-title">在线节拍器</strong><span class="space-description">速度、拍号、细分与 Tap Tempo。</span></div>
@@ -42,8 +47,19 @@
    <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M12 12v82M43 12v82M74 12v82M105 12v82M136 12v82M12 38h124M12 77h124"/><circle cx="12" cy="38" r="4"/><circle cx="43" cy="38" r="4"/><circle cx="74" cy="38" r="4"/><circle cx="105" cy="38" r="4"/><circle cx="12" cy="77" r="5"/><circle cx="35" cy="77" r="5"/><circle cx="59" cy="77" r="5"/><circle cx="74" cy="77" r="5"/><circle cx="97" cy="77" r="5"/><circle cx="128" cy="77" r="5"/></svg></span>
    <div class="tile-main"><span class="tile-overline">RANDOM RHYTHM TRAINER</span><strong class="space-title">随机节奏训练</strong><span class="space-description">八分、十六分混合节奏，脚踩拍与双小节切换。</span></div>
    <div class="tile-tags"><span>Random patterns</span><span>4/4 Groove</span></div>
+ </a></nav></section>
+<section class="hs-group"><h2>听力训练<small>EAR TRAINING</small></h2><nav aria-label="听力训练" class="space-grid space-grid--submenu"><a href="./intervals.html" class="space-card space-card--music">
+   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15V5l14-2v10M5 8l14-2"/><ellipse cx="3" cy="16" rx="2" ry="3"/><ellipse cx="17" cy="14" rx="2" ry="3"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+   <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><circle cx="40" cy="65" r="15"/><circle cx="108" cy="36" r="15"/><path d="M55 65h15m8-29h15M40 50V18m68 3V4M57 83l38-43"/></svg></span>
+   <div class="tile-main"><span class="tile-overline">INTERVAL EAR TRAINER</span><strong class="space-title">音程听辨训练</strong><span class="space-description">随机双音、12 种音程，自选题库与歌曲记忆提示。</span></div>
+   <div class="tile-tags"><span>Listen &amp; identify</span><span>自选音程</span></div>
  </a>
-<a href="./bass.html" class="space-card space-card--bass">
+<a href="./interval-compare.html" class="space-card space-card--music">
+<div class="tile-top"><span class="tile-icon" aria-hidden="true">A/B</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+<span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M25 80V40m25 40V20m48 60V55m25 25V35M15 88h45m28 0h45"/><circle cx="25" cy="40" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="98" cy="55" r="5"/><circle cx="123" cy="35" r="5"/></svg></span>
+<div class="tile-main"><span class="tile-overline">INTERVAL COMPARISON</span><strong class="space-title">音程大小比较</strong><span class="space-description">比较 A、B 两组音程，随机起音与难度可调。</span></div>
+<div class="tile-tags"><span>Listen &amp; compare</span><span>自选难度</span></div></a></nav></section>
+<section class="hs-group"><h2>指板与舞台<small>PLAY TOGETHER</small></h2><nav aria-label="指板与舞台" class="space-grid space-grid--submenu"><a href="./bass.html" class="space-card space-card--bass">
    <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m5-16v16m5-16v16m5-16v16M2 8h20M2 15h20"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
    <span class="tile-art tile-art--bass" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M6 14h135M6 37h135M6 60h135M6 83h135M23 3v91M53 3v91M88 3v91M130 3v91"/><circle cx="53" cy="37" r="6"/><circle cx="88" cy="60" r="6"/></svg></span>
    <div class="tile-main"><span class="tile-overline">BASS FRETBOARD & THEORY</span><strong class="space-title">贝斯指板与乐理</strong><span class="space-description">四弦指板认音、音程辨识与和弦试听。</span></div>
@@ -54,22 +70,11 @@
    <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><rect x="8" y="8" width="132" height="65" rx="9" stroke-dasharray="4 4"/><rect x="58" y="17" width="32" height="13" rx="3"/><rect x="20" y="35" width="32" height="13" rx="3"/><rect x="96" y="35" width="32" height="13" rx="3"/><rect x="58" y="51" width="32" height="13" rx="3"/><path d="M23 85h5m13 0h5m13 0h5m13 0h5m13 0h5m13 0h5M43 97h62"/></svg></span>
    <div class="tile-main"><span class="tile-overline">BAND &amp; LIVE PERFORMANCE</span><strong class="space-title">乐队协作与分工</strong><span class="space-description">从舞台站位探索乐手、伴唱、调音与幕后岗位。</span></div>
    <div class="tile-tags"><span>Interactive stage</span><span>15 roles</span></div>
- </a>
-<a href="./intervals.html" class="space-card space-card--music">
-   <div class="tile-top"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15V5l14-2v10M5 8l14-2"/><ellipse cx="3" cy="16" rx="2" ry="3"/><ellipse cx="17" cy="14" rx="2" ry="3"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-   <span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><circle cx="40" cy="65" r="15"/><circle cx="108" cy="36" r="15"/><path d="M55 65h15m8-29h15M40 50V18m68 3V4M57 83l38-43"/></svg></span>
-   <div class="tile-main"><span class="tile-overline">INTERVAL EAR TRAINER</span><strong class="space-title">音程听辨训练</strong><span class="space-description">随机双音、12 种音程，自选题库与歌曲记忆提示。</span></div>
-   <div class="tile-tags"><span>Listen &amp; identify</span><span>自选音程</span></div>
- </a>
-<a href="./interval-compare.html" class="space-card space-card--music">
-<div class="tile-top"><span class="tile-icon" aria-hidden="true">A/B</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
-<span class="tile-art" aria-hidden="true"><svg viewBox="0 0 148 106"><path d="M25 80V40m25 40V20m48 60V55m25 25V35M15 88h45m28 0h45"/><circle cx="25" cy="40" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="98" cy="55" r="5"/><circle cx="123" cy="35" r="5"/></svg></span>
-<div class="tile-main"><span class="tile-overline">INTERVAL COMPARISON</span><strong class="space-title">音程大小比较</strong><span class="space-description">比较 A、B 两组音程，随机起音与难度可调。</span></div>
-<div class="tile-tags"><span>Listen &amp; compare</span><span>自选难度</span></div></a></nav>
+ </a></nav></section><a class="hs-related" href="./reading-paths.html#ear"><strong>练耳路线 ↗</strong><span>把听到的音程放到指板上</span></a>
 <div class="desk-subnote"><strong>STUDIO NOTE</strong><span>浏览器节拍器需要主动点击播放；iPhone 锁屏或切后台后，声音可能停止。</span></div>
 <div class="music-ryo-wrap" aria-hidden="true"><img src="./assets/ryo-yamada-chibi.png" alt="" width="160" height="160" loading="lazy" decoding="async"></div>
-<div class="desk-footer-row"><strong>✳ HAOYI STUDIO</strong><span>Back anytime. Keep exploring.</span></div></main>
-<footer class="workspace-footer">Made to learn, at your own pace. © 2026</footer>
+</main>
+<footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
 </div>
 </body>
 </html>

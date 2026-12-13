@@ -10,11 +10,18 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/blender-notes.css?v=general-2">
 <link rel="stylesheet" href="./assets/blender-studio.css">
-<script type="module" src="./js/site.mjs"></script>
+
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body>
+<body data-area="blender" data-page="blender" data-hub>
 <a class="skip-link" href="#main-content">跳到正文</a>
-<header class="studio-header" id="top"><a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a><nav aria-label="页面位置"><a href="./study-notes.html">学习笔记</a><span>/</span><a href="./blender-dictionary.html">速查词典</a></nav></header>
+<header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender" aria-current="page">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html">学习笔记 ↗</a></nav>
 <main id="main-content" class="notes-page hub">
 <section class="studio-intro">
 <div><p class="eyebrow">06　/　3D STUDIO</p><h1>渲染 <span>/</span> 动画</h1>
@@ -51,7 +58,7 @@
 <a class="guide-main" href="./blender-outline.html">
 <div><p class="eyebrow">02　/　OUTLINE</p>
 <h3>如何描边与勾线？</h3>
-<p>先判断要画轮廓还是内部细节，再选整件或局部描边。</p></div>
+<p>画外轮廓、局部描边，给内部细节补线。</p></div>
 <svg viewBox="0 0 154 126" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
 <path d="M53 19Q76 40 101 19L122 27 144 54 123 72 110 60 113 108Q77 119 41 108L44 60 31 72 10 54 32 27Z" fill="#edaec3" stroke="#643d58" stroke-width="10"/>
 <path d="M76 33Q91 33 101 19L122 27 144 54 123 72 110 60 113 108Q93 114 76 113Z" fill="#c47f9f"/>

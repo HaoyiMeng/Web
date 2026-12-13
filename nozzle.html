@@ -13,34 +13,31 @@
   <link rel="stylesheet" href="./assets/styles.css" />
   <link rel="stylesheet" href="./assets/sections.css" />
   <link rel="stylesheet" href="./assets/nozzle.css" />
-  <script type="module" src="./js/navigation.mjs"></script>
-  <script type="module" src="./js/site.mjs"></script>
+  
+  
   <script type="module" src="./js/nozzle-ui.mjs"></script>
   <link rel="stylesheet" href="./assets/math-standards.css?v=20261123a">
   <script type="module" src="./js/math-typeset.mjs?v=20261123a"></script>
+<link rel="stylesheet" href="./assets/studio.css?v=1">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=1"></script>
 </head>
-<body>
+<body data-area="physics" data-page="nozzle">
   <div class="site-shell">
-    <header class="site-header" id="top">
-      <a class="brand" href="./index.html" aria-label="Haoyi Studio 返回首页"><span class="brand-star">✳</span><span>HAOYI<span class="brand-dim">/</span>STUDIO</span></a>
-      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开导航菜单"><span></span><span></span><span></span></button>
-      <nav class="nav" id="primary-nav" aria-label="主要导航">
-        <a class="nav-direct" href="./physics.html" aria-current="page">Physics Lab</a>
-        <a class="nav-direct" href="./music.html">Music Lab</a>
-        <a class="nav-direct" href="./library.html">Library</a>
-        <a class="nav-direct" href="./focus.html">Focus Mode</a>
-      </nav>
-      <span class="nav-pill"><span class="live-dot"></span>Independent learning space</span>
-    </header>
+    <a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics" aria-current="true">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header>
     <main id="main-content" class="page-main">
       <section class="page-intro section" aria-labelledby="page-title">
         <nav class="breadcrumbs" aria-label="页面位置"><a href="./index.html">首页</a><span aria-hidden="true"> / </span><a href="./physics.html">Physics Lab</a><span aria-hidden="true"> / </span><span aria-current="page">拉瓦尔喷管 · De Laval Nozzle</span></nav>
         <div class="overline">PHYSICS LAB / EXPERIMENT</div>
-        <h1 id="page-title">拉瓦尔喷管与<em>可压缩流。</em></h1>
+        <h1 id="page-title">拉瓦尔喷管与可压缩流</h1>
         <p>调节几何、总压总温和气体参数，研究阻塞、正激波与超声速膨胀。</p>
       </section>
       <section class="lab section" id="nozzle-lab" aria-labelledby="nozzle-heading">
-        <div class="section-heading"><div><div class="overline">INTERACTIVE PHYSICS</div><h2 id="nozzle-heading">De Laval Nozzle<span class="period">.</span></h2></div><p>可配置喷管几何与气体入口总态，观察沿程流动、质量流率及激波位置。</p></div>
+        <h2 class="hs-sr" id="nozzle-heading">可压缩流实验面板</h2>
         <div class="lab-surface nozzle-pro">
           <div class="lab-topbar">
             <div class="lab-top-label"><span class="live-dot"></span> QUASI-1D NOZZLE LAB <span class="separator">/</span> <span id="gamma-label">γ = 1.40</span></div>
@@ -118,7 +115,7 @@
         </div>
       </section>
     </main>
-    <footer class="footer"><span>✳ HAOYI STUDIO</span><span>Built out of curiosity. © <span id="current-year">2026</span></span><span>Made to learn, not to impress.</span></footer>
+    <footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer>
   </div>
 </body>
 </html>
