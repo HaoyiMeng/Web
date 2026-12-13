@@ -1,11 +1,3 @@
-@media(min-width:950px){.studio-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.studio-entries svg{flex:none}}
-.outline-entry{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 26px;background:linear-gradient(112deg,#183037,#181f2f);border:1px solid #3b5863;border-radius:12px;text-decoration:none}
-.outline-entry:hover,.outline-entry:focus-visible{border-color:var(--accent)}
-.outline-entry strong,.outline-entry small{display:block}
-.outline-entry strong{font-size:1.26rem;color:var(--ink)}
-.outline-entry small{letter-spacing:.11em;font-weight:700}
-.outline-entry span span{font-size:.92rem;color:var(--muted)}
-.outline-entry b{margin-left:auto;font-size:1.45rem}
 .ink-page .hero{grid-template-columns:1.12fr 1fr}
 .ink-page .hero>div,.ink-preview{min-width:0}
 .ink-preview{margin:0;border:1px solid #435367;border-radius:16px;background:#131e2b;padding:18px}
@@ -50,8 +42,6 @@
   .ink-page .hero{grid-template-columns:minmax(0,1fr)}
   .ink-page .hero h1 br{display:none}
   .ink-page .hero h1{font-size:clamp(1.7rem,7.6vw,2.4rem)}
-  .outline-entry{padding:16px;gap:14px}
-  .outline-entry svg{display:none}
   .ink-preview{padding:12px}
   .wire-list li{padding-left:0}
   .wire-list li:before{display:block;position:static;margin-bottom:6px}
@@ -61,4 +51,14 @@
   .picker span{grid-row:1;grid-column:1/-1}
   .chapter .wire-note{padding:10px 12px 14px}
 }
-@media print{.node-view,.ink-preview,.outline-entry{display:none}.wire-list li{break-inside:avoid}.wire-list button,.wire-list em,.wire-list b,.wire-list i{color:#111!important;background:white}}
+@media print{.node-view,.ink-preview{display:none}.wire-list li{break-inside:avoid}.wire-list button,.wire-list em,.wire-list b,.wire-list i{color:#111!important;background:white}}
+
+.range-switch{display:flex;gap:6px;border-radius:12px;background:#101b25;border:1px solid #334956;padding:5px;margin:20px 0;scroll-margin-top:12px}
+.range-switch a{flex:1;display:grid;place-items:center;line-height:1.55;border-radius:8px;font-weight:650;text-align:center;padding:11px 6px;text-decoration:none;color:#bfd0de}
+.range-switch a:hover{background:#1b3440}
+.range-switch a[aria-current]{background:var(--accent);color:#082129}
+.pathway{scroll-margin-top:80px}
+.pathway h3{margin-top:12px}
+.ink-page .hero h1{font-size:clamp(2rem,4.2vw,3.8rem)}
+@media(max-width:520px){.range-switch a{font-size:.85rem}.ink-page .hero h1{font-size:clamp(1.7rem,7.6vw,2.4rem)}}
+@media print{.pathway[hidden]{display:block!important}.range-switch{display:none}}

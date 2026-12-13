@@ -17,12 +17,12 @@ preview();
 const layouts = [
   {size:[1012,472], nodes:[
     ['Group Input',18,24,'mesh','>Geometry'],
-    ['Named Attribute',18,192,'value','>Attribute','Float','左手描边'],
+    ['Named Attribute',18,192,'value','>Attribute','Float','InkMask'],
     ['Separate Geometry',222,138,'mesh','>Selection','>Inverted','Point','<Geometry','<Selection'],
     ['Normal',18,363,'value','>Normal'],
     ['Vector Math',222,326,'vector','>Vector','Scale','<Vector','0.001'],
     ['Set Position',428,149,'mesh','>Geometry','<Geometry','<Selection','<Position','<Offset'],
-    ['Set Material',634,166,'mesh','>Geometry','<Geometry','<Selection','left_ink'],
+    ['Set Material',634,166,'mesh','>Geometry','<Geometry','<Selection','Ink'],
     ['Join Geometry',634,14,'mesh','>Geometry','<Geometry'],
     ['Group Output',838,24,'mesh','<Geometry']
   ]},
@@ -34,6 +34,13 @@ const layouts = [
     ['Material Output',504,88,'value','<Surface']
   ]}
 ];
+// The whole mesh bypasses Named Attribute and Separate Geometry.
+layouts.push({size:[1012,390],nodes:[
+  ['Group Input',18,24,'mesh','>Geometry'],
+  ['Normal',18,289,'value','>Normal'],
+  ['Vector Math',222,252,'vector','>Vector','Scale','<Vector','0.001'],
+  ...layouts[0].nodes.slice(5)
+]});
 const svgNS = 'http://www.w3.org/2000/svg';
 function draw(parent, tag, attrs, label) {
   const elem = document.createElementNS(svgNS, tag);
@@ -117,3 +124,23 @@ function diagram(root) {
   select(-1);
 }
 document.querySelectorAll('.wiring').forEach(diagram);
+
+// Without scripts both lists remain readable. Preserve the chosen path while
+// moving among tutorial sections.
+const choices = [...document.querySelectorAll('.range-switch a')];
+function showPath(hash) {
+  for (const a of choices) {
+    const active = a.hash === hash;
+    document.querySelector(a.hash).hidden = !active;
+    if (active) a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  }
+}
+function followPath() {
+  if (!choices.some(a=>a.hash===location.hash)) return;
+  showPath(location.hash);
+  document.querySelector('.range-switch').scrollIntoView({block:'start',behavior:'instant'});
+}
+showPath(location.hash==='#local'?'#local':'#whole');
+window.addEventListener('hashchange',followPath);
+if (choices.some(a=>a.hash===location.hash)) window.addEventListener('load',followPath,{once:true});

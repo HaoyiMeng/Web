@@ -3,8 +3,10 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const RECENT_KEY = 'haoyi-studio-recent-v1';
 const pages = {
+  'blender.html': { kind: 'library', title: '渲染 / 动画', subtitle: 'Blender · 操作教程与词典', icon: 'M12 2L2 7v10l10 5 10-5V7zM2 7l10 5 10-5m-10 5v10' },
+  'blender-character-controls.html': { kind: 'library', title: '如何设置旋转中心？', subtitle: 'Blender · 变换与视图', icon: 'M21 12a9 9 0 1 1-3-7M18 1v5h-5M9 12h6M12 9v6' },
   'blender-dictionary.html': { kind: 'library', title: '修改器与节点', subtitle: 'Blender · 速查词典', icon: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6' },
-  'blender-outline.html': { kind: 'library', title: '手部描边与反向外壳', subtitle: 'Blender · 几何节点与材质', icon: 'M2 4h6v5H2zM2 15h6v5H2zM16 9h6v6h-6zM8 6h2q2 0 2 3v6q0 2-2 2H8M12 12h4' },
+  'blender-outline.html': { kind: 'library', title: '如何描边与勾线？', subtitle: 'Blender · 几何节点与材质', icon: 'M2 4h6v5H2zM2 15h6v5H2zM16 9h6v6h-6zM8 6h2q2 0 2 3v6q0 2-2 2H8M12 12h4' },
   'intervals.html': { kind: 'music', title: '音程听辨训练', subtitle: 'Interval Ear Trainer · 自选题库练耳', icon: 'M5 18V5l14-2v13M5 8l14-2M2 18h3M16 16h3' },
   'potential-flow.html': { kind: 'physics', title: '势流与流场叠加', subtitle: 'Potential Flow · 圆柱绕流', icon: 'M4 8c5-5 11-5 16 0M4 16c5 5 11 5 16 0' },
   'glauert.html': { kind: 'library', title: 'Glauert 薄翼理论', subtitle: 'Fourier Coefficients · 涡片与环量', icon: 'M2 17c5-8 13-12 20-8M3 19h18M5 13l3-4 3 4' },

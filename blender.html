@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渲染 / 动画 · Blender 操作教程与词典 | Haoyi Studio</title>
+<meta name="description" content="按任务学习 Blender。设置物体与视图的旋转中心，为整个物体或局部网格描边，或用中英文检索修改器与节点。">
+<meta name="theme-color" content="#0b1017">
+<link rel="canonical" href="https://haoyistudio.com/blender.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/blender-notes.css?v=general-2">
+<link rel="stylesheet" href="./assets/blender-studio.css">
+<script type="module" src="./js/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="studio-header" id="top"><a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a><nav aria-label="页面位置"><a href="./study-notes.html">学习笔记</a><span>/</span><a href="./blender-dictionary.html">速查词典</a></nav></header>
+<main id="main-content" class="notes-page hub">
+<section class="studio-intro">
+<div><p class="eyebrow">06　/　3D STUDIO</p><h1>渲染 <span>/</span> 动画</h1>
+<p>Blender 4.5　·　<a href="#guides">按任务找教程</a>　/　<a href="./blender-dictionary.html">按名称查工具</a></p></div>
+<section class="quick-find" aria-label="查工具">
+<a href="./blender-dictionary.html"><strong>修改器与节点词典</strong><small>547 个词条 ↗</small></a>
+<form action="./blender-dictionary.html" method="get" role="search">
+<input type="search" aria-label="搜索词典" name="q" placeholder="输入名称、用途或接口" autocomplete="off">
+<button type="submit">查询</button></form>
+<div>试试 <a href="./blender-dictionary.html?q=衣服加厚">衣服加厚</a><a href="./blender-dictionary.html?q=法线">法线</a><a href="./blender-dictionary.html?q=Backfacing">Backfacing</a></div>
+</section>
+</section>
+<section id="guides" aria-labelledby="guides-title">
+<h2 id="guides-title">操作教程 <span>HOW TO</span></h2>
+<div class="guide-grid">
+<article class="guide">
+<a class="guide-main" href="./blender-character-controls.html">
+<div><p class="eyebrow">01　/　TRANSFORM</p>
+<h3>如何设置旋转中心？</h3>
+<p>让物体绕指定点转，或让视角围着选中的部位转。</p></div>
+<svg viewBox="0 0 154 126" aria-hidden="true" fill="none" stroke="#81e8d6" stroke-width="2" stroke-linejoin="round">
+<ellipse cx="76" cy="68" rx="70" ry="33" stroke="#476976" stroke-dasharray="4 5" transform="rotate(-23 76 68)"/>
+<path d="M12 95Q25 123 91 97M78 94l14 3-7 11"/>
+<g fill="#203d46"><path d="M62 36l25-13 25 13v29L87 79 62 65Z"/><path d="M62 36l25 14 25-14-25-13Z" fill="#396a6d"/><path d="M87 50v29"/></g>
+<path d="M46 89l41-39" stroke-dasharray="3 4" stroke="#f6ce8b"/><circle cx="46" cy="89" r="8" stroke="#f6ce8b"/><path d="M32 89h28M46 75v28" stroke="#f6ce8b"/></svg></a>
+<nav aria-label="变换与视图教程章节">
+<a href="./blender-character-controls.html#pivot">让物体绕一个点旋转</a>
+<a href="./blender-character-controls.html#origin">把物体原点移到门轴</a>
+<a href="./blender-character-controls.html#orbit">让视角围绕选中部位转</a>
+<a href="./blender-character-controls.html#axes">切换世界轴和局部轴</a>
+</nav>
+</article>
+<article class="guide ink-guide">
+<a class="guide-main" href="./blender-outline.html">
+<div><p class="eyebrow">02　/　OUTLINE</p>
+<h3>如何描边与勾线？</h3>
+<p>先判断要画轮廓还是内部细节，再选整件或局部描边。</p></div>
+<svg viewBox="0 0 154 126" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M53 19Q76 40 101 19L122 27 144 54 123 72 110 60 113 108Q77 119 41 108L44 60 31 72 10 54 32 27Z" fill="#edaec3" stroke="#643d58" stroke-width="10"/>
+<path d="M76 33Q91 33 101 19L122 27 144 54 123 72 110 60 113 108Q93 114 76 113Z" fill="#c47f9f"/>
+<path d="M44 60L48 42M110 60L106 42M47 22Q76 57 107 22M43 101Q74 111 110 101" stroke="#884e70" stroke-width="3"/>
+<path d="M77 10v109" stroke="#fef4d4" stroke-dasharray="3 5" stroke-width="2"/></svg></a>
+<nav aria-label="描边教程章节">
+<a href="./blender-outline.html#whole">给整个物体描边</a>
+<a href="./blender-outline.html#local">只给局部描边</a>
+<a href="./blender-outline.html#parts">手、脸、衣服和头发怎么调</a>
+<a href="./blender-outline.html#inner">给衣褶、缝线和五官补线</a>
+</nav>
+</article>
+</div>
+</section>
+<nav class="more" aria-label="其他操作"><strong>更多操作</strong>
+<a href="./blender-character-controls.html#rig">摆姿势</a><a href="./blender-character-controls.html#arm-ik">手臂 IK</a><a href="./blender-character-controls.html#camera">设置相机</a><a href="./blender-character-controls.html#lights">灯光与显示</a><a href="./blender-character-controls.html#render">检查渲染</a><a href="./blender-character-controls.html#practice">查快捷键</a></nav>
+</main></body></html>

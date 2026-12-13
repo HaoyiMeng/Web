@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1017">
-<title>Blender 三渲二 · 手部描边与反向外壳 | Haoyi Studio</title>
-<meta name="description" content="以左手为例，用顶点组、几何节点修改器和背面材质实现局部描边。逐条对照接口、调节线宽，并检查外壳没有出现的原因。">
+<title>Blender 如何描边与勾线 · 整体与局部 | Haoyi Studio</title>
+<meta name="description" content="从物体轮廓到局部勾线，对照整件与顶点组两种几何节点接法，调整手、脸、头发和衣服的线宽，用 Freestyle 标记内部线。">
 <link rel="canonical" href="https://haoyistudio.com/blender-outline.html">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/blender-notes.css?v=general-2">
-<link rel="stylesheet" href="./assets/blender-outline.css">
+<link rel="stylesheet" href="./assets/blender-outline.css?v=scope-3">
 <script type="module" src="./js/site.mjs"></script>
-<script type="module" src="./js/blender-outline.mjs"></script>
+<script type="module" src="./js/blender-outline.mjs?v=scope-3"></script>
 </head>
 <body class="ink-page">
 <a class="skip-link" href="#main-content">跳到正文</a>
-<header class="studio-header" id="top"><a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a><nav aria-label="页面位置"><a href="./library.html">学习资料库</a><span>/</span><a href="./study-notes.html">学习笔记</a></nav></header>
+<header class="studio-header" id="top"><a class="brand" href="./index.html">✳ HAOYI<span>/</span>STUDIO</a><nav aria-label="页面位置"><a href="./blender.html">渲染 / 动画</a><span>/</span><a href="./blender-dictionary.html">速查词典</a></nav></header>
 <main id="main-content" class="notes-page">
 <section class="hero" aria-labelledby="page-title">
-<div><p class="eyebrow">3D STUDIO / BLENDER · 三渲二</p>
-<h1 id="page-title">手部描边与<br>反向外壳</h1>
-<p class="lead">三根手指蜷在掌心，光照一平，指节就连成了一块。让左手多一层略厚的外壳，再把朝向镜头的那一面藏起来，手指相互遮挡的地方就能露出细线。</p>
-<div class="meta"><span>Blender 4.5 · Cycles</span><a href="#geometry">几何节点 · 9 条连线</a><a href="#shader">材质节点 · 4 条连线</a><a href="./blender-dictionary.html?q=描边">查描边相关词条 ↗</a></div></div>
+<div><p class="eyebrow">02　/　OUTLINE</p>
+<h1 id="page-title">如何描边与勾线？</h1>
+<p class="lead">手指、发束和衣服的轮廓都能用同一个思路画出来。保留原模型，再做一层稍厚的深色外壳，隐藏它朝向镜头的正面。嘴线、掌纹和衣缝则要另选画法。</p>
+<div class="meta"><span>Blender 4.5 · Cycles</span><a href="#parts">按部位找方法</a><a href="#geometry">对照接线图</a><a href="#inner">补内部线</a><a href="./blender-dictionary.html?q=描边">查相关节点 ↗</a></div></div>
 <figure class="ink-preview">
 <svg viewBox="0 0 400 193" role="img" aria-label="弯曲的手指叠在掌心上，线宽越大，指间的轮廓越明显">
 <defs><clipPath id="window"><rect width="400" height="193" rx="10"/></clipPath>
@@ -41,48 +41,85 @@
 <figcaption><label for="width">外壳偏移量</label><output id="mm" for="width">1.0 mm</output></figcaption>
 <input type="range" id="width" min="0" max="3" step="0.1" value="1" disabled>
 <div class="readout"><span id="scale">Scale = 0.0010</span><button id="reset" type="button" disabled>复位</button></div>
-<small>拖到 0 看指间的变化。示意图放大了线宽，实际粗细随相机距离变化。</small></figure>
+<small>以手指为例，拖到 0 对比遮挡处的轮廓。示意图放大了线宽，实际粗细还取决于模型尺寸与镜头。</small></figure>
 </section>
 <div class="reading-layout">
-<aside class="toc" aria-label="章节目录"><strong>手部描边</strong>
-<a href="#principle">01　为什么能看见线</a><a href="#mask">02　选区与修改器</a><a href="#geometry">03　几何节点接线</a><a href="#shader">04　材质节点接线</a><a href="#check">05　预览与排查</a><a href="#weight">06　手腕渐隐</a></aside>
+<aside class="toc" aria-label="章节目录"><strong>描边与勾线</strong>
+<a href="#principle">01　先判断线的类型</a>
+<a href="#parts">02　按部位选做法</a>
+<a href="#mask">03　添加修改器</a>
+<a href="#geometry">04　选择范围与接线</a>
+<a href="#shader">05　设置描边材质</a>
+<a href="#check">06　预览与排查</a>
+<a href="#weight">07　让线逐渐变细</a>
+<a href="#inner">08　给内部细节补线</a></aside>
 <div class="content">
-<section class="chapter" id="principle"><p class="eyebrow">01 / INVERTED HULL</p><h2>镜头看到的是外壳露出来的那一圈</h2>
-<p>想象沿镜头方向看一根手指。在手指中央，光线穿过外壳的透明正面，先碰到原本的皮肤。到了轮廓边缘，有些光线刚好擦过皮肤，打在外壳的深色背面。两条轮廓之间的距离，就形成了线宽。</p>
+<section class="chapter" id="principle"><p class="eyebrow">01 / CONTOUR OR DETAIL</p><h2>想画的线在哪里？</h2>
+<div class="two-up"><div class="panel"><h3>外轮廓和遮挡边缘</h3><p>比如袖口挡住手臂、刘海盖住额头。用<a href="#mask">外壳描边</a>，轮廓会跟随模型姿势和视角变化。</p></div>
+<div class="panel"><h3>表面上的线</h3><p>比如平坦的衣缝、嘴线和眉毛。沿现有网格边可以用 <a href="#inner">Freestyle 标线</a>，任意走向可用贴图或手绘补线。</p></div></div>
+<h3>外壳为什么会露出一圈线？</h3><p>想象沿镜头方向看一根手指。在手指中央，光线穿过外壳的透明正面，先碰到原本的皮肤。到了轮廓边缘，有些光线刚好擦过皮肤，打在外壳的深色背面。两条轮廓之间的距离，就形成了线宽。</p>
 <div class="callout"><strong>外壳顶点 = 原顶点 + 偏移量 × 单位法线</strong><br>
 <span class="equation" aria-label="外壳位置向量等于原位置向量加偏移量乘单位法线"><b>p</b>′ = <b>p</b> + δ <b>n</b></span>
 <p>p 是顶点位置，n 是朝外的单位法线，δ 是外壳厚度。沿法线移动可以让手指四周一起变厚，直接放大整只手还会把指尖推离手腕。</p></div>
 <p>这套做法保留原来的法线方向，用 <a href="./blender-dictionary.html#ShaderNodeNewGeometry"><code>Backfacing</code></a> 控制可见面，无需再加 Flip Faces。手指叠在掌心前方时可以形成内部轮廓，平坦皮肤上的掌纹或没有遮挡的指节折痕需要另外绘制。</p></section>
-<section class="chapter" id="mask"><p class="eyebrow">02 / VERTEX GROUP &amp; MODIFIER</p><h2>先让修改器知道哪一片是左手</h2>
+<section class="chapter" id="parts"><p class="eyebrow">02 / SURFACES</p><h2>同一套接线，换部位要改什么？</h2>
+<p>先看它是不是独立网格，再看有没有厚度。封闭、法线朝外的网格最容易得到稳定轮廓。用同一个镜头对比粗细，以下建议都从较细的线开始。</p>
+<div class="two-up"><div class="panel"><h3>手和身体</h3><p>整个人物共用一个网格时，用<a href="#local">局部顶点组</a>选手掌和手指。指缝糊在一起就减小偏移，在手腕处<a href="#weight">逐渐收细</a>。掌纹需要单独画。</p></div>
+<div class="panel"><h3>衣服和配饰</h3><p>独立且有厚度的衣服、鞋、饰品可直接用<a href="#whole">整个物体</a>。单层布片的开口可能断线，先检查侧面，必要时在描边前用 <a href="./blender-dictionary.html#SOLIDIFY">Solidify</a> 补厚度。平面上的缝线另画。</p></div>
+<div class="panel"><h3>头发</h3><p>有体积的发束可以整体描，发梢权重调低，避免细束粘成一块。透明贴图发片的可见发丝由贴图裁出，外壳只沿网格扩张，容易露出整张发片。沿贴图的透明边界画线更合适。</p></div>
+<div class="panel"><h3>脸和五官</h3><p>先保留下颌与耳朵轮廓，鼻翼、眼窝处酌情降低权重。脸上已有眼睛、眉毛或口腔网格时先排除这些部分。正面看不到嘴线时，检查材质与视角，再<a href="#inner">单独补线</a>。</p></div></div>
+<p class="fine">第一次练习可先用默认立方体或 UV 球验证整件接法，再回到角色模型做局部。</p></section>
+<section class="chapter" id="mask"><p class="eyebrow">03 / MODIFIER</p><h2>给要描边的网格加一个修改器</h2>
+<ol class="steps"><li>在 <strong>Object Mode</strong> 点击目标。如果点一下袖子，身体也一起被选中，先确认它们是否属于同一个物体。修改器接收的是<strong>当前物体</strong>的几何体。</li>
+<li>选中网格，打开右侧扳手 → <strong>Add Modifier → <a href="./blender-dictionary.html#NODES">Geometry Nodes</a> → New</strong>。让它排在 Armature 等需要保留的形变修改器之后。先保留可编辑状态。</li>
+<li>进入 Geometry Nodes 工作区，确认当前节点组属于这个修改器。保留 <strong>Group Input</strong> 和 <strong>Group Output</strong>。在节点编辑器内用 <kbd>Shift + A</kbd> 搜索并添加节点。先把 <strong>Join Geometry</strong> 插到原有绿线上，保留原模型。</li></ol>
+<p class="callout"><strong>一个物体分两路。</strong>一路保持原样，另一路沿法线外扩并换成描边材质，最后把两路合并。若头发、衣服和身体是三个独立物体，要分别添加修改器。可以在节点组下拉框选择同一个组来复用接线，改组内的数值会影响所有使用它的物体。</p></section>
+<section class="chapter" id="geometry"><p class="eyebrow">04 / GEOMETRY NODES</p><h2>选一种范围，跟着图接线</h2>
+<p>两种接法都要沿法线位移。添加 <strong><a href="./blender-dictionary.html#ShaderNodeVectorMath">Vector Math</a></strong> 后把运算改为 Scale，填 <code>0.001</code>。<a href="./blender-dictionary.html#GeometryNodeSetPosition">Set Position</a> 的 Position 留空，Set Material 的材质在下一节建好后回来选。</p>
+<div class="range-switch" role="group" aria-label="选择描边范围"><a href="#whole">整个物体 · 7 条线</a><a href="#local">局部顶点组 · 9 条线</a></div>
+<div id="whole" class="pathway"><p class="fine"><a href="#mask">先添加修改器</a>　→　当前接线　→　<a href="#shader">设置描边材质</a></p><h3>整个物体都需要线</h3>
+<p>直接从 Group Input 再拉一根绿线到 Set Position。除输入输出外，共有 Normal、Vector Math、Set Position、Set Material 和 Join Geometry 五个节点。<strong>不需要创建顶点组。</strong></p>
+<div class="wiring" data-network="2">
+<div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="整个物体的几何节点接线图，可横向滚动"></div>
+<div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>
+<p class="wire-note"></p></div>
+<ol class="wire-list">
+<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Geometry</em></span></div><p>让整个输入网格参与外扩。另一路原始网格要直接接到 Join Geometry。</p></li>
+<li><div><span><b>Normal</b> <em>Normal</em></span><i aria-hidden="true">→</i><span><b>Vector Math</b> <em>Vector</em></span></div><p>取每个顶点的法线，告诉外壳往哪个方向移动。</p></li>
+<li><div><span><b>Vector Math</b> <em>Vector</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Offset</em></span></div><p>把法线乘以 Scale 得到位移。接到 Position 会把位移当作绝对坐标。</p></li>
+<li><div><span><b>Set Position</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Set Material</b> <em>Geometry</em></span></div><p>把偏移后的外壳交给材质节点，原模型不改色。</p></li>
+<li><div><span><b>Set Material</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>将带有 Ink 材质的外壳送入合并节点。</p></li>
+<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>同一个输出再拉一条线，保留完整模型。与上一条插在同一个多输入接口。</p></li>
+<li><div><span><b>Join Geometry</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Group Output</b> <em>Geometry</em></span></div><p>一起输出原模型和外壳，两层几何仍各自独立。</p></li>
+</ol></div>
+</div>
+<div id="local" class="pathway"><p class="fine"><a href="#mask">先添加修改器</a>　→　当前接线　→　<a href="#shader">设置描边材质</a></p><h3>只描网格中的一部分</h3>
 <ol class="steps">
-<li>在 <strong>Object Mode</strong> 选角色网格。鼠标移到三维视图，按 <kbd>Tab</kbd> 进入编辑模式，按主键盘 <kbd>1</kbd> 切到顶点选择，再按 <kbd>Alt</kbd> + <kbd>A</kbd> 清空选区。</li>
-<li>点右侧绿色倒三角 <strong>Object Data Properties → Vertex Groups</strong>。逐个点已有的骨骼组，再点下方的 <strong>Select</strong> 累加选区。也可以直接选中手掌和五指的顶点。</li>
-<li>检查橙色选区只覆盖左手。点列表旁的 <strong>＋</strong>，给新组取名 <code>左手描边</code>，将 Weight 设为 <code>1.000</code>，确认选中的是新组，再点 <strong>Assign</strong>。清空选区后，点新组的 Select，整只左手应重新变橙。</li>
-<li>按 <kbd>Tab</kbd> 回物体模式。扳手图标 → <strong>Add Modifier → Geometry Nodes → New</strong>。让它排在 Armature 和需要保留的形变修改器之后，这样外壳会按摆好姿势的手生成。无需应用修改器。</li>
+<li>鼠标放在三维视图，按 <kbd>Tab</kbd> 进编辑模式，按主键盘 <kbd>1</kbd> 选顶点，<kbd>Alt + A</kbd> 取消全选。选出目标区域，注意转到背面检查有没有漏选。</li>
+<li>在右侧绿色倒三角 <strong>Object Data Properties → Vertex Groups</strong> 点 <strong>＋</strong>，命名为 <code>InkMask</code>，Weight 设为 <code>1.000</code>，选中新组再点 <strong>Assign</strong>。清空选区后点该组的 <strong>Select</strong>，刚才的区域应该重新变橙。</li>
+<li>按 <kbd>Tab</kbd> 回物体模式。在外壳这一路多加两个节点。<strong><a href="./blender-dictionary.html#GeometryNodeInputNamedAttribute">Named Attribute</a></strong> 选 Float，名称填 <code>InkMask</code>。<strong><a href="./blender-dictionary.html#GeometryNodeSeparateGeometry">Separate Geometry</a></strong> 选 Point。把分离后的 Selection 输出接给 Set Position。保留完整模型直连 Join Geometry。</li>
 </ol>
-<details><summary>这个模型的左手要选哪 16 个组？</summary><p>手掌是 <code>Hand.L</code>。食指、中指、无名指、小指、拇指依次用 <code>Index</code>、<code>Middle</code>、<code>Ring</code>、<code>Pinky</code>、<code>Thumb</code>。每根手指依次选 1、2、3 三节，例如 <code>Index1.L</code>、<code>Index2.L</code>、<code>Index3.L</code>。其他模型以实际绑定名称为准。</p></details>
-<p class="callout"><strong>Select 从组里取出选区，Assign 把选区写进组里。</strong> 给修改器起名不会创建顶点组。后面 Named Attribute 读取的是顶点组名，两个地方要逐字一致。</p></section>
-<section class="chapter" id="geometry"><p class="eyebrow">03 / GEOMETRY NODES</p><h2>一条线保留人物，另一条线制作外壳</h2>
-<p>修改器会按顺序接收网格、计算并输出结果，原始顶点仍可编辑。在 Geometry Nodes 工作区确认选中刚建的节点组。保留 Group Input 和 Group Output。鼠标放在节点编辑器内，用 <kbd>Shift</kbd> + <kbd>A</kbd> 搜索图中其余七个节点。先把 <strong>Join Geometry</strong> 插到原有绿线上，再从 Group Input 同一个输出拉出第二条线。</p>
-<p><strong><a href="./blender-dictionary.html#GeometryNodeInputNamedAttribute">Named Attribute</a></strong> 选 Float，名称填 <code>左手描边</code>。<strong><a href="./blender-dictionary.html#GeometryNodeSeparateGeometry">Separate Geometry</a></strong> 选 Point。添加 <strong><a href="./blender-dictionary.html#ShaderNodeVectorMath">Vector Math</a></strong> 后把运算改为 Scale，填 <code>0.001</code>。<a href="./blender-dictionary.html#GeometryNodeSetPosition">Set Position</a> 的 Position 留空，Set Material 的材质在下一节建好后回来选。</p>
+<details><summary>左手实例 · 怎样从骨骼组凑出选区？</summary><p>在编辑模式清空选区。依次点每个已有组和下方的 <strong>Select</strong>，中途保留已选顶点。以一套常见命名为例，手掌是 <code>Hand.L</code>。食指、中指、无名指、小指、拇指依次用 <code>Index</code>、<code>Middle</code>、<code>Ring</code>、<code>Pinky</code>、<code>Thumb</code>。每根手指依次选 1、2、3 三节，例如 <code>Index1.L</code>、<code>Index2.L</code>、<code>Index3.L</code>。共 16 组。组名因绑定而异，混合权重还可能选到前臂。检查橙色选区，修正后再写入独立的描边组。</p></details>
+<p class="callout"><strong>Assign 写入选区，Select 取回选区。</strong>Named Attribute 读的是顶点组名。已有的「左手描边」组可以直接用，把图中的 InkMask 换成实际组名即可。修改器名和节点组名可另取。</p>
 <div class="wiring" data-network="0">
 <div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="几何节点接线图，可横向滚动"></div>
 <div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>
 <p class="wire-note"></p></div>
 <ol class="wire-list">
 <li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Separate Geometry</b> <em>Geometry</em></span></div><p>把修改器收到的完整网格交给分离节点。</p></li>
-<li><div><span><b>Named Attribute</b> <em>Attribute</em></span><i aria-hidden="true">→</i><span><b>Separate Geometry</b> <em>Selection</em></span></div><p>读取「左手描边」的权重。这里会转成布尔值，正权重入选，零权重排除。</p></li>
-<li><div><span><b>Separate Geometry</b> <em>Selection</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Geometry</em></span></div><p>取上方绿色接口输出的左手网格。下方 Inverted 是其余部分。</p></li>
+<li><div><span><b>Named Attribute</b> <em>Attribute</em></span><i aria-hidden="true">→</i><span><b>Separate Geometry</b> <em>Selection</em></span></div><p>读取「InkMask」的权重。这里会转成布尔值，正权重入选，零权重排除。</p></li>
+<li><div><span><b>Separate Geometry</b> <em>Selection</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Geometry</em></span></div><p>取上方绿色接口输出的选中的网格。下方 Inverted 是其余部分。</p></li>
 <li><div><span><b>Normal</b> <em>Normal</em></span><i aria-hidden="true">→</i><span><b>Vector Math</b> <em>Vector</em></span></div><p>取每个顶点的法线，告诉外壳往哪个方向移动。</p></li>
 <li><div><span><b>Vector Math</b> <em>Vector</em></span><i aria-hidden="true">→</i><span><b>Set Position</b> <em>Offset</em></span></div><p>把法线乘以 Scale 得到位移。接到 Position 会把位移当作绝对坐标。</p></li>
-<li><div><span><b>Set Position</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Set Material</b> <em>Geometry</em></span></div><p>把偏移后的左手外壳交给材质节点，原手不改色。</p></li>
-<li><div><span><b>Set Material</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>将带有 left_ink 材质的外壳送入合并节点。</p></li>
-<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>同一个输出再拉一条线，保留完整人物。与上一条插在同一个多输入接口。</p></li>
-<li><div><span><b>Join Geometry</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Group Output</b> <em>Geometry</em></span></div><p>一起输出原人物和外壳，两层几何仍各自独立。</p></li>
+<li><div><span><b>Set Position</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Set Material</b> <em>Geometry</em></span></div><p>把偏移后的外壳交给材质节点，原模型不改色。</p></li>
+<li><div><span><b>Set Material</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>将带有 Ink 材质的外壳送入合并节点。</p></li>
+<li><div><span><b>Group Input</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Join Geometry</b> <em>Geometry</em></span></div><p>同一个输出再拉一条线，保留完整模型。与上一条插在同一个多输入接口。</p></li>
+<li><div><span><b>Join Geometry</b> <em>Geometry</em></span><i aria-hidden="true">→</i><span><b>Group Output</b> <em>Geometry</em></span></div><p>一起输出原模型和外壳，两层几何仍各自独立。</p></li>
 </ol></div>
-<p class="fine">按 1 Blender 单位等于 1 米、物体缩放为 1 计算，0.001 对应 1 mm。非均匀物体缩放会使不同方向的实际线宽产生差异。</p></section>
-<section class="chapter" id="shader"><p class="eyebrow">04 / SHADER EDITOR</p><h2>让正面透明，背面显色</h2>
-<p>在材质属性中点材质槽旁的 <strong>＋</strong>，再点 <strong>New</strong>，命名为 <code>left_ink</code>。切到 Shading 工作区，确认编辑器左上角为 Object，当前材质是新建的 left_ink。移除这个新材质的 Principled BSDF，留下 Material Output。</p>
+</div>
+<p class="fine">图中 0.001 是试线起点。1 Blender 单位等于 1 米且物体缩放为 1 时，相当于 1 mm。非均匀缩放会使不同方向的实际线宽产生差异。</p><a href="#shader">两种接法都继续设置材质 ↓</a></section>
+<section class="chapter" id="shader"><p class="eyebrow">05 / SHADER EDITOR</p><h2>让正面透明，背面显色</h2>
+<p>整件和局部都用同一套材质。选中网格，保留原来的表面材质。若练习用的网格还没有材质，先新建一个普通材质给模型本身。然后在材质属性中点材质槽旁的 <strong>＋</strong>，再点 <strong>New</strong>，命名为 <code>Ink</code>。切到 Shading 工作区，确认编辑器左上角为 Object，当前材质是新建的 Ink。移除这个新材质的 Principled BSDF，留下 Material Output。</p>
 <p>在 Shader Editor 中搜索 <strong>Geometry</strong>、<strong><a href="./blender-dictionary.html#ShaderNodeBsdfTransparent">Transparent BSDF</a></strong>、<strong><a href="./blender-dictionary.html#ShaderNodeEmission">Emission</a></strong> 和 <strong><a href="./blender-dictionary.html#ShaderNodeMixShader">Mix Shader</a></strong>。透明节点保留白色，Emission 的颜色可先用 <span class="swatch"></span> <code>#48283C</code>，Strength 设为 <code>1.000</code>。</p>
 <div class="wiring" data-network="1">
 <div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="材质节点接线图，可横向滚动"></div>
@@ -90,26 +127,35 @@
 <p class="wire-note"></p></div>
 <ol class="wire-list">
 <li><div><span><b>Geometry</b> <em>Backfacing</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Fac</em></span></div><p>以当前视线区分正背面。正面为 0，背面为 1。</p></li>
-<li><div><span><b>Transparent BSDF</b> <em>BSDF</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Shader ↑</em></span></div><p>接上方 Shader。正面透明，透出原手的肤色。</p></li>
+<li><div><span><b>Transparent BSDF</b> <em>BSDF</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Shader ↑</em></span></div><p>接上方 Shader。正面透明，透出模型原来的颜色。</p></li>
 <li><div><span><b>Emission</b> <em>Emission</em></span><i aria-hidden="true">→</i><span><b>Mix Shader</b> <em>Shader ↓</em></span></div><p>接下方 Shader。背面用所选的墨色显示。</p></li>
 <li><div><span><b>Mix Shader</b> <em>Shader</em></span><i aria-hidden="true">→</i><span><b>Material Output</b> <em>Surface</em></span></div><p>把混合结果交给材质表面，保留能从相机看到的外壳边缘。</p></li>
 </ol></div>
-<p class="callout"><strong>最后回到几何节点，点开 Set Material 的材质下拉框，选 left_ink。</strong> 只在材质槽里选中它，外壳不会自动使用它。若这里仍指向另一套描边材质，修改 left_ink 的颜色就不会生效。</p>
+<p class="callout"><strong>最后回到几何节点，点开 Set Material 的材质下拉框，选 Ink。</strong> 只在材质槽里选中它，外壳不会自动使用它。已有的 left_ink 也可以直接复用，确认这里选中了对应材质即可。</p>
 </section>
-<section class="chapter" id="check"><p class="eyebrow">05 / CHECK &amp; DEBUG</p><h2>没有结果时，先确认外壳有没有生成</h2>
-<p>回到物体模式，用 <kbd>Z</kbd> 选择 Rendered，放大左手。临时将 Scale 从 0.001 调到 0.003，再调回去。如果线明显变粗，说明位移和材质都在工作。最后换个角度，按 <kbd>F12</kbd> 检查相机中的线宽。</p>
-<details open><summary>接线都对，左手却完全没有线</summary><p>先在 Vertex Groups 搜索 <code>左手描边</code>。搜不到就新建，搜得到就清空选区、点 Select 验证。若没有任何顶点被选中，重新选好手掌和手指，确认新组高亮后点 Assign。</p>
-<p>再看 Geometry Nodes 工作区的 Spreadsheet，选择 Evaluated → Mesh → Vertex。在物体模式下，只切换左手修改器的显示器图标。按本页接法，启用后顶点数应增加。没有增加就查顶点组名、Selection 和 Join Geometry 的两路输入。增加了就查 Scale、材质和预览模式。</p></details>
+<section class="chapter" id="check"><p class="eyebrow">06 / CHECK &amp; DEBUG</p><h2>没有结果时，先确认外壳有没有生成</h2>
+<p>回到物体模式，用 <kbd>Z</kbd> 选择 Rendered，放大目标区域。临时将 Scale 从 0.001 调到 0.003，再调回去。如果线明显变粗，说明位移和材质都在工作。最后换个角度，按 <kbd>F12</kbd> 检查相机中的线宽。</p>
+<details open><summary>接线都对，却完全没有线</summary><p><strong>整件描边</strong>先确认 Group Input 连到 Set Position，Set Position 的 Selection 保持全选。<strong>局部描边</strong>先在 Vertex Groups 搜索你填写的组名，如 <code>InkMask</code>。搜不到就新建，搜得到就清空选区、点 Select 验证。若没有任何顶点被选中，重新选好目标区域，确认新组高亮后点 Assign。</p>
+<p>再看 Geometry Nodes 工作区的 Spreadsheet，选择 Evaluated → Mesh → Vertex。在物体模式下，只切换描边修改器的显示器图标。按本页接法，启用后顶点数应增加。没有增加就查 Join Geometry 的两路输入，局部接法还要查顶点组名和 Selection。增加了就查 Scale、材质和预览模式。</p></details>
 <details><summary>点了 Select，连橙色顶点都看不到</summary><p>进入编辑模式，检查三维视图右上角两个重叠圆的 Show Overlays。鼠标在三维视图中按 <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>Z</kbd> 可切换。顶点和边线都看不到时先查这一项。</p></details>
-<details><summary>手变成一整块墨色，或者只剩一只手</summary><p>整块变黑时检查 Backfacing 是否接 Fac，透明在上、发光在下，并检查面朝向。若只剩手，检查 Group Input 直连 Join Geometry 的那根绿线。若外壳缩到原点，检查紫色线是否误接了 Position。</p></details>
-<details><summary>指缝糊成一团，或轮廓上有断口</summary><p>先减小 Scale 并换角度查看。两根手指本身穿插时，先调指骨，给指尖和掌心留出合理空间。若断口固定在同一片网格，检查选区有无漏点、法线是否一致以及接缝是否分裂。</p></details>
+<details><summary>模型变成一整块墨色，或只剩描边部分</summary><p>整块变黑时检查 Backfacing 是否接 Fac，透明在上、发光在下，并检查面朝向。若只剩局部，检查 Group Input 直连 Join Geometry 的那根绿线。若外壳缩到原点，检查紫色线是否误接了 Position。</p></details>
+<details><summary>窄缝糊成一团，或轮廓上有断口</summary><p>先减小 Scale 并换角度查看。两根手指本身穿插时，先调指骨，给指尖和掌心留出合理空间。若断口固定在同一片网格，检查选区有无漏点、法线是否一致以及接缝是否分裂。</p></details>
 </section>
-<section class="chapter" id="weight"><p class="eyebrow">06 / WEIGHTED OFFSET</p><h2>让描边在手腕处逐渐变细</h2>
-<p>基础接法用权重决定顶点是否入选。只把手腕权重从 1 改成 0.3，入选顶点仍会移动同样的距离。要让权重控制线宽，可以再加一个 <strong>Math → Multiply</strong>。</p>
+<section class="chapter" id="weight"><p class="eyebrow">07 / WEIGHTED OFFSET</p><h2>怎样让线在手腕、发梢或领口变细？</h2>
+<p>使用<a href="#local">局部接法</a>时，Selection 只看顶点有没有入选。只把手腕权重从 1 改成 0.3，入选顶点仍会移动同样的距离。要让权重控制线宽，可以再加一个 <strong>Math → Multiply</strong>。</p>
 <ol class="steps"><li>保留 Attribute 到 Selection 的连线。从同一个 Attribute 输出再拉一条线，接到 Multiply 的第一个 Value。第二个 Value 填 <code>0.001</code>。</li>
 <li>把 Multiply 的 Value 输出接到 Vector Math 的 <strong>Scale 数值接口</strong>，Normal 仍接 Vector。现在位移为 <strong>δ × 权重 × 单位法线</strong>。</li>
-<li>只调整「左手描边」组的权重。手指保持 1，向手腕逐圈减到 0.6、0.3、0，对应 1、0.6、0.3、0 mm。不要改动骨骼原本的绑定权重。</li></ol>
-<p class="fine">需要找回视图或检查骨骼时，参阅<a href="./blender-character-controls.html">游标、旋转中心与视图</a>。继续查阅 Blender 手册的 <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_groups.html">Vertex Groups</a>、<a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/separate_geometry.html">Separate Geometry</a> 和 <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/input/geometry.html">Geometry</a>。</p>
-</section>
-</div></div><footer class="page-footer"><span>✳ HAOYI STUDIO · 学习笔记</span><a href="./study-notes.html">全部学习笔记</a><a href="#top">返回顶部</a></footer>
+<li>以手腕为例，只调整描边组的权重。手指保持 1，向手腕逐圈减到 0.6、0.3、0.05，按上面的单位假设，对应 1、0.6、0.3、0.05 mm。权重为 0 的点会被剔除，边缘可能提前断开。不要改动骨骼原本的绑定权重。</li></ol>
+<p>整件描边也能渐隐。保留完整网格进入 Set Position，用 Named Attribute 读权重，只接 Multiply 控制 Scale。需要避免零偏移处的重合面时，可改用上面的局部接法。</p></section>
+<section class="chapter" id="inner"><p class="eyebrow">08 / INNER LINES</p><h2>衣缝、折痕和嘴线怎么补？</h2>
+<p>先转动视角。想保留的线如果始终贴在表面上，就要明确告诉 Blender 线应该经过哪里。</p>
+<h3>已有一排网格边 · 用 Freestyle 标出</h3>
+<ol class="steps"><li>在渲染属性里启用 <strong>Freestyle</strong>。第一次试可以暂时关掉描边修改器的渲染开关，单看这一条线。</li>
+<li>网格进入编辑模式，按主键盘 <kbd>2</kbd> 切换到边选择。选中衣缝经过的边，按 <kbd>F3</kbd> 搜索 <strong>Mark Freestyle Edge</strong>。</li>
+<li>在 <strong>View Layer Properties → Freestyle Line Set</strong> 选择或新建一个 Line Set，启用按 <strong>Edge Types</strong> 筛选，勾选 <strong>Edge Mark</strong>。只想看手选的线时，取消这个 Line Set 中其他边类型，保留可见边。</li>
+<li>按 <kbd>F12</kbd> 检查成图。需要时在 Freestyle Line Style 调颜色和粗细。恢复外壳的渲染开关，再检查有无重复轮廓或遮挡。</li></ol>
+<h3>没有合适的边 · 自己决定线的走向</h3>
+<p>例如嘴角的小折线不一定恰好沿着布线。固定在皮肤上的细节可以画进贴图。只做单张插画时，先定机位、渲染，再在独立图层补嘴角和掌纹。想自动提取轮廓或交线，还可以查<a href="./blender-dictionary.html#LINEART">蜡笔的 Line Art 修改器</a>。</p>
+<p class="fine">Blender 4.5 手册　<a href="https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/geometry/write/set_position.html">Set Position</a> · <a href="https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/geometry/operations/separate_geometry.html">Separate Geometry</a> · <a href="https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/geometry.html">Geometry</a> · <a href="https://docs.blender.org/manual/en/4.5/render/freestyle/view_layer/line_set.html">Line Set</a></p></section>
+</div></div><footer class="page-footer"><a href="./blender.html">← 渲染 / 动画</a><a href="./blender-character-controls.html">如何设置旋转中心？ ↗</a><a href="#top">返回顶部</a></footer>
 </main></body></html>

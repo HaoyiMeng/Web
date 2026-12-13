@@ -82,7 +82,11 @@ function renderDetail(e) {
     detail.append(ports,el('p','note','这里列出默认接口。切换模式、数据类型或节点组后，接口会随之变化。'));
   }
   if (e.tip) detail.append(el('p','tip',e.tip));
-  if (e.lesson) detail.append(link('在手部描边教程中查看这一步 ↗','./blender-outline.html#'+e.lesson,'lesson'));
+  const lesson = {
+    GeometryNodeInputNamedAttribute:'local', GeometryNodeSeparateGeometry:'local',
+    LINEART:'inner', SOLIDIFY:'parts'
+  }[e.id] || e.lesson;
+  if (lesson) detail.append(link('在描边教程中查看相关步骤 ↗','./blender-outline.html#'+lesson,'lesson'));
   if (e.modes) {
     const modes = el('details','modes');
     modes.append(el('summary','', '运算模式 · '+e.modes.length));
