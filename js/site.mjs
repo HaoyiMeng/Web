@@ -3,6 +3,7 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const RECENT_KEY = 'haoyi-studio-recent-v1';
 const pages = {
+  'blender-dictionary.html': { kind: 'library', title: '修改器与节点', subtitle: 'Blender · 速查词典', icon: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6' },
   'blender-outline.html': { kind: 'library', title: '手部描边与反向外壳', subtitle: 'Blender · 几何节点与材质', icon: 'M2 4h6v5H2zM2 15h6v5H2zM16 9h6v6h-6zM8 6h2q2 0 2 3v6q0 2-2 2H8M12 12h4' },
   'intervals.html': { kind: 'music', title: '音程听辨训练', subtitle: 'Interval Ear Trainer · 自选题库练耳', icon: 'M5 18V5l14-2v13M5 8l14-2M2 18h3M16 16h3' },
   'potential-flow.html': { kind: 'physics', title: '势流与流场叠加', subtitle: 'Potential Flow · 圆柱绕流', icon: 'M4 8c5-5 11-5 16 0M4 16c5 5 11 5 16 0' },
@@ -19,7 +20,8 @@ const pages = {
   'timer.html': { kind: 'focus', title: '专注计时与任务', subtitle: 'Focus Timer · 学习记录', icon: 'M9 2h6m-3 4v2m0 13a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-13v5l3 2' },
 };
 const isPage = (path) => Object.prototype.hasOwnProperty.call(pages, path);
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+const slug = window.location.pathname.split('/').pop() || 'index.html';
+const currentPage = isPage(slug + '.html') ? slug + '.html' : slug;
 
 function readRecent() {
   try {

@@ -21,7 +21,7 @@
 <div><p class="eyebrow">3D STUDIO / BLENDER · 三渲二</p>
 <h1 id="page-title">手部描边与<br>反向外壳</h1>
 <p class="lead">三根手指蜷在掌心，光照一平，指节就连成了一块。让左手多一层略厚的外壳，再把朝向镜头的那一面藏起来，手指相互遮挡的地方就能露出细线。</p>
-<div class="meta"><span>Blender 4.5 · Cycles</span><a href="#geometry">几何节点 · 9 条连线</a><a href="#shader">材质节点 · 4 条连线</a></div></div>
+<div class="meta"><span>Blender 4.5 · Cycles</span><a href="#geometry">几何节点 · 9 条连线</a><a href="#shader">材质节点 · 4 条连线</a><a href="./blender-dictionary.html?q=描边">查描边相关词条 ↗</a></div></div>
 <figure class="ink-preview">
 <svg viewBox="0 0 400 193" role="img" aria-label="弯曲的手指叠在掌心上，线宽越大，指间的轮廓越明显">
 <defs><clipPath id="window"><rect width="400" height="193" rx="10"/></clipPath>
@@ -52,7 +52,7 @@
 <div class="callout"><strong>外壳顶点 = 原顶点 + 偏移量 × 单位法线</strong><br>
 <span class="equation" aria-label="外壳位置向量等于原位置向量加偏移量乘单位法线"><b>p</b>′ = <b>p</b> + δ <b>n</b></span>
 <p>p 是顶点位置，n 是朝外的单位法线，δ 是外壳厚度。沿法线移动可以让手指四周一起变厚，直接放大整只手还会把指尖推离手腕。</p></div>
-<p>这套做法保留原来的法线方向，用 <code>Backfacing</code> 控制可见面，无需再加 Flip Faces。手指叠在掌心前方时可以形成内部轮廓，平坦皮肤上的掌纹或没有遮挡的指节折痕需要另外绘制。</p></section>
+<p>这套做法保留原来的法线方向，用 <a href="./blender-dictionary.html#ShaderNodeNewGeometry"><code>Backfacing</code></a> 控制可见面，无需再加 Flip Faces。手指叠在掌心前方时可以形成内部轮廓，平坦皮肤上的掌纹或没有遮挡的指节折痕需要另外绘制。</p></section>
 <section class="chapter" id="mask"><p class="eyebrow">02 / VERTEX GROUP &amp; MODIFIER</p><h2>先让修改器知道哪一片是左手</h2>
 <ol class="steps">
 <li>在 <strong>Object Mode</strong> 选角色网格。鼠标移到三维视图，按 <kbd>Tab</kbd> 进入编辑模式，按主键盘 <kbd>1</kbd> 切到顶点选择，再按 <kbd>Alt</kbd> + <kbd>A</kbd> 清空选区。</li>
@@ -64,7 +64,7 @@
 <p class="callout"><strong>Select 从组里取出选区，Assign 把选区写进组里。</strong> 给修改器起名不会创建顶点组。后面 Named Attribute 读取的是顶点组名，两个地方要逐字一致。</p></section>
 <section class="chapter" id="geometry"><p class="eyebrow">03 / GEOMETRY NODES</p><h2>一条线保留人物，另一条线制作外壳</h2>
 <p>修改器会按顺序接收网格、计算并输出结果，原始顶点仍可编辑。在 Geometry Nodes 工作区确认选中刚建的节点组。保留 Group Input 和 Group Output。鼠标放在节点编辑器内，用 <kbd>Shift</kbd> + <kbd>A</kbd> 搜索图中其余七个节点。先把 <strong>Join Geometry</strong> 插到原有绿线上，再从 Group Input 同一个输出拉出第二条线。</p>
-<p><strong>Named Attribute</strong> 选 Float，名称填 <code>左手描边</code>。<strong>Separate Geometry</strong> 选 Point。添加 <strong>Vector Math</strong> 后把运算改为 Scale，填 <code>0.001</code>。Set Position 的 Position 留空，Set Material 的材质在下一节建好后回来选。</p>
+<p><strong><a href="./blender-dictionary.html#GeometryNodeInputNamedAttribute">Named Attribute</a></strong> 选 Float，名称填 <code>左手描边</code>。<strong><a href="./blender-dictionary.html#GeometryNodeSeparateGeometry">Separate Geometry</a></strong> 选 Point。添加 <strong><a href="./blender-dictionary.html#ShaderNodeVectorMath">Vector Math</a></strong> 后把运算改为 Scale，填 <code>0.001</code>。<a href="./blender-dictionary.html#GeometryNodeSetPosition">Set Position</a> 的 Position 留空，Set Material 的材质在下一节建好后回来选。</p>
 <div class="wiring" data-network="0">
 <div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="几何节点接线图，可横向滚动"></div>
 <div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>
@@ -83,7 +83,7 @@
 <p class="fine">按 1 Blender 单位等于 1 米、物体缩放为 1 计算，0.001 对应 1 mm。非均匀物体缩放会使不同方向的实际线宽产生差异。</p></section>
 <section class="chapter" id="shader"><p class="eyebrow">04 / SHADER EDITOR</p><h2>让正面透明，背面显色</h2>
 <p>在材质属性中点材质槽旁的 <strong>＋</strong>，再点 <strong>New</strong>，命名为 <code>left_ink</code>。切到 Shading 工作区，确认编辑器左上角为 Object，当前材质是新建的 left_ink。移除这个新材质的 Principled BSDF，留下 Material Output。</p>
-<p>在 Shader Editor 中搜索 <strong>Geometry</strong>、<strong>Transparent BSDF</strong>、<strong>Emission</strong> 和 <strong>Mix Shader</strong>。透明节点保留白色，Emission 的颜色可先用 <span class="swatch"></span> <code>#48283C</code>，Strength 设为 <code>1.000</code>。</p>
+<p>在 Shader Editor 中搜索 <strong>Geometry</strong>、<strong><a href="./blender-dictionary.html#ShaderNodeBsdfTransparent">Transparent BSDF</a></strong>、<strong><a href="./blender-dictionary.html#ShaderNodeEmission">Emission</a></strong> 和 <strong><a href="./blender-dictionary.html#ShaderNodeMixShader">Mix Shader</a></strong>。透明节点保留白色，Emission 的颜色可先用 <span class="swatch"></span> <code>#48283C</code>，Strength 设为 <code>1.000</code>。</p>
 <div class="wiring" data-network="1">
 <div class="node-view" hidden><div class="pan" tabindex="0" role="region" aria-label="材质节点接线图，可横向滚动"></div>
 <div class="picker"><button type="button" data-prev aria-label="上一条连线">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一条连线">→</button><button type="button" data-all>全图</button></div>

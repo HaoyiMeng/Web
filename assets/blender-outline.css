@@ -1,3 +1,4 @@
+@media(min-width:950px){.studio-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.studio-entries svg{flex:none}}
 .outline-entry{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 26px;background:linear-gradient(112deg,#183037,#181f2f);border:1px solid #3b5863;border-radius:12px;text-decoration:none}
 .outline-entry:hover,.outline-entry:focus-visible{border-color:var(--accent)}
 .outline-entry strong,.outline-entry small{display:block}
