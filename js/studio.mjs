@@ -7,7 +7,7 @@ dialog.className='hs-finder';
 dialog.setAttribute('aria-label','全站目录');
 dialog.innerHTML=`
   <div class="hs-find-top">
-    <input type="search" aria-label="搜索全站页面" placeholder="查页面，例如「节奏」「升力线」「描边」" autocomplete="off" spellcheck="false">
+    <input type="search" aria-label="搜索全站页面" placeholder="搜节奏、升力线、描边…" autocomplete="off" spellcheck="false">
     <button type="button" aria-label="关闭目录">关闭</button>
   </div>
   <div class="hs-filters" role="group" aria-label="筛选板块"></div>
