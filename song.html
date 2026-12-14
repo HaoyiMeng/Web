@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e13">
-<meta name="description" content="分轨试听原创摇滚短曲，听懂主歌、预副歌、副歌、桥段、间奏、独奏和华彩。切换朋克、后摇、垃圾摇滚、华丽摇滚、放克摇滚与重金属，比较同一主题的六种编配。">
+<meta name="description" content="分轨试听原创摇滚短曲，听懂主歌、预副歌、副歌、桥段、间奏、独奏和华彩。探索 30 种音乐风格的联系，对比同曲编配与独立示范，分轨盲听摇滚、爵士、雷鬼和放克。">
 <title>曲式与摇滚风格 | Song Form & Rock Styles — Haoyi Studio</title>
 <link rel="canonical" href="https://haoyistudio.com/song.html">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="./assets/studio.css?v=2">
 <script type="module" src="./js/site.mjs?v=studio1"></script>
 <script type="module" src="./js/studio.mjs?v=2"></script>
-<link rel="stylesheet" href="./assets/song.css">
-<script type="module" src="./js/song.mjs"></script>
+<link rel="stylesheet" href="./assets/song.css?v=atlas">
+<script type="module" src="./js/song.mjs?v=atlas"></script>
 </head>
 <body class="workspace-page song-page" data-area="music" data-page="song">
 <div class="site-shell workspace-shell">
@@ -51,11 +51,28 @@
     <div id="samples" role="group" aria-label="播放术语示例"></div>
   </div>
   <div id="styles" class="mode" hidden>
-    <div class="topline"><strong>同一个主题，六种编配</strong>
-      <div class="tools"><label><input id="fixed" type="checkbox">同速对比 · 112 BPM</label><button id="another" hidden>下一题</button><button id="quiz">盲听挑战</button></div>
+    <div class="topline">
+      <div class="atlas-title"><strong>风格地图</strong><button id="browse" aria-haspopup="dialog">全部 30 种 ⌄</button></div>
+      <div class="tools"><label id="speed-lock"><input id="fixed" type="checkbox">同速对比 · 112 BPM</label><button id="another" hidden>下一题</button><button id="quiz">盲听挑战</button></div>
     </div>
-    <div id="genres" role="group" aria-label="选择摇滚风格"></div>
+    <div id="network" role="group" aria-label="点击相邻风格，沿连线比较听感">
+      <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path d="M230 32 C350 32 275 70 440 70 M230 108 C350 108 275 70 440 70 M770 32 C650 32 725 70 560 70 M770 108 C650 108 725 70 560 70" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+      <div id="satellites"></div>
+      <button id="hub"></button>
+    </div>
+    <div id="genres" role="group" aria-label="盲听选项" hidden></div>
+    <div class="topline" id="edition">
+      <div class="choices"><button id="shared">同曲对比</button><button id="original">独立示范</button></div>
+      <div class="choices"><button id="pin"></button><button id="swap" hidden></button></div>
+    </div>
     <p class="explain" id="style-guide" role="status"></p>
+    <div id="chapters" role="group" aria-label="跳到小节" hidden></div>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="topline"><strong id="library-title">选择风格</strong><button id="close-library" aria-label="关闭风格目录">✕</button></div>
+      <input type="search" id="find-style" placeholder="查风格、乐队或曲目，如 后摇 / toe" aria-label="搜索风格、乐队或曲目">
+      <p class="explain">12 个摇滚方向和 6 种相关风格。按听辨线索分组，连线表示值得比较的听感，流派之间可以交叉。</p>
+      <div id="directory"></div><p id="no-match" hidden>没有找到，试试英文名或更短的关键词。</p>
+    </dialog>
   </div>
   <div class="transport">
     <div class="buttons">
@@ -103,9 +120,15 @@
   <p>这是主歌与副歌交替的一种写法。也可以每段换词却沿用同一旋律，或像 AABA 曲式那样在第三段引入对比。后摇还常靠同一动机的层次变化拉开篇幅。</p>
 </section>
 <div class="fineprint">
-  <p>试听均为本站原创合成示例，人声由旋律音代替。风格示例突出几种常见写法，无法单凭速度或失真程度给一支乐队定类。</p>
+  <p>试听均为本站原创合成示例，人声由旋律音代替。每条连线提示一个听辨角度。延伸曲目供自行查听，乐队可能横跨多种风格。</p>
   <details><summary>延伸阅读与资料来源</summary>
     <div>
+      <a href="https://musicbrainz.org/genre/0e3fc579-2d24-4f20-9dae-736e1ec78798">MusicBrainz · 摇滚及其分支 ↗</a>
+      <a href="https://curriculum.teachrock.org/units/the-roots-of-rock-and-soul">TeachRock · 摇滚与灵魂乐的源流 ↗</a>
+      <a href="https://www.jazzinamerica.org/lessonplan/5/1/247">Jazz in America · 摇摆节奏 ↗</a>
+      <a href="https://www.allmusic.com/style/prog-rock-ma0000002798">AllMusic · 前卫摇滚 ↗</a>
+      <a href="https://curriculum.teachrock.org/lessons/introducing-new-wave">TeachRock · 新浪潮 ↗</a>
+      <a href="https://www.allmusic.com/subgenre/power-pop-ma0000002793">AllMusic · 强力流行 ↗</a>
       <a href="https://openmusictheory.github.io/popRockForm-functions.html">Open Music Theory · 流行歌曲中的段落功能 ↗</a>
       <a href="https://www.classical-music.com/features/musical-terms/what-is-a-cadenza">BBC Music Magazine · 华彩段 ↗</a>
       <a href="https://curriculum.teachrock.org/units/the-emergence-of-punk">TeachRock · 朋克的兴起 ↗</a>

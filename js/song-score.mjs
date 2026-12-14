@@ -1,3 +1,6 @@
+import {styles,measures,keyOf,isStudy,barUnits} from './song-atlas.mjs';
+import {arrange} from './song-arrange.mjs';
+export {styles};
 // All examples are original. One unit = a sixteenth, 16 units per bar.
 export const tracks = {
   drums:['鼓组','#bda8ff'], bass:['贝斯','#77dfcc'], rhythm:['节奏吉他','#ffbd88'],
@@ -28,20 +31,24 @@ export const routes = {
   short:['intro','verse','pre','chorus','post','verse2','pre','chorus','interlude','solo','last','outro'],
   first:['intro','chorus','verse','pre','chorus','bridge','last','outro']
 };
-export const styles = {
-  punk:['朋克','Punk rock',168,'短、直、快，听右手连续向下扫。','贝斯和吉他持续弹八分音符，军鼓落在第 2、4 拍，几乎不给长音留空间。锁到同速后，听两次和弦之间是否仍有一股向前的劲。','朋克还和 DIY、独立演出及表达态度有关。这里选的是直接紧凑的一支。','Ramones · The Clash','rhythm drums bass'],
-  postrock:['后摇','Post-rock',84,'听同一个动机怎样越长越大。','前两小节先听清音吉他的回声。鼓、低音和铺底长音逐层进来，后四小节把细碎的拨弦叠成一片。旋律没有换，声音占据的空间变了。','后摇常用摇滚乐器探索音色和结构。这里把一种长线渐强压缩到八小节，器乐曲和渐强都不是必要条件。','Mogwai · Explosions in the Sky','lead rhythm keys'],
-  grunge:['垃圾摇滚','Grunge',100,'留心第 5 小节，音色突然变粗。','先是稀疏的分解和弦，第二轮同样的音被厚重失真包住，鼓也变得更响。和后摇的逐层堆叠对照，听这里的强弱反差有多突然。','也译作油渍摇滚。它与西雅图及美国太平洋西北部的音乐场景有关，能听到朋克和重金属的影响。','Nirvana · Soundgarden','rhythm drums'],
-  glam:['华丽摇滚','Glam rock',116,'听踩踏般的正拍和拍手般的反拍。','鼓在第 2、4 拍加拍手声，钢琴回应短促的吉他和弦，第二轮再把主题叠高。整齐的重音让观众很容易一起拍手。','这里取 1970 年代英国华丽摇滚的一种写法。舞台人物、妆造和戏剧感也是线索，单靠音色很难定论。','T. Rex · David Bowie','drums keys rhythm'],
-  funk:['放克摇滚','Funk rock',106,'听贝斯停下的地方，吉他刚好插进来。','贝斯在第一拍落稳，随后跳向十六分音符的弱位。吉他短扫后马上收住，留下空隙。比较朋克连续的八分音符，同样有冲劲，律动却完全不同。','放克的切分和低音律动进入摇滚编制，常能听到各声部交错。这里用指弹感的低音示意。','Red Hot Chili Peppers · Living Colour','bass drums rhythm'],
-  metal:['重金属','Heavy metal',136,'听低音闷奏与底鼓同时收放。','两下短音接一个较长音，吉他和底鼓的攻击点紧贴，高音吉他在上方拉出旋律。和垃圾摇滚相比，这段从一开始就靠重复的低音音型建立重量。','重金属分支很多。这里选用掌根制音和紧密齐奏，失真强度本身无法界定风格。','Black Sabbath · Judas Priest','rhythm bass drums']
-};
 export const chords = {
   Am:[33,60,64,69],F:[29,60,65,69],C:[36,60,64,67],G:[31,59,62,67],
-  Dm:[38,62,65,69],E7:[28,59,62,68]
+  Dm:[38,62,65,69],E7:[28,59,62,68],A7:[33,61,64,67],D7:[38,62,66,69,72],G7:[31,59,62,65],
+  Em:[28,59,64,67],D:[38,62,66,69],A:[33,61,64,69],E:[28,59,64,68],Bb:[34,62,65,70],
+  A5:[33,57,64,69],E5:[28,59,64,71],D5:[38,62,69,74],G5:[31,55,62,67],C5:[36,60,67,72],F5:[29,60,65,72],
+  Cmaj7:[36,60,64,67,71],Am7:[33,60,64,67,69],Dm7:[38,60,62,65,69],Em7:[28,59,62,64,67]
 };
 export const styleChords = 'Am F C G Am F C G'.split(' ');
-export const progression = id => styles[id] ? styleChords : sections[id][2].split(' ');
+export const progression = id => isStudy(id)?measures(id):styles[id] ? styleChords : sections[id][2].split(' ');
+export function grid(id) {
+  let total=0;
+  const bars=progression(id).map((name,i)=>{
+    const start=total,units=barUnits(id,i);
+    total+=units;
+    return {name,start,units};
+  });
+  return {bars,total};
+}
 const eighths=[0,2,4,6,8,10,12,14], beats=[0,4,8,12];
 const verseTune=[[64,64,67,69],[65,64,60,60],[64,67,64,62],[62,59,62,67]];
 const chorusTune=[[79,79,76,74,72],[74,74,71,69,67],[76,76,72,71,69],[72,69,67,65,67]];
@@ -50,15 +57,15 @@ const motif=[[69,72,76,74],[69,72,77,76],[67,72,76,74],[67,71,74,72]];
 
 export function compose(id) {
   const song=Object.fromEntries(Object.keys(tracks).map(k=>[k,[]]));
-  const names=progression(id);
+  const names=progression(id),{bars}=grid(id);
   for (const [bar,name] of names.entries()) {
     const [root,...voicing]=chords[name], power=[root+12,root+19,root+24];
-    const second=bar>=4, i=bar%4, end=bar===names.length-1;
+    const {start,units}=bars[bar], i=bar%4, end=bar===names.length-1;
     const put=(track,pos,dur,note,level=1,tone='')=>{
-      song[track].push({pos:16*bar+pos,dur:Math.min(dur,16-pos),note,level,tone});
+      song[track].push({pos:start+pos,dur:Math.min(dur,units-pos),note,level,tone});
     };
     function line(track,pitches,times,level=1,tone='',gate=.94) {
-      times.forEach((v,j)=>put(track,v,((times[j+1]??16)-v)*gate,pitches[j%pitches.length],level,tone));
+      times.forEach((v,j)=>put(track,v,((times[j+1]??units)-v)*gate,pitches[j%pitches.length],level,tone));
     }
     const bass=(times,notes=[root],strength=1,gate=.86)=>line('bass',notes,times,strength,'',gate);
     const guitar=(times,level=.8,tone='drive',gate=.78)=>line('rhythm',[power],times,level,tone,gate);
@@ -73,50 +80,10 @@ export function compose(id) {
       drum('snare',[12,13],.9);drum('tom',[14,15]);
     }
     const hook=()=>line('vocal',chorusTune[i],[0,3,6,8,10]);
-    if (styles[id]) {
-      // The lead part carries the same pitches and onsets across all six versions.
-      line('lead',motif[i],[0,4,7,10],id==='postrock'?.8:1,id==='postrock'?'echo':'sing');
-      switch(id) {
-        case 'punk':
-          kit([0,2,6,8,10],[4,12]);bass(eighths);guitar(eighths,1,'drive',.91);
-          if (!i) drum('crash',[0]);
-          break;
-        case 'postrock': {
-          const swell=.30+bar*.09;
-          pad(swell*1.35);
-          line('rhythm',[voicing[0],voicing[1],voicing[2],voicing[1]],second?[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]:eighths,swell*1.6,'echo');
-          if (bar>=2) bass(second?beats:[0], [root],swell);
-          if (bar>=3) kit(second?[0,6,8]:[0],bar>=6?[4,12]:[8],second?eighths:beats,swell);
-          if (bar>=6) drum('crash',[0,8],swell);
-          break;
-        }
-        case 'grunge':
-          kit([0,7,10],[4,12],second?eighths:beats,second?1.14:.58);
-          bass([0,7,10],[root],second?1.05:.65);
-          if (second) {guitar([0,6,8,10],1.12,'fuzz',.98);drum('crash',[0]);}
-          else line('rhythm',voicing,[0,4,7,12],.82,'clean');
-          break;
-        case 'glam':
-          kit(beats,[4,12],eighths);drum('clap',[4,12],1.2);
-          bass(beats,[root,root+12,root,root+7]);
-          guitar([0,3,8,11],.88,'drive',.72);
-          line('keys',[voicing],[4,6,12,14],1.12,'piano');
-          if(second) line('keys',motif[i].map(n=>n+12),[0,4,7,10],.72,'piano');
-          break;
-        case 'funk':
-          kit([0,3,7,10,14],[4,12],eighths);
-          bass([0,3,7,10,14],[root,root+12,root+7,root,root+10],1.13,.58);
-          line('rhythm',[voicing],[2,5,6,9,12,15],1.05,'clean',.38);
-          break;
-        case 'metal': {
-          const gallop=[0,1,2,4,5,6,8,9,10,12,14];
-          kit(gallop,[4,12],eighths,.88);
-          bass(gallop,[root],1,.76);
-          guitar(gallop,1.08,'chug',.83);
-          if(!i) drum('crash',[0]);
-          break;
-        }
-      }
+    const key=keyOf(id),study=isStudy(id);
+    if (styles[key]) {
+      if(!study)line('lead',motif[i],[0,4,7,10],key==='postrock'?.8:1,key==='postrock'?'echo':'sing');
+      arrange({id:key,study,bar,root,voicing,next:chords[names[(bar+1)%names.length]][0],put,line,kit,drum,pad,bass,guitar,roll,units,end});
       continue;
     }
     switch(id) {

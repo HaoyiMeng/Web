@@ -181,3 +181,71 @@
   .fineprint details div {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html:has(.song-page){scroll-behavior:auto}}
+
+/* The neighborhood compares audible details. The directory is the full index. */
+.atlas-title {display:flex;align-items:center;gap:14px}
+.song-page main #browse {background:#302940;border:1px solid #695482;padding:6px 12px;border-radius:20px;font-size:14px;color:#edddff}
+#network {position:relative;display:grid;grid-template-columns:26% 1fr 30% 1fr 26%;grid-template-rows:1fr 1fr;gap:10px 0;margin:16px auto;isolation:isolate}
+#network>svg {position:absolute;width:100%;height:100%;z-index:-1;color:color-mix(in srgb,var(--cue) 65%,#30354b)}
+#satellites {display:contents}
+.song-page main #satellites button {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:13px 15px;border-radius:11px;background:#1a2131;border:1px solid color-mix(in srgb,var(--color) 24%,#23283b);color:var(--color)}
+#satellites button:nth-child(odd) {grid-column:1}
+#satellites button:nth-child(even) {grid-column:5;flex-direction:row-reverse}
+#satellites button small {color:#bfc7de}
+.song-page main #hub {position:relative;grid-area:1/3/3/4;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:10px 4px 26px;background:linear-gradient(125deg,color-mix(in srgb,var(--cue) 21%,#151c2d),#1a1e2f);border:1px solid var(--cue);color:var(--cue);border-radius:16px;box-shadow:0 6px 32px color-mix(in srgb,var(--cue) 8%,transparent)}
+#hub b {font-size:clamp(20px,2vw,26px);letter-spacing:.03em;line-height:1.35}
+#hub span {font:13px/1.5 var(--hs-font);color:#ede7ff}
+#hub svg {height:23px}
+.song-page main #satellites button:hover,.song-page main #directory button:hover,.song-page main #hub:hover {border-color:var(--color);filter:brightness(1.18)}
+#style-guide {margin-top:10px}
+#chapters {margin-top:11px;display:flex;gap:4px}
+.song-page main #chapters button {background:#232a3b;border-bottom:3px solid #454c60;padding:6px 1px;flex:1;font-size:13px;color:var(--soft);border-radius:6px 6px 2px 2px}
+.song-page main #chapters button[aria-pressed=true],.song-page main #chapters button:hover {color:var(--cue);border-color:var(--cue);background:color-mix(in srgb,var(--cue) 10%,#171d2c)}
+.song-page main #genres button {padding:12px}
+#genres button.wrong {border-style:dashed;border-color:#faa598}
+#library {width:min(920px,94vw);max-height:86dvh;margin:auto;background:#141a27;color:var(--text);border:1px solid #49445f;border-radius:20px;padding:22px;overscroll-behavior:contain}
+#library::backdrop {background:#030611ba;backdrop-filter:blur(5px)}
+html:has(#library[open]) {overflow:hidden}
+#library #close-library {border:1px solid var(--edge);background:#212837;border-radius:50%;width:36px;height:36px}
+#find-style {margin:12px 0 8px;padding:10px 14px;width:100%;color:#faf7ff;border:1px solid #444d68;font-size:16px;background:#0d121c;border-radius:10px}
+#find-style::placeholder {color:#9ba6c3}
+#directory {margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#directory section {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#directory strong {grid-column:1/-1;color:var(--soft);font-size:13px;font-weight:550;white-space:pre}
+.song-page main #directory button {display:flex;flex-direction:column;align-items:start;text-align:left;border:1px solid #34394e;border-radius:9px;padding:9px;color:var(--color);background:#1d2434}
+#directory button b {font-size:14px}
+#directory button small {font-size:11px;letter-spacing:0;line-height:1.25;color:#bcc7df}
+.song-page main #directory button[aria-pressed=true] {border-color:var(--color);background:color-mix(in srgb,var(--color) 16%,#161924)}
+#library #no-match {color:var(--soft);padding:18px 0}
+#harmony b {min-width:0}
+#harmony b.on {color:var(--cue)}
+@media(max-width:900px){
+  #directory {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .song-page main #satellites button {padding:9px 5px}
+  #satellites button b {font-size:14px}
+  #genres {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  #network {grid-template-columns:27% 1fr 32% 1fr 27%;margin:12px 0}
+  .song-page main #satellites button,.song-page main #satellites button:nth-child(even) {flex-direction:column;justify-content:center;gap:1px;padding:7px 1px;line-height:1.45}
+  #satellites button b {font-size:13px}
+  #satellites button small {font-size:11px}
+  #hub b {font-size:16px}
+  #hub span {font-size:11px;line-height:1.2}
+  #hub small {font-size:10px}
+  .song-page main #hub {border-radius:11px;padding:7px 2px 20px}
+  #hub svg {height:16px}
+  .song-page main #edition button {padding:6px;min-height:34px}
+  #edition .choices {gap:4px}
+  #library {padding:14px}
+  #directory {gap:10px}
+  #chapters button {line-height:1.45}
+}
+@media(max-width:560px){
+  #directory {grid-template-columns:1fr}
+  #library .topline {position:sticky;top:-14px;background:#141a27;z-index:1;padding-block:6px}
+  .song-page main #directory button {padding:6px 10px}
+  #harmony b {font-size:10px}
+  #styles .tools {width:100%;justify-content:space-between}
+  #style-guide {line-height:1.55}
+}

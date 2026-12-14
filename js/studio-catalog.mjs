@@ -9,7 +9,7 @@ export const catalog = [
   {"id":"interval-compare","group":"music","title":"音程大小比较","subtitle":"听两组音，比较距离","tags":"练耳 听音 interval comparison"},
   {"id":"bass","group":"music","title":"贝斯指板与乐理","subtitle":"指板认音 · 音程 · 和弦","tags":"bass notes fretboard chords"},
   {"id":"band","group":"music","title":"乐队协作与分工","subtitle":"乐手风格 · 分轨试听与现场岗位","tags":"band live 角色 鼓手 贝斯 吉他 键盘 主唱 合奏 调音 返听 编曲 现场 幕后"},
-  {"id":"song","group":"music","title":"曲式与摇滚风格","subtitle":"整曲导听 · 术语对照与六种编配","tags":"歌曲结构 分轨 编曲 华彩 独奏 间奏 主歌 副歌 桥段 预副歌 前奏 尾奏 朋克 后摇 垃圾摇滚 油渍 华丽 重金属 放克 riff solo hook bridge punk post-rock grunge glam funk metal cadenza"},
+  {"id":"song","group":"music","title":"曲式与摇滚风格","subtitle":"整曲导听 · 术语对照 · 30 种风格地图","tags":"歌曲结构 分轨 编曲 华彩 独奏 间奏 主歌 副歌 桥段 预副歌 前奏 尾奏 朋克 后摇 垃圾摇滚 油渍 华丽 重金属 放克 爵士 布鲁斯 迪斯科 雷鬼 前卫 数学摇滚 迷幻 新浪潮 灵魂乐 交响金属 jazz disco reggae R&B riff solo hook bridge punk post-rock grunge glam funk metal cadenza"},
   {"id":"physics","group":"physics","title":"物理实验","subtitle":"Physics · 流场与翼型","short":"物理"},
   {"id":"potential-flow","group":"physics","title":"势流与流场叠加","subtitle":"圆柱绕流 · 源汇与点涡","tags":"potential flow 偶极子 流线"},
   {"id":"conformal","group":"physics","title":"保角变换与翼型","subtitle":"从圆柱到翼型 · 库塔条件","tags":"joukowski conformal mapping 儒可夫斯基"},

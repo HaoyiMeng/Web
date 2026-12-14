@@ -1,6 +1,6 @@
 // Render score events to mono stems. Pan and mute after synthesis so comparing
 // tracks does not restart the music. No samples, downloads or media permissions.
-import {compose, progression, tracks} from './song-score.mjs';
+import {compose, grid, tracks} from './song-score.mjs?v=atlas';
 export const rate=24000;
 const tau=Math.PI*2;
 const {sin, exp, tanh, min, max}=Math;
@@ -13,6 +13,9 @@ const wave=(partials,drive=0)=>Float32Array.from({length},(_,i)=>{
 const sine=wave([1]);
 const timbres={
   bass:wave([1,.48,.22,.07,.045],1.28),
+  pulse:wave([1,.04,.32,.02,.18,.01,.1],1.4),
+  organ:wave([1,.63,.04,.32,.01,.14]),
+  strings:wave([1,.53,.36,.25,.18,.12,.08,.07,.06,.04,.02]),
   clean:wave([1,.48,.27,.11,.08,.04,.025]),
   drive:wave([1,.53,.26,.18,.1],2.2),
   fuzz:wave([1,.61,.41,.19,.15,.12,.08],4.6),
@@ -48,9 +51,9 @@ function addNote(pcm,track,e,hz,start,N,amp,detune=1) {
   const name=e.tone||track, table=timbres[name]||timbres.clean;
   const pitch=length*hz*detune/rate;
   const vibrato=name==='sing'||name==='vocal';
-  const pluck={bass:1.55,clean:5.2,echo:3.3,drive:2.6,chug:15,piano:5,fuzz:1.6,sing:.83,pad:.46,vocal:.42}[name]??3;
+  const pluck={bass:1.55,clean:5.2,echo:3.3,drive:2.6,chug:15,piano:5,fuzz:1.6,sing:.83,pulse:4,strings:.72,organ:1.6,pad:.46,vocal:.42}[name]??3;
   const decay=exp(-pluck/rate);
-  const attack=min(.28*N,rate*(name==='pad'?.086:name==='vocal'?.024:.0028));
+  const attack=min(.28*N,rate*(name==='strings'?.04:name==='pad'?.086:name==='vocal'?.024:.0028));
   const release=min(N*.34,rate*(name==='pad'?.14:vibrato?.06:.022));
   let phase=0,energy=amp;
   for(let i=0;i<N;i++) {
@@ -77,7 +80,7 @@ export function render(track,events,bars,tempo) {
     notes.forEach((note,j)=>{
       const hz=440*2**((note-69)/12);
       const shift=track==='rhythm'?min(j*76,Math.floor(N/5)):0;
-      const doubled=['pad','drive','fuzz'].includes(e.tone);
+      const doubled=['strings','pad','drive','fuzz'].includes(e.tone);
       addNote(pcm,track,e,hz,start+shift,N-shift,amp*(doubled?.72:1));
       if(doubled)addNote(pcm,track,e,hz,start+shift,N-shift,.43*amp,1.005);
     });
@@ -106,9 +109,9 @@ export class Player {
     this.tempo=tempo;
     let left=0;
     this.list=list.map((id,i)=>{
-      const bars=progression(id).length;
-      const duration=Math.round(bars*240/tempo*rate)/rate;
-      const item={id,index:i,left,bars,duration};
+      const map=grid(id),bars=map.bars.length;
+      const duration=Math.round(map.total*15/tempo*rate)/rate;
+      const item={id,index:i,left,bars,duration,map};
       left+=duration;
       return item;
     });
@@ -148,11 +151,14 @@ export class Player {
     const result={};
     for(const [id,events] of Object.entries(compose(item.id))) {
       if(!events.length)continue;
-      const samples=render(id,events,item.bars,this.tempo);
+      const samples=render(id,events,item.map.total/16,this.tempo);
       const buf=this.ctx.createBuffer(1,samples.length,rate);
       buf.copyToChannel(samples,0);result[id]=buf;
     }
-    if(this.cache.size>=8)this.cache.delete(this.cache.keys().next().value);
+    // Bound memory for long studies, particularly on mobile.
+    const size=stems=>Object.values(stems).reduce((n,b)=>n+b.length*4,0);
+    while(this.cache.size&&(this.cache.size>=8||size(result)+[...this.cache.values()].reduce((n,s)=>n+size(s),0)>48*1024*1024))
+      this.cache.delete(this.cache.keys().next().value);
     this.cache.set(key,result);
     return result;
   }

@@ -76,3 +76,46 @@ test('next section is scheduled before the boundary and repeat stays on the same
   assert.equal(p.queue[1].item.id,'verse');
   p.stop();assert.equal(p.queue.length,0);
 });
+
+import {families,studies,links} from '../js/song-atlas.mjs';
+import {grid} from '../js/song-score.mjs';
+test('each listening route and related comparison resolves to a scored style',()=>{
+  const keys=Object.keys(styles);
+  assert.equal(keys.length,30);
+  assert.deepEqual(families.flatMap(([,a,b])=>[a,b]),keys);
+  for(const key of keys){
+    const peers=links[key].split(' ').filter((x,i)=>i%2===0);
+    assert.equal(new Set([key,...peers]).size,5);
+    for(const peer of peers)assert.ok(keys.includes(peer),peer);
+    assert.ok(studies[key][2].length>20);
+    assert.match(styles[key][6],/ · /);
+  }
+});
+test('all studies are playable, in bounds and differ from the controlled eight bars',()=>{
+  for(const [key,style] of Object.entries(styles)){
+    const id='study-'+key, map=grid(id),parts=compose(id);
+    assert.notDeepEqual(parts.lead,compose(key).lead);
+    const p=new Player();p.configure([id],style[2]);
+    assert.ok(Math.abs(p.total-map.total*15/style[2])<1/rate);
+    for(const focus of style[7].split(' '))assert.ok(parts[focus].length,key+' '+focus);
+    for(const [track,events] of Object.entries(parts)){
+      if(!events.length)continue;
+      for(const {pos,note,dur} of events){
+        assert.ok(pos>=0&&dur>0&&pos+dur<=map.total+.001,key+' '+track);
+        if(track!=='drums')for(const pitch of [note].flat())assert.ok(Number.isFinite(pitch),key+' '+track);
+      }
+      const pcm=render(track,events,map.total/16,style[2]);
+      assert.equal(pcm.length,Math.round(p.total*rate));
+      assert.ok(pcm.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&pcm.some(x=>Math.abs(x)>.01));
+    }
+  }
+});
+test('odd meter accents, mixed meter and the long arc have real timing differences',()=>{
+  assert.equal(grid('study-math').total,112);
+  assert.deepEqual(grid('study-prog').bars.map(b=>b.start),[0,16,32,52,72,88,104,124]);
+  assert.equal(grid('study-art').total,96);
+  assert.equal(progression('study-blues').length,12);
+  const post=compose('study-postrock');
+  assert.equal(post.bass[0].pos,128);assert.equal(post.drums[0].pos,256);
+  assert.equal(grid('study-postrock').bars.length,48);
+});

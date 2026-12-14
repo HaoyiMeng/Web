@@ -1,5 +1,6 @@
-import {tracks,compose,styles,progression,sections,routes} from './song-score.mjs';
-import {Player} from './song-audio.mjs';
+import {tracks,compose,styles,progression,sections,routes} from './song-score.mjs?v=atlas';
+import {families,links,studies,isStudy,keyOf} from './song-atlas.mjs';
+import {Player} from './song-audio.mjs?v=atlas';
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
 const mark=(el,on)=>el.setAttribute('aria-pressed',String(on));
@@ -28,6 +29,8 @@ const focus={
   riff:['lead bass','吉他与贝斯'],hook:['vocal','记忆点'],fill:['drums','鼓的过门'],
   break:['drums rhythm','鼓与吉他'],breakdown:['drums bass rhythm','低音齐奏']
 };
+const tint=id=>palette[genres.indexOf(id)%palette.length];
+let independent=false,pin=null,other=null,windowOfScore=null;
 let mode,route='full',family=0,term=0,style='punk',question=null,attempts=0,wins=0;
 let active=-1,soloMemory,frame,token=0,seeking=false,wasPlaying=false;
 const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
@@ -68,7 +71,7 @@ function updateTracks() {
   let audible=false;
   for(const [id,{row,mute,single,lane}] of Object.entries(trackRows)) {
     const on=player.enabled.has(id);
-    if(on&&lane.children.length)audible=true;
+    if(on&&lane.dataset.sound==="true")audible=true;
     row.classList.toggle('muted',!on);
     mark(mute,on);mark(single,on&&player.enabled.size===1);
   }
@@ -81,7 +84,8 @@ function updateTracks() {
     mark($('try-parts'),on);
   }
 }
-function focusOf(id) {
+function focusOf(raw) {
+  const id=keyOf(raw);
   if(!styles[id])return focus[id];
   const set=styles[id][7];
   return [set,set.split(' ').map(key=>tracks[key][0]).join('、')];
@@ -93,22 +97,39 @@ $('try-parts').onclick=()=>{
 };
 for(const b of all('[data-mix]'))b.onclick=()=>mix(mixes[b.dataset.mix]);
 
-function draw(item) {
-  const names=progression(item.id),score=compose(item.id);
+function draw(item,measure=0) {
+  const size=isStudy(item.id)?4:8,first=Math.floor(measure/size)*size;
+  if(windowOfScore?.item===item&&windowOfScore.first===first)return;
+  const bars=item.map.bars.slice(first,first+size);
+  const from=bars[0].start,span=bars.reduce((sum,b)=>sum+b.units,0);
+  windowOfScore={item,first,from,span};
+  const names=bars.map(b=>b.name),score=compose(item.id);
+  $('harmony').style.gridTemplateColumns=bars.map(b=>b.units+'fr').join(' ');
   $('staff').style.setProperty('--count',names.length);
   $('harmony').innerHTML=names.map(n=>'<b>'+n+'</b>').join('');
   for(const [id,{lane}] of Object.entries(trackRows)) {
+    lane.style.backgroundImage='none';
+    lane.style.backgroundColor='#101521';
     const blocks=document.createDocumentFragment();
+    for(const bar of bars){
+      for(let t=0;t<bar.units;t+=bar.units===14?2:4){
+        const grid=document.createElement('span');
+        grid.style.cssText='position:absolute;inset-block:0;left:'+100*(bar.start-from+t)/span+'%;border-left:1px solid '+(t?'#272e40':'#464f66');
+        blocks.append(grid);
+      }
+    }
     for(const {pos,dur,note,level} of score[id]) {
+      if(pos<from||pos>=from+span)continue;
       for(const p of [note].flat()){
         const block=document.createElement('i');
         const y=id==='drums'?({kick:78,snare:49,tom:49,clap:40,hat:17,crash:10})[p]:
           88-Math.max(0,Math.min(1,(p-({bass:27,rhythm:39,keys:55,lead:55,vocal:55})[id])/(id==='bass'?24:36)))*78;
-        block.style.cssText='left:'+pos/(item.bars*16)*100+'%;width:'+dur/(item.bars*16)*100+'%;top:'+y+'%;opacity:'+Math.min(1,.27+.73*level);
+        block.style.cssText='left:'+(pos-from)/span*100+'%;width:'+dur/span*100+'%;top:'+y+'%;opacity:'+Math.min(1,.27+.73*level);
         blocks.append(block);
       }
     }
     lane.replaceChildren(blocks);
+    lane.dataset.sound=String(score[id].length>0);
   }
 }
 // A compact rhythmic silhouette, derived from the same score as the six stems.
@@ -126,18 +147,18 @@ function skyline(id) {
 function reveal(item) {
   active=item.index;
   const {id,bars}=item;
-  const genre=styles[id];
+  const key=keyOf(id),study=isStudy(id),genre=styles[key];
   const info=genre||sections[id];
   const title=blind()?'猜猜是哪一版':info[0];
-  const accent=blind()?'#cfbdff':genre?palette[genres.indexOf(id)]:(colors[id]||'#bbaaff');
+  const accent=blind()?'#cfbdff':genre?tint(key):(colors[id]||'#bbaaff');
   $('main-content').style.setProperty('--cue',accent);
-  $('index').textContent=mode==='form'?'第 '+(active+1)+' / '+player.list.length+' 段':mode==='terms'?'术语对照':question?'盲听 · '+wins+' / '+attempts+' 答对':'摇滚风格';
+  $('index').textContent=mode==='form'?'第 '+(active+1)+' / '+player.list.length+' 段':mode==='terms'?'术语对照':question?'盲听 · '+wins+' / '+attempts+' 答对':families.find(row=>row.includes(key))[0];
   $('now').textContent=title;
   if(!blind()) {
     const sub=document.createElement('small');sub.textContent=info[1];$('now').append(sub);
   }
-  $('focus-point').textContent=blind()?'先听鼓，再听吉他。':info[3];
-  $('description').textContent=blind()?'第二轮是突然变响，还是慢慢变厚？扫弦连续不断，还是经常停下？听完点上方的风格作答。':info[4];
+  $('focus-point').textContent=blind()?'先听鼓，再听吉他。':study?'《'+studies[key][0]+'》':info[3];
+  $('description').textContent=blind()?'第二轮是突然变响，还是慢慢变厚？扫弦连续不断，还是经常停下？听完点上方的风格作答。':study?studies[key][2]:info[4];
   $('culture').hidden=$('artists').hidden=!genre||!!blind();
   if(genre&&!blind()){
     $('culture').textContent=genre[5];
@@ -145,6 +166,8 @@ function reveal(item) {
   }
   $('try-parts').hidden=!!blind();
   $('staff').classList.toggle('masked',!!blind());
+  document.querySelector('.presets').hidden=!!blind();
+  document.querySelector('.hint').hidden=!!blind();
   if(!blind())draw(item);
   updateTracks();
   if(mode==='form') {
@@ -171,10 +194,21 @@ function paint() {
   $('elapsed').textContent=time(pos);
   $('time').style.setProperty('--pos',100*pos/player.total+'%');
   $('time').setAttribute('aria-valuetext',time(pos)+' / '+time(player.total));
-  $('needle').style.left=(100*fraction)+'%';
-  const measure=Math.min(item.bars-1,Math.floor(fraction*item.bars));
+  const units=fraction*item.map.total;
+  const measure=item.map.bars.findLastIndex(b=>b.start<=units);
+  const meter=({12:'3/4',14:'7/8',16:'4/4',20:'5/4'})[item.map.bars[measure].units];
+  $('tempo').textContent=meter+' · '+player.tempo+' BPM';
+  if(!blind()){
+    const last=windowOfScore;
+    draw(item,measure);
+    if(last!==windowOfScore)updateTracks();
+    $('needle').style.left=100*(units-windowOfScore.from)/windowOfScore.span+'%';
+    Array.from($('harmony').children).forEach((el,i)=>el.classList.toggle('on',i+windowOfScore.first===measure));
+    if(isStudy(item.id))for(const b of $('chapters').children)
+      mark(b,measure>=Number(b.dataset.from)&&measure<Number(b.dataset.until));
+  }
   $('bars').textContent=(measure+1)+' / '+item.bars+' 小节';
-  Array.from($('harmony').children).forEach((el,i)=>el.classList.toggle('on',i===measure));
+
   if(mode==='form')$('road').children[active].style.setProperty('--fill',fraction*100+'%');
   const label=player.playing?'暂停':'播放';
   if($('play').title!==label){
@@ -253,7 +287,7 @@ function step(dir) {
   const rotate=(index,n)=>(index+dir+n)%n;
   if(mode==='form')jump(rotate(active,player.list.length));
   else if(mode==='terms')chooseTerm(rotate(term,groups[family][1].length),player.playing);
-  else chooseStyle(genres[rotate(genres.indexOf(style),genres.length)],player.playing,false);
+  else if(!question)chooseStyle(genres[rotate(genres.indexOf(style),genres.length)],player.playing,false);
 }
 $('prev').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
@@ -298,61 +332,172 @@ function group(i,play) {
   chooseTerm(0,play);
 }
 groups.forEach(([label],i)=>makeButton($('families'),label,()=>group(i,true)));
-function stylePanel() {
-  for(const b of all('[data-style]')){
-    mark(b,!blind()&&b.dataset.style===style);
-    b.classList.toggle('wrong',!!question?.answer&&question.answer!==style&&question.answer===b.dataset.style);
-  }
-  $('quiz').textContent=question?'退出盲听':'盲听挑战';
-  $('another').hidden=!question?.answer;
-  $('fixed').disabled=!!question;
-  $('fixed').checked=!!question||locked;
-  $('style-guide').textContent=!question?'八小节，Am – F – C – G 两轮。主音吉他的音高和落点不变。播放中切换风格会留在相同位置，便于对比。':
-    blind()?'第 '+(attempts+1)+' 题 · 点一种风格作答。六个版本统一速度，猜的是这里的编配示例。':
-    (question.answer===style?'答对了！':'你选了'+styles[question.answer][0]+'，这一版是'+styles[style][0]+'。')+' '+styles[style][3]+' 可以切换其他版本复听。';
-}
 let locked=false;
-function chooseStyle(id,play,keep) {
-  const ratio=keep&&player.position<player.total?player.position/player.total:0;
-  style=id;stylePanel();
-  const used=compose(style);
-  if(!ids.some(key=>player.enabled.has(key)&&used[key].length))mix(ids);
-  configure([id],locked||question?112:styles[id][2],0,play,ratio);
-}
-function ask(){
-  const options=genres.filter(id=>!question||style!==id);
-  question={answer:null};
-  mix(ids);
-  chooseStyle(options[Math.floor(Math.random()*options.length)],true,false);
-}
-genres.forEach((id,i)=>{
-  const b=makeButton($('genres'),'',()=>{
-    if(blind()){
-      question.answer=id;attempts++;if(style===id)wins++;
-      stylePanel();reveal(player.list[0]);paint();return;
-    }
-    if(question){
-      // Auditioning another version after a guess keeps the score for this round.
-      const saved=$('style-guide').textContent;
+const shortTitle=id=>styles[id][0];
+const directory=$('directory');
+for(const [i,[label,...list]] of families.entries()){
+  const row=document.createElement('section');
+  const labelEl=document.createElement('strong');
+  labelEl.textContent=(i<12?String(i+1).padStart(2,'0'):'＋')+'  '+label;
+  row.append(labelEl);
+  for(const id of list){
+    const button=makeButton(row,'',()=>{
+      $('library').close();
       chooseStyle(id,true,true);
-      $('style-guide').textContent=saved;
-      all('[data-style]').forEach(x=>x.classList.remove('wrong'));
-      return;
+    });
+    button.style.setProperty('--color',tint(id));
+    button.dataset.id=id;
+    button.innerHTML='<b>'+shortTitle(id)+'</b><small>'+styles[id][1]+'</small>';
+  }
+  directory.append(row);
+}
+function filter(){
+  const norm=t=>t.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
+  const q=norm($('find-style').value);
+  let count=0;
+  for(const row of directory.children){
+    let matched=false;
+    for(const b of row.querySelectorAll('button')){
+      const id=b.dataset.id;
+      const aliases={grunge:'油渍摇滚',math:'数摇',symph:'交响重金属',rnb:'节奏布鲁斯',groove:'funk',fusion:'融合爵士 jazz fusion',prog:'prog rock',roll:'rock and roll',reggae:'雷盖'};
+      b.hidden=!norm([row.firstChild.textContent,b.textContent,styles[id][6],aliases[id]||''].join(' ')).includes(q);
+      mark(b,id===style);
+      if(!b.hidden)matched=true;
     }
-    chooseStyle(id,true,true);
+    row.hidden=!matched;
+    if(matched)count++;
+  }
+  $('no-match').hidden=count>0;
+}
+$('find-style').oninput=filter;
+$('browse').onclick=()=>{
+  $('find-style').value='';filter();$('library').showModal();$('library').scrollTop=0;
+  $('find-style').focus({preventScroll:true});
+};
+$('close-library').onclick=()=>$('library').close();
+$('library').onclick=e=>{if(e.target===$('library')&&e.clientX<$('library').getBoundingClientRect().left)$('library').close();};
+function drawNetwork(){
+  $('hub').innerHTML='<small>'+families.find(row=>row.includes(style))[0]+'</small><b>'+shortTitle(style)+'</b><span>'+styles[style][1]+'</span>'+skyline(style);
+  $('hub').style.setProperty('--color',tint(style));
+  $('hub').title='从头播放'+shortTitle(style);
+  $('satellites').replaceChildren();
+  const neighbors=links[style].split(' ');
+  for(let i=0;i<neighbors.length;i+=2){
+    const id=neighbors[i];
+    const b=makeButton($('satellites'),'',()=>chooseStyle(id,true,true));
+    b.style.setProperty('--color',tint(id));
+    b.innerHTML='<b>'+shortTitle(id)+'</b><small>'+neighbors[i+1]+'</small>';
+  }
+}
+$('hub').onclick=()=>seek(0,true);
+function pinLabel(){
+  mark($('pin'),!!pin);
+  $('pin').textContent=pin?'取消固定 · '+shortTitle(pin):'固定当前风格';
+  const target=pin===style?other:pin;
+  $('swap').hidden=!target;
+  if(target)$('swap').textContent='切到'+shortTitle(target)+' ⇄';
+}
+$('pin').onclick=()=>{pin=pin?null:style;other=null;pinLabel();};
+$('swap').onclick=()=>chooseStyle(pin===style?other:pin,true,true);
+const postLabels=['引子','低音','鼓组','加密','峰顶','退潮'];
+function chapters(){
+  const box=$('chapters');
+  box.replaceChildren();
+  box.hidden=!independent||!!question;
+  if(box.hidden)return;
+  const item=player.list[0],step=style==='postrock'?8:style==='prog'?2:4;
+  for(let n=0;n<item.bars;n+=step){
+    const label=style==='postrock'?postLabels[n/step]:style==='prog'?(n%4?'五拍':'四拍'):n+1+'–'+Math.min(n+step,item.bars)+' 小节';
+    const b=makeButton(box,label,()=>seek(item.map.bars[n].start/item.map.total*item.duration,true));
+    b.dataset.from=n;b.dataset.until=n+step;
+    b.setAttribute('aria-label','第 '+(n+1)+' 小节 · '+label);
+  }
+}
+function stylePanel(){
+  const quiz=!!question;
+  $('network').hidden=$('edition').hidden=$('browse').hidden=quiz;
+  $('genres').hidden=!quiz;
+  $('quiz').textContent=quiz?'退出盲听':'盲听挑战';
+  $('another').hidden=!question?.answer;
+  $('speed-lock').hidden=independent&&!quiz;
+  $('fixed').disabled=quiz;
+  $('fixed').checked=quiz||locked;
+  mark($('shared'),!independent);mark($('original'),independent);
+  pinLabel();
+  if(!quiz){
+    drawNetwork();
+    $('style-guide').textContent=independent?'每种风格都有自己的旋律和结构。点下方段落跳听，分轨图每四小节翻页。':
+      '点周围的风格切换，连线旁是听辨线索。八小节共用 Am – F – C – G 和主旋律，切换时保留进度。';
+    return;
+  }
+  for(const b of $('genres').children){
+    mark(b,!blind()&&b.dataset.style===question.correct);
+    b.classList.toggle('wrong',!blind()&&question.answer!==question.correct&&question.answer===b.dataset.style);
+  }
+  $('style-guide').textContent=blind()?'第 '+(attempts+1)+' 题 · 30 种风格随机抽选四种，同曲同速。点风格作答。':
+    (question.answer===question.correct?'答对了！':'你选了'+shortTitle(question.answer)+'。')+' 答案是'+shortTitle(question.correct)+'。'+styles[question.correct][3]+' 点其他选项复听。';
+}
+function chooseStyle(id,play,keep) {
+  const solo=independent&&!question;
+  const ratio=keep&&!solo&&player.position<player.total?player.position/player.total:0;
+  if(!question&&pin&&id!==pin)other=id;
+  style=id;
+  const raw=solo?'study-'+id:id;
+  const used=compose(raw);
+  if(!ids.some(key=>player.enabled.has(key)&&used[key].length))mix(ids);
+  configure([raw],question||(!solo&&locked)?112:styles[id][2],0,false,ratio);
+  stylePanel();chapters();paint();
+  if(!question&&location.hash.startsWith('#styles')&&location.hash!==styleHash())
+    history.replaceState(null,'',styleHash());
+  if(play)run();
+}
+function styleHash(){return '#styles/'+style+(independent?'/study':'');}
+function edition(value){
+  if(independent===value)return;
+  independent=value;
+  mix(ids);chooseStyle(style,true,false);
+}
+$('original').onclick=()=>edition(true);
+$('shared').onclick=()=>edition(false);
+function ask(){
+  const previous=question?.correct;
+  const pool=genres.filter(id=>id!==previous);
+  const correct=pool[Math.floor(Math.random()*pool.length)];
+  const options=[correct];
+  while(options.length<4){
+    const id=genres[Math.floor(Math.random()*genres.length)];
+    if(!options.includes(id))options.splice(Math.floor(Math.random()*(options.length+1)),0,id);
+  }
+  question={answer:null,correct};
+  $('genres').replaceChildren();
+  options.forEach(id=>{
+    const b=makeButton($('genres'),'',()=>{
+      if(blind()){
+        question.answer=id;attempts++;if(question.correct===id)wins++;
+        stylePanel();reveal(player.list[0]);paint();
+      }else chooseStyle(id,true,true);
+    });
+    b.dataset.style=id;b.style.setProperty('--color',tint(id));
+    b.innerHTML='<b>'+shortTitle(id)+'</b><small>'+styles[id][1]+'</small>';
   });
-  b.dataset.style=id;b.style.setProperty('--color',palette[i]);
-  b.innerHTML='<b>'+styles[id][0]+'</b><small>'+styles[id][1]+'</small>'+skyline(id);
-});
+  mix(ids);
+  chooseStyle(correct,true,false);
+}
 $('fixed').onchange=()=>{locked=$('fixed').checked;chooseStyle(style,player.playing,true);};
+let beforeQuiz;
 $('quiz').onclick=()=>{
-  if(!question){attempts=wins=0;ask();}
-  else {question=null;mix(ids);chooseStyle(style,false,false);}
+  if(!question){beforeQuiz=style;attempts=wins=0;ask();}
+  else {question=null;mix(ids);chooseStyle(beforeQuiz,false,false);}
 };
 $('another').onclick=ask;
 function switchMode(key) {
+  const [base,destination,edition]=key.split('/');
+  key=base;
   const next=['form','terms','styles'].includes(key)?key:'form';
-  if(mode===next)return;
+  const deep=next==='styles'&&genres.includes(destination);
+  if(mode===next&&!deep)return;
+  if(deep){style=destination;independent=edition==='study';}
+  else if(question)style=beforeQuiz;
   if(mode)pause();
   mode=next;question=null;
   for(const m of all('.mode'))m.hidden=m.id!==mode;
