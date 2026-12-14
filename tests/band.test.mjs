@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {arrange, render, tracks, length, bpm} from '../js/band-audio.mjs';
+import {arrange, comparison, render, tracks, length, bpm} from '../js/band-audio.mjs';
 
 const html = readFileSync(new URL('../band.html',import.meta.url),'utf8');
 
@@ -53,3 +53,36 @@ for (const form of ['verse','prechorus','chorus','bridge']) {
     assert.ok(sum.every(x=>x<1));
   });
 }
+
+test('The guide focuses on performers with compact credits and sources',()=>{
+  assert.equal((html.match(/data-take=/g) || []).length,12);
+  assert.equal((html.match(/class="insights"/g) || []).length,6);
+  assert.equal((html.match(/class="crew"/g) || []).length,9);
+  assert.equal((html.match(/class="reference-list"/g) || []).length,1);
+  assert.doesNotMatch(html,/合排问题|合排时|#rehearse/);
+});
+
+test('Switching A/B replaces only the selected musician for the full loop',()=>{
+  const base = arrange('verse');
+  const stems = Object.entries(base).map(([id,events])=>[id,render(id,events)]);
+  for (const [id] of stems) {
+    const score = comparison(id);
+    const alternate = score[id+'-b'];
+    assert.equal(Object.keys(score).length,7);
+    for (const [other] of stems) assert.deepEqual(score[other],base[other]);
+    assert.notDeepEqual(alternate,base[id]);
+    for (const e of alternate) assert.ok(e.start>=0 && e.duration>0 && e.start+e.duration<=32);
+    const pcm = render(id,alternate);
+    for (const [n,buf] of stems) {
+      if(n===id) continue;
+      for(let i=0;i<pcm.length;i++) pcm[i]=Math.abs(pcm[i])+Math.abs(buf[i]);
+    }
+    assert.ok(pcm.every(x=>x<1));
+  }
+  assert.deepEqual(comparison('drums')['drums-b'].filter(e=>e.note==='snare').map(e=>e.start),[4,12,20,28]);
+  assert.deepEqual(comparison('bass')['bass-b'].slice(0,4).map(e=>e.note),[36,48,36,48]);
+  assert.deepEqual(comparison('keys')['keys-b'].slice(0,4).map(e=>e.note[0]),[60,64,67,64]);
+  assert.deepEqual(comparison('vocal')['vocal-b'].slice(0,3).map(e=>e.start),[1,3,5]);
+  assert.deepEqual(comparison('lead')['lead-b'].map(e=>e.note),base.vocal.map(e=>e.note+12));
+  assert.deepEqual(comparison('rhythm')['rhythm-b'].map(e=>e.start),base.rhythm.map(e=>e.start-1));
+});

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e13">
-<meta name="description" content="点选六人乐队的舞台站位，分轨试听鼓与贝斯、人声旋律与主音吉他、节奏吉他与键盘。对照主歌和副歌的编配，了解排练、返听、调音等 15 个岗位的协作。">
+<meta name="description" content="同一段主歌，六位乐手各有两种演绎。切换声部听贝斯八度、半拍律动与双吉他分工，认识台前幕后 15 种角色。">
 <title>乐队协作与分工 | Band & Live — Haoyi Studio</title>
 <link rel="canonical" href="https://haoyistudio.com/band.html">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="./assets/studio.css?v=2">
 <script type="module" src="./js/site.mjs?v=studio1"></script>
 <script type="module" src="./js/studio.mjs?v=2"></script>
-<link rel="stylesheet" href="./assets/band.css">
-<script type="module" src="./js/band.mjs?v=2"></script>
+<link rel="stylesheet" href="./assets/band.css?v=3">
+<script type="module" src="./js/band.mjs?v=3"></script>
 </head>
 <body class="workspace-page band-page" data-area="music" data-page="band">
 <div class="site-shell workspace-shell">
@@ -29,14 +29,14 @@
 <div class="band-intro">
   <a href="./music.html">← 音乐练习</a>
   <div><h1>乐队协作与分工</h1>
-    <nav aria-label="本页目录"><a href="#mix">分轨试听</a><a href="#rehearse">合排问题</a><a href="#crew">现场岗位</a></nav>
+    <nav aria-label="本页目录"><a href="#stage">乐手风格</a><a href="#mix">分轨试听</a><a href="#crew">现场岗位</a></nav>
   </div>
 </div>
 
 <section id="stage" aria-label="六人乐队的舞台站位与分工">
   <div class="deck">
     <div class="map">
-      <div class="map-head"><strong>舞台站位</strong><span>六人编制示例 · 点选乐手</span></div>
+      <div class="map-head"><strong>舞台站位</strong><span>点选乐手，对比两种演绎</span></div>
       <div class="floor">
         <svg class="rig" aria-hidden="true" viewBox="0 0 600 320" preserveAspectRatio="none">
           <defs>
@@ -58,108 +58,142 @@
       </div>
       <div class="crowd"><span>观众席</span></div>
     </div>
-    <div class="profiles" aria-live="polite">
+    <div class="profiles">
       <article id="bass" data-partner="drums">
         <h2>贝斯手 <small lang="en">Bass</small></h2>
-        <p>让底鼓的重音有了音高，也让人听清和弦往哪里走。</p>
-        <h3>和鼓手一起听主歌</h3>
-        <p>第 1 拍、第 2 拍后半拍和第 3 拍跟底鼓一起进。第 4 拍后半拍，贝斯独自弹一个靠近下一小节根音的音。</p>
-        <p>跟键盘商量好最低音。键盘右手保持 C、E、G，贝斯从 C 换成 E，和弦就从 C 变成了 C/E。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听鼓和贝斯</button><a href="#bass-notes">详细分工 ↓</a></div>
+        <p>跟着底鼓落下重音，给和弦选一个低音。有时，一首歌最容易被人哼出来的，恰好就是贝斯那一行。</p>
+        <h3>贝斯一跳高八度，为什么突然想跟着动？</h3>
+        <p>A 里贝斯和底鼓一起落在第 1 拍、第 2 拍后半和第 3 拍。切到 B，低音踩在正拍，高八度弹在后半拍。鼓没变，两个鼓点中间却有了弹性。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="贝斯手的两种演绎">
+            <button type="button" data-take="a"><b>A</b>跟底鼓</button>
+            <button type="button" data-take="b"><b>B</b>八度跳进</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听鼓和贝斯</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
       <article id="drums" data-partner="bass">
         <h2>鼓手 <small lang="en">Drums</small></h2>
-        <p>用鼓点标出拍子，用轻重和疏密告诉队友段落要变了。</p>
-        <h3>和贝斯手一起听主歌</h3>
-        <p>听贝斯在第 4 拍后半拍弹的那个短音。底鼓留空，下一小节的第 1 拍再跟贝斯一起落下。</p>
-        <p>主唱如果提前半拍进副歌，过门要给第一个字留位置。先跟主唱单独走一次转段，再加全队。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听鼓和贝斯</button><a href="#drums-notes">详细分工 ↓</a></div>
+        <p>一双脚、一双手能同时给出几种时间线索。听底鼓找重心，听军鼓找大拍，听踩镲找拍子里面的细分。</p>
+        <h3>速度没动，为什么听起来慢了一半？</h3>
+        <p>数着踩镲的八分音符切换。A 的军鼓每两拍响一次，B 每四拍响一次。底鼓和贝斯保持原样，身体跟着军鼓摆动的周期却拉长了。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="鼓手的两种演绎">
+            <button type="button" data-take="a"><b>A</b>第 2、4 拍</button>
+            <button type="button" data-take="b"><b>B</b>只打第 3 拍</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听鼓和贝斯</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
       <article id="vocal" data-partner="lead">
         <h2>主唱 <small lang="en">Lead vocal</small></h2>
-        <p>把歌词唱成有停顿、有走向的乐句，给其他声部留下回答的位置。</p>
-        <h3>和主音吉他一起听主歌</h3>
-        <p>每小节前 3 拍唱完一句，第 4 拍留给吉他。听吉他第二个短音结束的地方，下一句就从那里接上。</p>
-        <p>和鼓手约定吸气、点头或数拍中的一种提示。自由延长尾音时，由谁示意收住、谁带下一拍，要先说清。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听人声旋律与吉他</button><a href="#vocal-notes">详细分工 ↓</a></div>
+        <p>把一句旋律唱成一句话。第一个字从哪里进，哪个字拖长，什么时候换气，都会改变听众理解这句歌词的方式。</p>
+        <h3>同样三个音，晚半拍开口会怎样？</h3>
+        <p>A 的第一个音和底鼓同时出现。B 让鼓先响半拍，再唱同样的音，尾音仍在第 4 拍前收住。听吉他接话之前，最后一个音缩短了多少。人声由合成旋律示意。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="主唱的两种演绎">
+            <button type="button" data-take="a"><b>A</b>正拍进入</button>
+            <button type="button" data-take="b"><b>B</b>晚半拍进</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听人声与主音吉他</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
       <article id="lead" data-partner="vocal">
         <h2>主音吉他 <small lang="en">Lead guitar</small></h2>
-        <p>用一句短旋律接住人声，也可以在前奏或间奏里接过主旋律。</p>
-        <h3>和主唱一起听主歌</h3>
-        <p>等主唱在第 3 拍结束长音，用第 4 拍的两个八分音符回应。下一小节唱词一进来，就把位置让回去。</p>
-        <p>独奏时先和节奏吉他商量好伴奏。试着让对方只弹低把位的五度和弦，听高音旋律能否更清楚地浮出来。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听人声旋律与吉他</button><a href="#lead-notes">详细分工 ↓</a></div>
+        <p>前奏里一句让人认出歌的旋律，歌词间隙的两声回应，间奏里完整的一段独奏，都可以由同一把吉他完成。</p>
+        <h3>吉他在回答主唱，还是和主唱一起唱？</h3>
+        <p>A 等人声停下，在第 4 拍弹两个短音。B 把人声旋律提高八度，用吉他同步弹出来。听第一拍，原本分开的两句话变成了一条更亮的旋律。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="主音吉他的两种演绎">
+            <button type="button" data-take="a"><b>A</b>句尾回应</button>
+            <button type="button" data-take="b"><b>B</b>高八度齐奏</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听人声与主音吉他</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
       <article id="rhythm" data-partner="keys">
         <h2>节奏吉他 <small lang="en">Rhythm guitar</small></h2>
-        <p>用扫弦的重音和停顿，把和弦变成能跟着点头的节奏。</p>
-        <h3>和键盘手一起听主歌</h3>
-        <p>在每拍的后半拍短促扫一下，键盘从第 1 拍开始铺长音。注意收弦后的空隙，里面还能听到和声。</p>
-        <p>听鼓手第 2、4 拍的军鼓。试着在军鼓刚落下时收弦，再改成让和弦延续过去，比较哪种更适合这一段。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听节奏吉他与键盘</button><a href="#rhythm-notes">详细分工 ↓</a></div>
+        <p>选哪些弦、在哪一瞬间扫下去，又在哪一瞬间把声音收掉。和弦即使整小节不变，右手也能让节奏发生变化。</p>
+        <h3>四下扫弦，为什么一版稳，一版跳？</h3>
+        <p>A 在「一和、二和」的「和」上扫弦。B 把四下全部移到正拍，音高和时值不变。听它和键盘的第一个和弦，是前后错开，还是一起落下。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="节奏吉他的两种演绎">
+            <button type="button" data-take="a"><b>A</b>后半拍短扫</button>
+            <button type="button" data-take="b"><b>B</b>正拍短扫</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听节奏吉他与键盘</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
       <article id="keys" data-partner="rhythm">
         <h2>键盘手 <small lang="en">Keys</small></h2>
-        <p>决定和弦里哪些音要留下，哪些音交给别人弹。</p>
-        <h3>和节奏吉他一起听主歌</h3>
-        <p>吉他在后半拍短扫，键盘把和弦保持一整小节。试着在脑海里拿掉吉他，长音仍能把每次换和弦连起来。</p>
-        <p>让贝斯负责最低音。C 转 Am 时，右手保留 C 和 E，只把 G 移到 A，就能听出和声改变。</p>
-        <div class="actions"><button type="button" class="listen" hidden>试听节奏吉他与键盘</button><a href="#keys-notes">详细分工 ↓</a></div>
+        <p>键盘可以把几个音托在一起，填满吉他短扫之间的空隙。把这些音拆开，它又会变成一条独立的旋律。</p>
+        <h3>和弦里的音一个没换，为什么多出一条旋律？</h3>
+        <p>A 同时按住 C、E、G。B 按 C–E–G–E 逐拍弹开，吉他的后半拍短扫照旧。两个人轮流起音，合起来就像有人一直在弹八分音符。</p>
+        <div class="compare" hidden>
+          <div class="takes" role="group" aria-label="键盘手的两种演绎">
+            <button type="button" data-take="a"><b>A</b>和弦长音</button>
+            <button type="button" data-take="b"><b>B</b>分解和弦</button>
+          </div>
+          <div class="duet">
+            <label><input type="checkbox">只听节奏吉他与键盘</label>
+            <button type="button" class="split">拆开听 A 版 ↓</button>
+          </div>
+        </div>
       </article>
+      <p role="alert" id="take-error" hidden></p>
     </div>
   </div>
   <div id="role-notes">
-    <details id="bass-notes"><summary>贝斯手的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>和声骨架 · 低音决定什么</h3><p>贝斯常连接节奏与和声。根音确定和弦的基本归属，三度揭示大小性质，五度与八度提供稳定的变化。最低音也可不是根音，例如 C/E 指定 E 为低音。在 C 和弦上持续弹 E，会使整体呈现第一转位的听感。</p></section>
-<section class="role-section listening"><h3>四小节低音线 · 另一种弹法</h3><p>以下为四分音符低音线示例，每小节四音，最后一音可为下一和弦作准备。G# 从下方半音趋近 A，F# 从下方半音趋近 G，最后的 B 则从下方半音回到 C。</p><pre class="band-example" tabindex="0">和弦   | C       | Am      | F       | G       |
-拍点   | 1 2 3 4 | 1 2 3 4 | 1 2 3 4 | 1 2 3 4 |
-贝斯   | C E G G#| A C E E | F A C F#| G B D B |</pre></section>
-<section class="role-section listening"><h3>节奏与制音</h3><p>同一个音可以用四分音符延续整拍，也可以用短促八分音符后休止。左手释放压力与右手制音共同控制音尾。未演奏的弦也需要抑制共振。根音、经过音与休止的组合决定低音线的运动方向与律动。</p></section>
-<section class="role-section listening"><h3>不同风格的低音语言</h3><p>Rock 常用重复八分音符或与吉他共奏 Riff。Funk 常使用切分、休止、十六分幽灵音。Disco 常用八度与重复型。爵士 Walking bass 常用连续四分音符连接和弦。要判断律动是否自然，可以听底鼓、重音和音尾是否形成一致的律动。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>E.E. Bradman · Yamaha</span><a href="https://hub.yamaha.com/guitars/bass/three-ways-to-improve-any-groove/" target="_blank" rel="noopener noreferrer">Three Ways to Improve Any Groove｜节拍、选音与动态 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">Arranging 1: Rhythm Section ↗</a></li><li><span>Berklee College of Music · 公开课程目录</span><a href="https://college.berklee.edu/ensemble/ensemble-courses" target="_blank" rel="noopener noreferrer">Ensemble Courses ↗</a></li></ul></section></div></details>
-    <details id="drums-notes"><summary>鼓手的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>节拍骨架与鼓组分工</h3><p>底鼓决定低频起音的轮廓，小军鼓提供反拍，踩镲或 Ride 提供细分。4/4 拍的 Backbeat 通常落在第 2、4 拍。Half-time 常把主要军鼓重音移至第 3 拍。Fill 是段落连接，Ghost note 是轻于主重音的装饰音。</p></section>
-<section class="role-section listening"><h3>八分音符摇滚鼓型</h3><p>每列为一个八分音符位置，× 表示击打，· 表示休止。底鼓的切分与军鼓反拍形成不同的节奏层。</p><pre class="band-example" tabindex="0">计数   1 &amp; 2 &amp; 3 &amp; 4 &amp;
-踩镲   × × × × × × × ×
-军鼓   · · × · · · × ·
-底鼓   × · · × × · · ·</pre></section>
-<section class="role-section listening"><h3>与贝斯咬合 · Locking in</h3><p>以上鼓型中，贝斯可以在 1、2&、3 与底鼓共同起音，在 4& 加一个独立的趋近音。共同起音建立重量，错开的起音增加运动感。注意贝斯的音尾：即使两人同时起音，贝斯拖长到下一拍也会改变律动。</p></section>
-<section class="role-section listening"><h3>风格转换</h3><p>Disco 常以四拍底鼓和反拍开镲构成持续舞动感。Funk 常将十六分细分、切分和轻重音结合。摇滚常使用直八分与强反拍。三种风格在相同速度下也具有明显不同的节奏密度与重音组织。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Scott Hanenberg · Open Music Theory v2</span><a href="https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/" target="_blank" rel="noopener noreferrer">Drumbeats｜鼓组、Backbeat 与记谱 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">Arranging 1: Rhythm Section ↗</a></li><li><span>Berklee College of Music · 公开课程目录</span><a href="https://college.berklee.edu/ensemble/ensemble-courses" target="_blank" rel="noopener noreferrer">Ensemble Courses ↗</a></li></ul></section></div></details>
-    <details id="vocal-notes"><summary>主唱的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>调性、音域与舒适音区</h3><p>音域是能唱到的范围，Tessitura 是旋律大部分时间所处的音区。选调不能只测试最高音。还要完整唱过副歌，判断是否能持续保持音色、音准及呼吸。移调时全队同步修改谱面。</p></section>
-<section class="role-section listening"><h3>Phrasing · 乐句如何组织</h3><p>同一句歌词可提前、延后或跨拍进入。连贯演唱与短句断开会产生不同表达。乐队应约定自由速度、延长音、停顿等特殊段落的提示，避免歌手的自由处理被其他人误认为拍号改变。</p></section>
-<section class="role-section listening"><h3>乐队沟通与编曲提示</h3><p>乐队通常通过具体的速度、细分和段落提示交流编曲意图，例如，主歌 88 BPM、直八分、底鼓减少。副歌第 1 拍全队齐进，最后一个和弦延长两拍。吉他在第二句歌词结束后回应。参考录音也可以用于表达特定段落的声音构想。</p></section>
-<section class="role-section listening"><h3>即兴与返听</h3><p>演唱中的即兴包括装饰音、节奏变化及旋律变奏。清晰的自身返听和音高参照有助于控制音准与发声力度。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Gabrielle Goodman · Berklee Online</span><a href="https://online.berklee.edu/takenote/vocal-improvisation-techniques-famous-pop-rb-singers/" target="_blank" rel="noopener noreferrer">Singing R&B and Pop: Vocal Improvisation Techniques｜公开课程节选 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开教学文章</span><a href="https://online.berklee.edu/takenote/singers-heres-how-to-talk-to-your-band-about-grooves/" target="_blank" rel="noopener noreferrer">Singers, Here’s How to Talk to Your Band about Grooves ↗</a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-for-songwriters-instrumentation-and-production-in-songwriting" target="_blank" rel="noopener noreferrer">Arranging for Songwriters ↗</a></li></ul></section></div></details>
-    <details id="lead-notes"><summary>主音吉他的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>Lead、Riff、Hook、Fill 与 Solo</h3><p>Lead 是旋律性功能。Riff 是反复出现的特征音型，可由主音或节奏吉他甚至贝斯演奏。Hook 是最容易被记住的材料，不限于吉他。Fill 是乐句之间的短填充。Solo 是某一声部被突出展示的段落。一个 Riff 可以同时是 Hook。</p></section>
-<section class="role-section listening"><h3>主唱与吉他的问答</h3><p>设主歌为四小节，歌手在第 1–2 小节演唱，第 3 小节前半继续，第 3 小节后半至第 4 小节留出空间。吉他在留白处用两三个音回应，比持续弹满四小节更容易形成对话。</p></section>
-<section class="role-section listening"><h3>双吉他的三种写法</h3><p>以 C 和弦为例：节奏吉他弹 C–E–G 的和弦，主音吉他弹 E–G–A–G 的旋律。也可两把吉他齐奏同一 Riff 形成厚度。还可以让第二把吉他演奏调内三度，如 C–D–E 对 E–F–G。注意三度有大、小之分，不能机械平移固定品数。</p></section>
-<section class="role-section listening"><h3>独奏的实际准备</h3><p>约定独奏使用哪些和弦、循环几遍、何时由鼓手过门提示返回。推弦应达到目标音高，揉弦控制音高波动。击弦、勾弦改变发音连贯性。独奏通常由动机、重复、变化与乐句留白构成，不只是音阶的连续排列。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Ben Nemeroff · Fender</span><a href="https://www.fender.com/articles/instruments/lead-vs-rhythm-guitar" target="_blank" rel="noopener noreferrer">Lead vs. Rhythm Guitar: What’s the Difference? <span aria-hidden="true">↗</span></a></li><li><span>Berklee College of Music · 公开课程目录</span><a href="https://college.berklee.edu/ensemble/ensemble-courses" target="_blank" rel="noopener noreferrer">Ensemble Courses ↗</a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-for-songwriters-instrumentation-and-production-in-songwriting" target="_blank" rel="noopener noreferrer">Arranging for Songwriters ↗</a></li></ul></section></div></details>
-    <details id="rhythm-notes"><summary>节奏吉他的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>Comping · 伴奏如何构成</h3><p>节奏吉他通过和弦、节奏型、音色与制音建立织体。扫弦不等于一直弹满六根弦：可只选三四根弦、使用转位、分解和弦或短促切分。强力和弦由根音与五度构成，可加八度，本身不明确大小调。</p></section>
-<section class="role-section listening"><h3>同一和弦的两种节奏</h3><p>以下均为 4/4 八分细分，× 为起音，· 为不再起音。需要另行约定音长。A 可作持续八分，B 可把短和弦置于反拍。</p><pre class="band-example" tabindex="0">计数   1 &amp; 2 &amp; 3 &amp; 4 &amp;
-A      × × × × × × × ×
-B      · × · × · × · ×</pre></section>
-<section class="role-section listening"><h3>双吉他与键盘避让</h3><p>C–Am–F–G 进行中，一把吉他可以使用低音区强力和弦，另一把在高音区弹三和弦转位，键盘演奏持续 Pad。若声音混成一团，优先改变音区、音色、时值或删去一个声部，而不是让每个人都提高音量。</p></section>
-<section class="role-section listening"><h3>动态与段落</h3><p>主歌用较稀疏分解和弦，副歌改为扫弦或双吉他齐奏，桥段可暂时停止。Palm mute（掌根制音）改变延音与起音质感，可与开放和弦形成对照。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Ben Nemeroff · Fender</span><a href="https://www.fender.com/articles/instruments/lead-vs-rhythm-guitar" target="_blank" rel="noopener noreferrer">Lead vs. Rhythm Guitar: What’s the Difference? <span aria-hidden="true">↗</span></a></li><li><span>Jerry Kovarsky · Yamaha</span><a href="https://hub.yamaha.com/keyboards/k-how-to/playing-well-with-others/" target="_blank" rel="noopener noreferrer">Playing Well With Others｜键盘合奏指南 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">Arranging 1: Rhythm Section ↗</a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-for-songwriters-instrumentation-and-production-in-songwriting" target="_blank" rel="noopener noreferrer">Arranging for Songwriters ↗</a></li></ul></section></div></details>
-    <details id="keys-notes"><summary>键盘手的分工与演奏示例</summary><div class="role-copy">
-<section class="role-section listening"><h3>键盘的音色与职责</h3><p>Piano 适合清晰起音和节奏性伴奏，电钢琴常用于柔和的和弦织体，Organ 与 Pad 可维持持续声部，Synth lead 可承担主旋律。音色决定音符的起音、延音与消失方式，因此同一谱面换音色也可能需要改奏法。</p></section>
-<section class="role-section listening"><h3>Voice leading · 和弦声部连接</h3><p>以下为右手三音配置示例，贝斯另弹 C、A、F、G。相邻和弦尽量保留共同音并缩短移动距离，而不是每次跳回根位。</p><pre class="band-example" tabindex="0">和弦  C       Am      F       G
-右手  C E G   C E A   C F A   B D G
-低音  C       A       F       G</pre></section>
-<section class="role-section listening"><h3>左手与贝斯的边界</h3><p>有贝斯手时，左手不必持续重复低音根音，可以休止或在中音区补和弦。没有贝斯时可由左手承担低音线。低音区密集排列三度容易使声音混浊，适当拉开音程。</p></section>
-<section class="role-section listening"><h3>与吉他共同编曲</h3><p>如果吉他已持续扫弦，键盘可用长音 Pad。如果吉他演奏长音，键盘可用短促 Comping。主唱演唱时避免无意与旋律争夺音区，留白处再加 Fill。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Jerry Kovarsky · Yamaha</span><a href="https://hub.yamaha.com/keyboards/k-how-to/playing-well-with-others/" target="_blank" rel="noopener noreferrer">Playing Well With Others｜键盘合奏指南 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">Arranging 1: Rhythm Section ↗</a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-for-songwriters-instrumentation-and-production-in-songwriting" target="_blank" rel="noopener noreferrer">Arranging for Songwriters ↗</a></li></ul></section></div></details>
+    <section class="insights" id="bass-notes" aria-label="贝斯手的编曲细节">
+      <article><span lang="en">Inversion</span><h3>最低音能改写和弦</h3><p>键盘一直按着 C、E、G。贝斯弹 C，听到的是原位 C 大三和弦。最低音换成 E，和弦成了 C/E。再换成 A，上面的三个音一个没动，合起来却可以听成 Am7。</p></article>
+      <article><span lang="en">Approach note</span><h3>换和弦前，先露一点线索</h3><p>听 A 的第一小节，贝斯在最后半拍离开 C，短暂碰到 G♯，随后向上半音落到 Am 的 A。G♯ 和上面的 G 有一点摩擦，落到 A 时那股紧张就解开了。</p></article>
+      <article><span lang="en">Bass riff</span><h3>低音也能当主角</h3><p>把一条低音线反复放在前奏和主歌里，人声每句都变，它却始终回来。只听开头几个低音就能认出歌时，贝斯同时承担了低音、节奏和记忆点。</p></article>
+    </section>
+    <section class="insights" id="drums-notes" aria-label="鼓手的编曲细节">
+      <article><span lang="en">Drum groove</span><h3>同一拍，可以有三层</h3><p>听 A 的第 2 拍，军鼓和踩镲同时响，底鼓留空。到了「二和」，底鼓带着贝斯一起进，紧接着第 3 拍再落一次。两下靠得很近的低音，让这一拍有了向前冲的感觉。</p></article>
+      <article><span lang="en">Cymbals</span><h3>镲片改变空间感</h3><p>相同的八分音符，闭合踩镲会很快收住，微微打开后，金属声会延续到下一击。副歌一开始换成大镲，听起来舞台突然变宽了，即使底鼓一拍都没多打。</p></article>
+      <article><span lang="en">Break & fill</span><h3>什么时候让全队一起停</h3><p>想象副歌前的最后一拍。鼓手可以从高音通鼓一路滚到低音通鼓，也可以在第 4 拍突然收住。前者把人带进副歌，后者让听众自己在心里补出下一拍。</p></article>
+    </section>
+    <section class="insights" id="vocal-notes" aria-label="主唱的编曲细节">
+      <article><span lang="en">Phrasing</span><h3>重音让一句话换意思</h3><p>试着念两次「我今天会来」。第一次把「我」放在强拍上，第二次让「我」先轻轻带过，把「今天」落在强拍上。歌词没变，前一句强调谁来，后一句强调什么时候来。</p></article>
+      <article><span lang="en">Tessitura</span><h3>最高音只是一瞬间</h3><p>一段副歌只碰一次高音，和整段都在高音区反复唱，难度相差很大。决定整队要不要移调时，主唱最在意的往往是旋律长时间停留的音区，以及唱到最后一遍还剩多少余力。</p></article>
+      <article><span lang="en">Call & response</span><h3>换气也能写进编曲</h3><p>主唱把尾音拖满四拍，吉他就得在歌声下面弹。第三拍唱完，空出的一拍正好够吉他回两声。到了最后一遍副歌，伴唱还可以接住这个尾音，让主唱提前吸气。</p></article>
+    </section>
+    <section class="insights" id="lead-notes" aria-label="主音吉他的编曲细节">
+      <article><span lang="en">Riff & hook</span><h3>短短几个音就能认出歌</h3><p>反复出现的一小段音型叫 riff。听了一遍就记住的部分常叫 hook。一个吉他 riff 可以同时是整首歌的 hook，也可能只负责在主唱背后维持律动。</p></article>
+      <article><span lang="en">Harmony guitar</span><h3>第二把吉他往哪儿走</h3><p>两把吉他一起弹 C–D–E，会把同一条旋律加厚。第二把改弹 E–F–G，就出现了调内三度和声。第一对音相差四个半音，后两对只差三个，所以不能一路平移相同的品数。</p></article>
+      <article><span lang="en">Solo</span><h3>独奏也有标点</h3><p>先弹三个短音，停一下。第二次重复开头，把最后一个音推高并延长。听众已经记住第一句，就会注意到结尾的变化。独奏里的停顿，也让鼓和贝斯有机会回应。</p></article>
+    </section>
+    <section class="insights" id="rhythm-notes" aria-label="节奏吉他的编曲细节">
+      <article><span lang="en">Power chord</span><h3>少弹一个音，谁来决定大小调？</h3><p>吉他弹 C 和 G，哪怕再叠一个高八度 C，仍没给出三音。键盘补 E，听成 C 大三和弦。换成 E♭，立刻转成 C 小三和弦。同一把吉他可以给两种情绪伴奏。</p></article>
+      <article><span lang="en">Muting</span><h3>收弦的瞬间也有节奏</h3><p>同样在第 1 拍扫弦，放任它响到第 2 拍，军鼓会叠在和弦上。左手提前松压消音，军鼓前就多出一小段空白。失真音色下，这个空白尤其容易听出来。</p></article>
+      <article><span lang="en">Voicing</span><h3>双吉他如何拉开层次</h3><p>一把吉他在低把位弹 C、G，另一把在高把位弹 E、G、C。两边合起来是完整的和弦。等高音那把转去弹独奏，节奏吉他还可以补回 E，让大小调的色彩继续留着。</p></article>
+    </section>
+    <section class="insights" id="keys-notes" aria-label="键盘手的编曲细节">
+      <article><span lang="en">Voice leading</span><h3>换和弦，只动一根手指</h3><p>从 C 换到 Am，右手的 C 和 E 可以一直按着，只让 G 上行到 A。接着换到 F，再把 E 移到 F。底下贝斯从 C 跳到 A、再跳到 F，上方的声音却可以很平滑。</p></article>
+      <article><span lang="en">Bass register</span><h3>左手空着的时候</h3><p>贝斯手已经在低音区弹一条不断移动的线，键盘左手再弹长根音，两个低音会在经过音处撞上。把左手挪高，或者暂时休息，贝斯的每个转折反而更容易听清。</p></article>
+      <article><span lang="en">Attack & sustain</span><h3>换音色也会换角色</h3><p>钢琴一按就有清楚的起音，适合把节奏弹得分明。慢慢浮出来的合成器铺底音色适合连接长句。等到间奏，换成单音合成器，键盘就能接过吉他的主旋律。</p></article>
+    </section>
   </div>
 </section>
 <section class="chapter" id="mix">
   <div class="section-title"><h2>分轨试听</h2><span>4/4 拍 · 96 BPM · 四小节循环</span></div>
-  <p>同样的 C – Am – F – G，换一种分工，听感会怎么变？</p>
+  <p>主歌使用上方的 A 版。和弦一直是 C – Am – F – G，换到副歌或桥段，听听谁接过了主旋律。</p>
   <div class="console" hidden>
     <div class="transport">
       <button type="button" class="listen" id="play">播放</button>
@@ -183,68 +217,40 @@ B      · × · × · × · ×</pre></section>
   </div>
   <p class="hint">这四种编配用来对比听感。实际歌曲可以省略某些段落，也可以用相同的伴奏写出不同段落。</p>
 </section>
-<section class="chapter" id="rehearse">
-  <div class="section-title"><h2>合排时，哪里没对上？</h2></div>
-  <details><summary>鼓和贝斯明明一起进，听着还是散</summary><div class="answer"><p>只留两个人，循环一小节。先让贝斯只弹底鼓的落点，再把每个音都收在下一个八分音符之前。</p><p>如果短音一下就整齐了，问题多半在音尾。逐个恢复长音，找出是哪一拍盖住了下一次起音。</p><a href="#mix">对照鼓和贝斯 →</a></div></details>
-  <details><summary>两把吉他加上键盘，主唱就听不清了</summary><div class="answer"><p>让主唱唱同一句，先只加节奏吉他，再加键盘，最后加主音吉他。每次只改一个声部。</p><p>如果键盘加入后歌词变模糊，试试右手提高一个八度、左手先休息。如果是主音吉他加入后才听不清，就把加花移到换气处。</p><a href="#keys">看键盘分工 →</a></div></details>
-  <details><summary>进副歌总有人抢半拍</summary><div class="answer"><p>从主歌最后两小节开始。全队数八分拍，先只拍手标出唱词的第一个字和全队的第一下。</p><p>如果第一个字落在上一小节的「四和」，而全队落在下一小节的「一」，谱上就分开标这两个位置。鼓手恢复过门后再录一遍。</p><a href="#drums">看鼓手分工 →</a></div></details>
-  <details><summary>台下听得清，台上却听不到自己</summary><div class="answer"><p>先确认哪个位置、哪个声部听不清。可以直接说「贝斯这边的返听里，键盘小一点，底鼓多一点」。</p><p>调完让全队重奏最响的副歌。台上的人确认能听见提示音，台下的人单独确认主扩的平衡。</p><a href="#monitor">看返听调音 →</a></div></details>
-  <details><summary>不在同一座城市，怎么提前合一次</summary><div class="answer"><p>先约好调、速度、曲式和拍号。鼓手录一条带两小节数拍的参考轨，贝斯和其他人都对着它录，从同一个起点导出。</p><p>把分轨按起点叠在一起，先检查开头是否对齐，再听转段。把意见写成「第 16 小节第 4 拍一起收」，下次只重录需要改的部分。</p><a href="./metronome.html">打开节拍器 →</a></div></details>
-</section>
 <section class="chapter" id="crew">
-  <div class="section-title"><h2>现场岗位</h2></div>
-  <p>台上的乐手听返听，观众听主扩。小场地里，同一个人可能同时照顾两边。</p>
-  <h3>台上协作</h3>
-  <details class="crew" id="bv"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='6' r='2.5'/><circle cx='4' cy='9' r='2'/><circle cx='20' cy='9' r='2'/><path d='M7 19v-4a5 5 0 0 1 10 0v4M1 19v-4a3 3 0 0 1 4-3m18 7v-4a3 3 0 0 0-4-3'/></svg><span><b>和声</b><small>Backing Vocals</small></span><span class="task">伴唱声部的音准、融合与共同进出。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>Backing vocals 不等于一直唱三度</h3><p>伴唱可以齐唱主旋律、八度加倍、唱独立和声、回应歌词或用无词长音铺底。由节奏吉他、贝斯、键盘、专职伴唱等任何合适的歌手承担，并没有固定岗位。</p></section>
-<section class="role-section listening"><h3>三声部和弦实例</h3><p>以下示例每小节保持一个音，三个声部从低到高排列。C 到 Am 保留 C/E，Am 到 F 保留 C/A。F 到 G 各声部移动至目标和弦音。实际歌曲须结合主旋律及歌手音域调整。</p><pre class="band-example" tabindex="0">和弦    C   Am  F   G
-高声部  G   A   A   G
-中声部  E   E   F   D
-低声部  C   C   C   B</pre></section>
-<section class="role-section listening"><h3>为什么不能全程平移三度</h3><p>大调内的三度有大三度和小三度。即使每个音都属于调内，也未必适合当前和弦。主旋律本身也可能含经过音。先判断和弦与旋律，再设计伴唱的持续音、经过音和解决方向。</p></section>
-<section class="role-section listening"><h3>伴唱的音色与融合</h3><p>声部音准、统一的元音与辅音，以及协调的换气、进入和收尾共同决定伴唱的融合程度。三名伴唱可以使用不同声部，也可以齐唱或八度加倍。共同的律动与音色融合比人数更重要。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee College of Music</span><a href="https://college.berklee.edu/courses/envc-375" target="_blank" rel="noopener noreferrer">ENVC-375｜Advanced Performance Skills for the Background Singer（公开课程大纲） <span aria-hidden="true">↗</span></a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/contemporary-vocal-arranging" target="_blank" rel="noopener noreferrer">Contemporary Vocal Arranging ↗</a></li><li><span>Berklee Online · 公开课程大纲</span><a href="https://online.berklee.edu/courses/arranging-for-songwriters-instrumentation-and-production-in-songwriting" target="_blank" rel="noopener noreferrer">Arranging for Songwriters ↗</a></li></ul></section></div></details>
-  <details class="crew" id="dj"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3'/><path d='M12 3v3m9 6h-3m-6 9v-3M3 12h3'/></svg><span><b>DJ</b><small>Disc Jockey</small></span><span class="task">以已有录音、混音与电子制作进行表演。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>混音、采样与现场协作</h3><p>DJ 可通过节拍匹配、混音、循环及采样组织音乐，也可为乐队提供电子节奏和音效。Remixer 则对已有录音进行重新编排，两者可以兼任。</p></section>
-<section class="role-section listening"><h3>同步与音频路由</h3><p>与鼓手约定由谁控制速度：若使用固定 BPM 的伴奏轨，可让鼓手通过独立监听听 Click。若由乐队自由变速，则需采用人工触发或可跟随的同步方案。预先决定采样进入的小节和失败时的备用方案。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/djremixer-studio-andor-performing" target="_blank" rel="noopener noreferrer">DJ / Remixer｜职业职责与技能 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
-  <details class="crew" id="mc"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='3' width='16' height='13' rx='3'/><path d='m8 16-3 5 8-5M8 8h8m-8 4h5'/></svg><span><b>MC</b><small>Master of Ceremonies</small></span><span class="task">串联曲目、介绍乐手，给换琴和换场留出时间。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>主持与曲目衔接</h3><p>MC 负责介绍表演者、引导观众和串联节目。在乐队演出中常由主唱兼任。独立主持人则需要与舞台监督确认上下场顺序。Hip-hop 中的 MC 也可指负责说唱的表演者，这里讨论主持职责。</p></section>
-<section class="role-section listening"><h3>实际串场</h3><p>曲目之间可用简短介绍覆盖换琴、调音或设备切换时间。提前约定哪些间隔可以讲话、哪些必须无缝连接，以及演出延误时如何缩短介绍。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Gilda Bonanno · Toastmasters International</span><a href="https://www.toastmasters.org/Magazine/Articles/When-You-are-the-Emcee" target="_blank" rel="noopener noreferrer">When You Are the Emcee｜活动主持指南 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
-  <h3>舞台侧翼</h3>
-  <details class="crew" id="monitor"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M4 14v-2a8 8 0 0 1 16 0v2'/><rect x='3' y='12' width='5' height='8' rx='2'/><rect x='16' y='12' width='5' height='8' rx='2'/></svg><span><b>返听调音师</b><small>Monitor Engineer</small></span><span class="task">为演奏者提供所需的监听混音。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>独立监听与主扩</h3><p>监听服务于乐手，FOH 服务于观众。调音台 Aux 总线可为不同乐手提供各自混音。使用 Pre-fader 发送时，主混音推子的调整通常不会改变该监听发送电平。</p></section>
-<section class="role-section listening"><h3>各岗位需要听什么</h3><p>主唱通常需要自身人声和音高参照。鼓手可能需要贝斯、主唱与 Click。贝斯手可能需要底鼓与自身音色。实际需求因乐曲和演奏者而异。</p></section>
-<section class="role-section listening"><h3>Wedge 与 IEM</h3><p>地面监听音箱（Wedge）与耳内监听（IEM）提供不同听感。音箱发出的声音可能被麦克风再次拾取并产生反馈。IEM 则需要注意音量和环境感。不要通过不断提高所有声部来解决听不清的问题。</p></section>
-<section class="role-section listening"><h3>试音沟通</h3><p>用‘我的监听里增加一点底鼓、减少键盘’代替‘太小声’。先逐个建立必要声部，随后在全队演奏时检查，出现反馈由技术人员处理。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Gino Sigismondi · Shure</span><a href="https://content-files.shure.com/Pubs/psm-selection-and-operation-of-personal-monitor-systems/us_pro_guidepersonalmonitor_ea.pdf#page=16" target="_blank" rel="noopener noreferrer">Selection and Operation of Personal Monitor Systems，第 3 版，第 5 章，印刷页 16–18（PDF） <span aria-hidden="true">↗</span></a></li><li><span>Yamaha · 官方技术文章</span><a href="https://hub.yamaha.com/proaudio/livesound/optimizing-your-monitor-mix-and-avoiding-feedback/" target="_blank" rel="noopener noreferrer">Optimizing Your Monitor Mix and Avoiding Feedback ↗</a></li><li><span>Yamaha · 官方技术文章</span><a href="https://hub.yamaha.com/proaudio/livesound/seven-ways-to-ensure-a-smooth-sound-check/" target="_blank" rel="noopener noreferrer">Seven Ways to Ensure a Smooth Sound Check ↗</a></li></ul></section></div></details>
-  <details class="crew" id="tech"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M14 6a5 5 0 0 0-6 6L2 18l4 4 6-6a5 5 0 0 0 6-6l-4 4-4-4 4-4Z'/></svg><span><b>乐器技师</b><small>Instrument Technician</small></span><span class="task">乐器、音箱及周边设备的准备与维护。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>演出准备</h3><p>吉他和贝斯技师检查调弦、弦况、输出、电池、线缆、效果器与备用琴。鼓技师负责鼓组搭建、鼓皮状态和硬件稳定。大型巡演往往按乐器分工，小型乐队通常自行处理。</p></section>
-<section class="role-section listening"><h3>故障排查</h3><p>无声时按乐器→线缆→效果器→DI/音箱→调音台的顺序检查，逐段隔离问题。演出中优先启用备用设备，避免长时间中断。涉及市电与设备内部维修交由合格人员。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/concert-technician" target="_blank" rel="noopener noreferrer">Concert Technician｜乐器技术岗位 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
-  <details class="crew" id="manager"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='5' y='4' width='14' height='18' rx='2'/><rect x='9' y='2' width='6' height='4' rx='1'/><path d='m8 12 2 2 4-4m-6 8h8'/></svg><span><b>舞台监督</b><small>Stage Manager</small></span><span class="task">协调表演、制作与技术团队的舞台工作。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>舞台流程与提示</h3><p>舞台监督协调上下场、换场、设备准备和技术提示。演出前确认时间表、曲目单、舞台图及各部门联系人。演出中确保灯光、影像、音响和表演按约定衔接。</p></section>
-<section class="role-section listening"><h3>实际 Cue 表</h3><p>例如，开场前 30 秒确认乐手就位。开场音乐结束后发出演奏准备提示。第二首结束后安排换琴。最后一首结束后按约定执行谢幕灯光。Cue 需要明确触发条件与责任人。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/stage-manager" target="_blank" rel="noopener noreferrer">Stage Manager｜舞台管理岗位 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
-  <h3>观众区与控制位</h3>
-  <details class="crew" id="foh"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M5 2v20m7-20v20m7-20v20'/><rect x='3' y='6' width='4' height='5' rx='1' fill='currentColor'/><rect x='10' y='13' width='4' height='5' rx='1' fill='currentColor'/><rect x='17' y='4' width='4' height='5' rx='1' fill='currentColor'/></svg><span><b>FOH 调音师</b><small>Front of House Engineer</small></span><span class="task">面向观众区的现场声音平衡与扩声。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>信号路径与职责</h3><p>FOH（Front of House）负责观众听到的混音。输入可以来自人声麦克风、鼓组麦克风、吉他音箱麦克风、贝斯 DI 和键盘线路输出。调音台将信号处理并送至主扩系统。</p><p>同一个输入通道可以分别送往主混音与监听总线。主混音通过主扩音箱传给观众，监听混音送到乐手的返听设备。</p></section>
-<section class="role-section listening"><h3>Gain 与 Fader</h3><p>Gain 控制输入级别，Fader 控制该通道在混音中的比例。先以乐手实际演奏力度设置输入增益并保留峰值余量，再调整混音。避免用削弱 Fader 掩盖已经发生的输入削波。</p></section>
-<section class="role-section listening"><h3>EQ、动态与空间</h3><p>EQ 调整频率分布，压缩控制动态范围，混响提供空间感。贝斯与底鼓的频段可能重叠，但不能套用固定频率表。应结合乐器音色、场地和实际听感调整。优先保证主唱清晰及整体动态。</p></section>
-<section class="role-section listening"><h3>试音顺序</h3><p>先 Line check 确认输入与通道，再逐件乐器试音，最后全队演奏一段包含强弱变化的音乐。过大的舞台音箱会增加麦克风串音，应先协调舞台音量。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/live-sound-engineer" target="_blank" rel="noopener noreferrer">Live Sound Mix Engineer｜现场混音岗位 <span aria-hidden="true">↗</span></a></li><li><span>Robby Berman · Roland</span><a href="https://cdn.roland.com/assets/media/pdf/basicsofmixing.pdf#page=59" target="_blank" rel="noopener noreferrer">Basics of Mixing（1999），Application—Mixing Live Sound，印刷页 55–56（PDF） <span aria-hidden="true">↗</span></a></li><li><span>Yamaha · 官方技术文章</span><a href="https://hub.yamaha.com/proaudio/livesound/seven-ways-to-ensure-a-smooth-sound-check/" target="_blank" rel="noopener noreferrer">Seven Ways to Ensure a Smooth Sound Check ↗</a></li><li><span>Yamaha · 官方技术文章</span><a href="https://hub.yamaha.com/proaudio/livesound/optimizing-your-monitor-mix-and-avoiding-feedback/" target="_blank" rel="noopener noreferrer">Optimizing Your Monitor Mix and Avoiding Feedback ↗</a></li></ul></section></div></details>
-  <details class="crew" id="lighting"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='m5 3 9 4-4 9-9-4 4-9ZM13 16l5 5m0-9 5 2m-10 4 1 5'/></svg><span><b>灯光师</b><small>Lighting Designer</small></span><span class="task">灯光设计与现场灯光操作。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>灯光与音乐结构</h3><p>灯光设计利用亮度、色彩、方向与运动塑造视觉焦点。主歌可保持局部照明，副歌扩大舞台亮度，独奏时转移焦点。这些是编排选择，不是固定规则。</p></section>
-<section class="role-section listening"><h3>Cue 与现场操作</h3><p>灯光师根据曲目结构建立提示表或预设，按小节、时间码或现场提示切换。设计、安装、编程与操作可以由不同人员负责。涉及吊装及电气安全由专业人员执行。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/lighting-designer" target="_blank" rel="noopener noreferrer">Lighting Designer｜灯光设计岗位 <span aria-hidden="true">↗</span></a></li><li><span>Berklee Careers</span><a href="https://www.berklee.edu/careers/roles/lighting-technician" target="_blank" rel="noopener noreferrer">Lighting Technician｜灯光技术与操作岗位 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
-  <details class="crew" id="vj"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='2' y='4' width='20' height='15' rx='2'/><path d='m10 8 5 4-5 4Z M8 22h8'/></svg><span><b>VJ</b><small>Visual Jockey</small></span><span class="task">音乐与实时影像的现场编配。</span></summary><div class="role-copy">
-<section class="role-section listening"><h3>实时影像的基本结构</h3><p>VJ 负责将视频、图形和实时视觉效果与音乐结合。常见软件使用 Clip 作为素材，Layer 作为图层，Composition 组织完整工程。多层通过透明度、混合模式和效果合成最终画面。</p></section>
-<section class="role-section listening"><h3>与音乐同步</h3><p>可按 BPM 触发循环素材，也可在副歌、桥段或鼓手过门时人工切换。提前统一曲目结构、画面比例、输出格式与备用画面。影像不应无意遮盖表演者或干扰观众。</p></section>
-<section class="role-section listening source-card"><h3>参考文献与延伸阅读</h3><ul class="reference-list"><li><span>Resolume 官方手册</span><a href="https://resolume.com/support/en/quickstart-tutorial" target="_blank" rel="noopener noreferrer">Quickstart Tutorial｜Clips、Layers、BPM 与混合控制 <span aria-hidden="true">↗</span></a></li></ul></section></div></details>
+  <div class="section-title"><h2>现场还有谁？</h2><span>6 个乐手角色 ＋ 9 个现场岗位</span></div>
+  <p>从副歌里多出来的一道人声，到独奏时追上吉他的那束光，这些工作都有人负责。小场地里，一人常兼好几职。</p>
+  <div class="roster">
+    <section class="crew-group" style="--group:#d5beff">
+      <h3>台上表演<small lang="en">Performance</small></h3>
+      <div class="crew" id="bv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='6' r='2.5'/><circle cx='4' cy='9' r='2'/><circle cx='20' cy='9' r='2'/><path d='M7 19v-4a5 5 0 0 1 10 0v4M1 19v-4a3 3 0 0 1 4-3m18 7v-4a3 3 0 0 0-4-3'/></svg><div><h4>和声歌手</h4><p>副歌叠出第二条旋律，或接住主唱的尾音。</p></div></div>
+      <div class="crew" id="dj"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3'/><path d='M12 3v3m9 6h-3m-6 9v-3M3 12h3'/></svg><div><h4>DJ</h4><p>混合音轨、触发采样，把电子节拍接进现场。</p></div></div>
+      <div class="crew" id="mc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='3' width='16' height='13' rx='3'/><path d='m8 16-3 5 8-5M8 8h8m-8 4h5'/></svg><div><h4>主持人 MC</h4><p>介绍曲目、带动观众，给换琴和换场留出时间。</p></div></div>
+    </section>
+    <section class="crew-group" style="--group:#8be3d3">
+      <h3>舞台支持<small lang="en">Stage crew</small></h3>
+      <div class="crew" id="manager"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='5' y='4' width='14' height='18' rx='2'/><rect x='9' y='2' width='6' height='4' rx='1'/><path d='m8 12 2 2 4-4m-6 8h8'/></svg><div><h4>舞台监督</h4><p>确认各组就位，发出开场、换场和谢幕提示。</p></div></div>
+      <div class="crew" id="tech"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M14 6a5 5 0 0 0-6 6L2 18l4 4 6-6a5 5 0 0 0 6-6l-4 4-4-4 4-4Z'/></svg><div><h4>乐器技师</h4><p>调音、换琴、检查设备，处理演奏中的故障。</p></div></div>
+      <div class="crew" id="monitor"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M4 14v-2a8 8 0 0 1 16 0v2'/><rect x='3' y='12' width='5' height='8' rx='2'/><rect x='16' y='12' width='5' height='8' rx='2'/></svg><div><h4>返听调音师</h4><p>让台上的每个人听清自己需要的声音。</p></div></div>
+    </section>
+    <section class="crew-group" style="--group:#ffc28b">
+      <h3>观众区与视听<small lang="en">Sound & visuals</small></h3>
+      <div class="crew" id="foh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M5 2v20m7-20v20m7-20v20'/><rect x='3' y='6' width='4' height='5' rx='1' fill='currentColor'/><rect x='10' y='13' width='4' height='5' rx='1' fill='currentColor'/><rect x='17' y='4' width='4' height='5' rx='1' fill='currentColor'/></svg><div><h4>主扩调音师 FOH</h4><p>在观众席判断人声和乐器的平衡，调整全场扩声。</p></div></div>
+      <div class="crew" id="lighting"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='m5 3 9 4-4 9-9-4 4-9ZM13 16l5 5m0-9 5 2m-10 4 1 5'/></svg><div><h4>灯光师</h4><p>让追光跟上独奏，在副歌落下时切换全场灯色。</p></div></div>
+      <div class="crew" id="vj"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='2' y='4' width='20' height='15' rx='2'/><path d='m10 8 5 4-5 4Z M8 22h8'/></svg><div><h4>影像师 VJ</h4><p>切换屏幕素材，让画面跟着音乐的段落和节拍走。</p></div></div>
+    </section>
+  </div>
 </section>
-<details class="bibliography"><summary>编曲与现场制作 · 参考资料</summary>
-<ul class="reference-list compact"><li><span>Bryn Hughes、Megan Lavengood · Open Music Theory v2</span><a href="https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/" target="_blank" rel="noopener noreferrer">Verse-Chorus Form｜主歌—副歌曲式 <span aria-hidden="true">↗</span></a></li></ul><div class="extra-grid"><article class="extra-card"><span class="section-tag">TEXTURE · 开放教材</span><h3>按声音功能理解分工</h3><p>流行音乐常包含节拍层、功能性低音、和声填充与旋律层。同一层可以由多人共同完成。同一乐器可承担不同功能。</p><ul class="reference-list compact"><li><span>Megan Lavengood · Open Music Theory v2</span><a href="https://viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/" target="_blank" rel="noopener noreferrer">Texture in Pop Music｜流行音乐织体 <span aria-hidden="true">↗</span></a></li></ul></article><article class="extra-card"><span class="section-tag">ARRANGING · 写作起点</span><h3>从 Groove 或旋律开始</h3><p>编曲可以从两个方向开始。Bottom up，从 Groove 出发。Top down，从主奏乐器或人声旋律出发。无论从哪个方向出发，都要组织旋律、节奏、和声与曲式。</p><ul class="reference-list compact"><li><span>Berklee College of Music</span><a href="https://college.berklee.edu/courses/ar-111" target="_blank" rel="noopener noreferrer">AR-111｜Arranging 1 for Entering Students（公开课程大纲） <span aria-hidden="true">↗</span></a></li></ul></article><article class="extra-card"><span class="section-tag">RHYTHM SECTION · 编曲课程</span><h3>节奏组不只有鼓和贝斯</h3><p>节奏组可包含鼓、贝斯、吉他与键盘。除了节拍，还需要共同安排和声、动态、奏法、前奏、结尾、间奏与独奏伴奏。</p><ul class="reference-list compact"><li><span>Berklee Online</span><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">Arranging 1: Rhythm Section｜公开课程大纲，第 4–7 课 <span aria-hidden="true">↗</span></a></li></ul></article><article class="extra-card"><span class="section-tag">LIVE SOUND · 官方参考手册</span><h3>主扩与监听分开理解</h3><p>观众混音关注整体声音平衡。舞台监听关注每位乐手的演奏需求。同一输入信号可以分别送往两种混音总线。</p><ul class="reference-list compact"><li><span>Robby Berman · Roland</span><a href="https://cdn.roland.com/assets/media/pdf/basicsofmixing.pdf#page=59" target="_blank" rel="noopener noreferrer">Basics of Mixing（1999），Application—Mixing Live Sound，印刷页 55–56（PDF） <span aria-hidden="true">↗</span></a></li></ul></article></div><p class="source-note">内容为中文摘要。课程大纲仅用作学习范围参考。教材与厂商手册按所列章节阅读。Open Music Theory v2 章节依其 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 许可署名，本站对应章节摘要采用相同许可。</p>
+<details class="bibliography"><summary>参考资料与署名</summary>
+  <ul class="reference-list">
+    <li><a href="https://viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/" target="_blank" rel="noopener noreferrer">流行音乐中的声部 ↗</a><span>Megan Lavengood</span></li>
+    <li><a href="https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/" target="_blank" rel="noopener noreferrer">鼓组与节拍 ↗</a><span>Scott Hanenberg</span></li>
+    <li><a href="https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/" target="_blank" rel="noopener noreferrer">主歌与副歌 ↗</a><span>Bryn Hughes、Megan Lavengood</span></li>
+    <li><a href="https://online.berklee.edu/courses/arranging-1-rhythm-section" target="_blank" rel="noopener noreferrer">节奏组编曲 ↗</a><span>Berklee Online</span></li>
+    <li><a href="https://hub.yamaha.com/guitars/bass/three-ways-to-improve-any-groove/" target="_blank" rel="noopener noreferrer">贝斯与律动 ↗</a><span>Yamaha</span></li>
+    <li><a href="https://www.berklee.edu/careers/roles/live-sound-engineer" target="_blank" rel="noopener noreferrer">现场调音 ↗</a><span>Berklee</span></li>
+  </ul>
+  <p class="source-note">前三篇出自 Open Music Theory v2，相关中文摘要沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 许可。试听片段为本站编写的合成示例。</p>
 </details>
 </main>
 <footer class="workspace-footer"><a href="./index.html">✳ HAOYI STUDIO</a><a href="#top">回到顶部 ↑</a></footer></div>

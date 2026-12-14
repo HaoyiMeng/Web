@@ -1,4 +1,4 @@
-import {arrange, Ensemble, tracks} from './band-audio.mjs';
+import {arrange, comparison, Ensemble, tracks} from './band-audio.mjs?v=3';
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -8,6 +8,8 @@ const ids = Object.keys(tracks);
 const pressed = (button,on) => button.setAttribute('aria-pressed',String(on));
 
 function selectRole(id) {
+  if (preview && preview.id!==id) stop();
+  get('take-error').hidden = true;
   const article = get(id);
   const partner = article.dataset.partner;
   for (const role of roles) {
@@ -20,7 +22,7 @@ function selectRole(id) {
     get(key).hidden = !active;
     const notes = get(key+'-notes');
     notes.hidden = !active;
-    if (!active) notes.open = false;
+
     if (active || linked) {
       for (const axis of ['x','y']) {
         $('.wire line').setAttribute(axis+(active ? 1 : 2),role.style.getPropertyValue('--'+axis).replace('%',''));
@@ -34,6 +36,10 @@ function followHash() {
   const role = key.replace(/-notes$/,'');
   if (ids.includes(role)) {
     selectRole(role);
+    if (key!==role) {
+      get(key).scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
     if (key===role) {
       get('stage').scrollIntoView({block:'start',behavior:'instant'});
       return;
@@ -57,16 +63,59 @@ for (const role of roles) {
     selectRole(role.dataset.role);
   });
 }
-for (const button of $$('.profiles button')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const {id,dataset} = button.closest('article');
-    activate([id,dataset.partner]);
+// A/B playback and the stem mixer share one audio context and one stop control.
+let preview = null;
+function takeMix() {
+  const {id,dataset} = preview;
+  const mix = new Set(preview.querySelector('input').checked ? [id,dataset.partner] : ids);
+  if (preview.querySelector('[data-take="b"]').getAttribute('aria-pressed')==='true') {
+    mix.delete(id);
+    mix.add(id+'-b');
+  }
+  return mix;
+}
+async function audition(article,button) {
+  if (button.getAttribute('aria-pressed')==='true') {
+    stop();
+    return;
+  }
+  const switching = preview===article;
+  if (!switching) stop();
+  preview = article;
+  get('take-error').hidden = true;
+  for (const option of article.querySelectorAll('[data-take]')) pressed(option, option===button);
+  if (switching) {
+    player.mix(takeMix());
+    return;
+  }
+  const token = session;
+  observeTransport(article.querySelector('.takes'));
+  try {
+    await player.start(comparison(article.id),'verse',takeMix());
+  } catch {
+    if (token!==session) return;
+    stop();
+    get('take-error').textContent = '未能播放，请检查浏览器的声音权限。';
+    get('take-error').hidden = false;
+  }
+}
+for (const article of $$('.profiles article')) {
+  article.querySelector('.compare').hidden = false;
+  for (const button of article.querySelectorAll('[data-take]')) {
+    pressed(button,false);
+    button.onclick = () => audition(article,button);
+  }
+  article.querySelector('input').onchange = () => {
+    if (preview===article) player.mix(takeMix());
+  };
+  article.querySelector('.split').onclick = () => {
+    stop();
+    activate([article.id,article.dataset.partner]);
     setForm('verse',false);
     start();
     get('play').focus({preventScroll:true});
     get('mix').scrollIntoView({block:'start'});
-  });
+  };
 }
 
 const player = new Ensemble();
@@ -123,6 +172,7 @@ function updateGuide() {
   guide.hidden = !guide.textContent;
 }
 function activate(next,solo=false) {
+  if (preview) stop();
   if (!solo) previousMix = null;
   enabled = new Set(next);
   player.mix(enabled);
@@ -145,6 +195,7 @@ function activate(next,solo=false) {
 }
 
 function setForm(key,restart=true) {
+  if (preview) stop();
   form = key;
   score = arrange(form);
   for (const button of $$('[data-form]')) {
@@ -174,12 +225,15 @@ mini.textContent = '停止试听';
 mini.dataset.playing = 'true';
 mini.hidden = true;
 get('mix').append(mini);
-let visible = true;
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting;
-    mini.hidden = visible || !playing;
-  }).observe(play);
+let observer;
+function observeTransport(target) {
+  observer?.disconnect();
+  mini.hidden = true;
+  if (!('IntersectionObserver' in window)) return;
+  observer = new IntersectionObserver(([entry],self)=>{
+    if (observer===self) mini.hidden = entry.isIntersecting || !(playing || preview);
+  });
+  observer.observe(target);
 }
 function tick() {
   const progress = player.position;
@@ -188,6 +242,12 @@ function tick() {
 }
 function stop() {
   session++;
+  observer?.disconnect();
+  observer = null;
+  if (preview) {
+    for (const button of preview.querySelectorAll('[data-take]')) pressed(button,false);
+    preview = null;
+  }
   playing = false;
   player.stop();
   cancelAnimationFrame(frame);
@@ -204,7 +264,7 @@ async function start() {
     playing = true;
     play.dataset.playing='true';
     play.textContent='停止';
-    mini.hidden = visible;
+    observeTransport(play);
     await ready;
     if (token!==session) return;
     line.hidden = false;
@@ -220,9 +280,6 @@ mini.onclick = stop;
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=> { if (document.hidden) stop(); });
 window.addEventListener('hashchange',followHash);
-for (const link of $$('.actions a, .answer a[href^="#"]')) {
-  link.onclick = () => { if (location.hash===link.hash) followHash(); };
-}
 selectRole('bass');
 setForm('verse');
 activate(ids);

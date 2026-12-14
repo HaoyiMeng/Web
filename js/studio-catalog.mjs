@@ -8,7 +8,7 @@ export const catalog = [
   {"id":"intervals","group":"music","title":"音程听辨训练","subtitle":"听两个音，辨认音程","tags":"ear training 练耳 听音"},
   {"id":"interval-compare","group":"music","title":"音程大小比较","subtitle":"听两组音，比较距离","tags":"练耳 听音 interval comparison"},
   {"id":"bass","group":"music","title":"贝斯指板与乐理","subtitle":"指板认音 · 音程 · 和弦","tags":"bass notes fretboard chords"},
-  {"id":"band","group":"music","title":"乐队协作与分工","subtitle":"舞台站位 · 分轨试听与合排","tags":"band live 角色 鼓手 贝斯 吉他 键盘 主唱 合奏 调音 返听 排练 现场 幕后"},
+  {"id":"band","group":"music","title":"乐队协作与分工","subtitle":"乐手风格 · 分轨试听与现场岗位","tags":"band live 角色 鼓手 贝斯 吉他 键盘 主唱 合奏 调音 返听 编曲 现场 幕后"},
   {"id":"physics","group":"physics","title":"物理实验","subtitle":"Physics · 流场与翼型","short":"物理"},
   {"id":"potential-flow","group":"physics","title":"势流与流场叠加","subtitle":"圆柱绕流 · 源汇与点涡","tags":"potential flow 偶极子 流线"},
   {"id":"conformal","group":"physics","title":"保角变换与翼型","subtitle":"从圆柱到翼型 · 库塔条件","tags":"joukowski conformal mapping 儒可夫斯基"},

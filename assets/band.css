@@ -15,7 +15,7 @@
 .band-page main a:hover {color:white}
 .band-intro {padding:24px 0}
 .band-intro>a {font-size:13px;line-height:30px}
-.band-intro>div,.section-title,.map-head,.transport,.actions {display:flex;justify-content:space-between;align-items:center;gap:14px}
+.band-intro>div,.section-title,.map-head,.transport {display:flex;justify-content:space-between;align-items:center;gap:14px}
 .band-intro>div {flex-wrap:wrap;margin-top:6px}
 .band-intro h1 {font-size:clamp(30px,3.8vw,44px);line-height:1.3;letter-spacing:-.04em}
 .band-intro nav {display:flex;gap:24px;font-size:14px}
@@ -42,7 +42,6 @@
 .band-page .profiles h2 {font-size:29px;margin-bottom:9px}
 .band-page .profiles h2 small {color:var(--tone);font-size:15px;letter-spacing:.03em}
 .band-page .profiles h3 {padding-top:18px;border-top:1px solid var(--edge);margin-top:18px;color:var(--mint);font-size:15px}
-.actions {margin-top:22px;flex-wrap:wrap;font-size:14px}
 .band-page main .listen {padding:0 18px;min-height:44px;background:#d5beff;color:#211832;font-size:14px;font-weight:680;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;white-space:nowrap}
 .band-page main .listen:hover {background:#ebdfff}
 .listen::before {content:"";width:11px;height:12px;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%)}
@@ -89,28 +88,13 @@ summary::-webkit-details-marker {display:none}
 summary::after {content:"";margin:0 6px 3px auto;border:solid #a6aabb;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);width:8px;height:8px;flex:none}
 details[open]>summary::after {transform:rotate(225deg);margin-bottom:-4px}
 .band-page main :is(summary:hover,details[open]>summary) {color:var(--tone)}
-#role-notes summary {font-size:14px;color:#c5c6db;min-height:54px}
-.role-copy,.answer {max-width:780px;margin:0 auto 28px}
-.answer {margin:0 0 24px}
-.answer a {display:inline-block;font-size:14px;margin-top:12px}
-.band-page main #crew>h3 {font-size:14px;color:var(--tone);margin:28px 0 6px}
-.crew summary svg {width:26px;height:26px;color:#bec2d2;flex:none}
-.crew summary span:first-of-type {width:35%;flex:none}
-.crew .task {color:var(--soft);font-size:14px;font-weight:400}
 .band-page .bibliography {margin-top:36px}
-.reference-list {list-style:none;padding:0}
-.reference-list li {margin:10px 0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
-.reference-list li>span,.section-tag {display:block;color:var(--soft);font-size:12px}
 .band-page .source-note {font-size:13px;margin-bottom:24px}
-.band-example {overflow:auto;padding:16px;font:14px/1.9 Consolas,monospace;background:var(--paper);border-radius:10px}
-.extra-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px 38px;margin-block:28px}
-.band-page main .extra-card h3 {margin-top:4px}
 @media(max-width:940px) {
   .deck {grid-template-columns:1fr 1fr}
   .map {padding:16px 14px 0}
   .floor a span {width:52px;height:52px}
   .profiles {padding:22px}
-  .crew summary small {display:block;margin-left:0}
 }
 @media(max-width:760px) {
   .deck {display:block;border-radius:15px}
@@ -139,10 +123,6 @@ details[open]>summary::after {transform:rotate(225deg);margin-bottom:-4px}
   .lane i {border-left:0;border-radius:2px}
   .lane .hat {min-width:2px}
   #track-vocal .lane i,#track-keys .lane i {border-left:1px solid #151924}
-  .crew .task {display:none}
-  .crew summary span:first-of-type {width:auto}
-  .crew summary small {display:inline;margin-left:8px;font-size:12px}
-  .extra-grid {grid-template-columns:1fr}
   .band-page main summary {font-size:15px;gap:10px}
 }
 @media(max-width:500px) {
@@ -151,7 +131,6 @@ details[open]>summary::after {transform:rotate(225deg);margin-bottom:-4px}
   .band-page main .switch {width:100%;order:-1}
   .band-page main .switch button {flex:1;padding:0 1px}
   #play {width:100%}
-  .actions {gap:10px}
 }
 @media(prefers-reduced-motion:reduce) {
   html:has(.band-page) {scroll-behavior:auto}
@@ -161,3 +140,64 @@ details[open]>summary::after {transform:rotate(225deg);margin-bottom:-4px}
 .band-page main #guide {margin-top:16px;color:var(--mint);font-size:14px}
 .band-page .floor a {text-shadow:0 0 3px #151428,0 0 6px #151428,0 0 10px #151428}
 .band-page .floor .linked span {outline:1px solid #1d3139;outline-offset:1px}
+
+/* Side-by-side performances */
+.takes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.band-page main .takes button {display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;color:#e3daf8;background:#28253c;border:1px solid #534966;border-radius:10px;line-height:1.45;font-size:14px;font-weight:600}
+.takes b {color:#d8baff;font-size:13px;font-weight:750}
+.takes button::after {content:"";width:10px;height:11px;clip-path:polygon(5% 0,100% 50%,5% 100%);background:currentColor}
+.band-page main .takes button:hover {border-color:var(--tone)}
+.band-page main .takes button[aria-pressed=true] {background:#d6beff;color:#241a35}
+.takes button[aria-pressed=true] b {color:inherit}
+.takes button[aria-pressed=true]::after {clip-path:none;border-radius:2px}
+.duet {display:flex;align-items:center;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;margin-top:6px;color:#c3c9d8;font-size:13px}
+.duet label {display:flex;align-items:center;gap:6px;min-height:38px;cursor:pointer}
+.duet input {margin:0;width:16px;height:16px;accent-color:var(--mint)}
+.band-page main .duet .split {color:var(--tone);min-height:38px}
+.band-page main .duet .split:hover {color:#fff}
+.band-page main #take-error {color:#ffcbab}
+.insights {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0}
+.insights article {padding:2px clamp(16px,2vw,28px)}
+.insights article:first-child {padding-left:0}
+.insights article:last-child {padding-right:0}
+.insights article+article {border-left:1px solid var(--edge)}
+.insights article span {font:600 11px/1.6 var(--hs-font);letter-spacing:.13em;text-transform:uppercase;color:var(--tone)}
+.band-page main .insights h3 {margin:6px 0 9px;font-size:17px}
+.band-page main .insights p {font-size:14px;line-height:1.87}
+.band-page main #mix {border-top:1px solid var(--edge);margin-top:34px;padding-top:34px}
+
+/* Credits grouped by what the audience sees and hears. */
+.roster {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.crew-group {padding:0 20px;overflow:hidden;border:1px solid var(--edge);border-radius:16px;background:var(--paper)}
+.band-page main .crew-group h3 {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:linear-gradient(115deg,color-mix(in srgb,var(--group) 15%,var(--paper)),transparent);color:var(--group);padding:16px 20px;margin:0 -20px;line-height:1.4}
+.band-page main .crew-group small {margin:0;font-size:12px}
+.crew {display:flex;align-items:flex-start;gap:16px;padding:20px 0;scroll-margin-top:16px}
+.crew+.crew {border-top:1px solid var(--edge)}
+.crew svg {margin-top:1px;width:24px;height:24px;flex:none;color:var(--group)}
+.crew h4 {font-size:16px;margin:0 0 5px;line-height:1.5}
+.crew:target h4 {color:var(--group)}
+.band-page main .crew p {font-size:14px;line-height:1.7}
+.reference-list {list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 20px}
+.reference-list li {font-size:14px;line-height:1.8}
+.reference-list span {display:block;color:var(--soft);font-size:12px}
+@media(max-width:940px) {
+  .crew-group {padding:0 14px}
+  .band-page main .crew-group h3 {padding-inline:14px;margin-inline:-14px}
+  .crew {gap:10px}
+  .band-page main .takes button {font-size:13px;gap:6px}
+}
+@media(max-width:760px) {
+  .insights,.roster {grid-template-columns:1fr}
+  .insights {margin:8px 0 0}
+  .insights article {padding:15px 0}
+  .insights article+article {border-left:0;border-top:1px solid var(--edge)}
+  .band-page main .insights h3 {font-size:16px;margin:4px 0}
+  .band-page main #mix {margin-top:14px;padding-top:26px}
+  .crew {gap:14px;padding:14px 0}
+  .reference-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profiles {padding-bottom:10px}
+}
+@media(max-width:370px) {
+  .band-page main .takes button {font-size:12px;gap:4px}
+  .duet {font-size:12px}
+}

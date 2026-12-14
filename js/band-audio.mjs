@@ -56,6 +56,41 @@ export function arrange(form) {
   return score;
 }
 
+// Each B take changes a single musician. The six baseline stems keep playing
+// in sync with the alternative, so an A/B switch never resets the downbeat.
+export function comparison(id) {
+  const score = arrange('verse');
+  const alt = [];
+  if (id==='drums') {
+    alt.push(...score.drums.filter(e=>e.note!=='snare'));
+  }
+  for (let bar=0;bar<4;bar++) {
+    const put = (beat,duration,note) => alt.push({start:bar*8+beat,duration,note});
+    switch (id) {
+      case 'drums':
+        put(4,.65,'snare');
+        break;
+      case 'bass':
+        for (let i=0;i<8;i++) put(i,.82,root[bar]+(i%2)*12);
+        break;
+      case 'lead':
+        tune[bar].forEach((note,i)=>put(2*i,2,note+12));
+        break;
+      case 'vocal':
+        tune[bar].forEach((note,i)=>put(2*i+1,i===2?1:2,note));
+        break;
+      case 'keys':
+        [0,1,2,1].forEach((n,i)=>put(2*i,1.9,[harmony[bar][n]]));
+        break;
+      case 'rhythm':
+        for (const e of score.rhythm.slice(4*bar,4*bar+4)) put(e.start%8-1,e.duration,e.note);
+        break;
+      default: throw new Error('Unknown performer');
+    }
+  }
+  return {...score,[id+'-b']:alt};
+}
+
 // Render one loop per stem once. Switching stems only changes gain, never the beat.
 const rate = 24000;
 const tau = Math.PI * 2;
@@ -115,7 +150,7 @@ export class Ensemble {
       const key = form + id;
       if (!this.cache.has(key)) {
         const buffer = ctx.createBuffer(1,length*rate,rate);
-        buffer.copyToChannel(render(id,score[id]),0);
+        buffer.copyToChannel(render(id.replace(/-b$/,''),score[id]),0);
         this.cache.set(key,buffer);
       }
       buffers[id] = this.cache.get(key);
