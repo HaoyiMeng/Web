@@ -220,7 +220,7 @@ mini.onclick = stop;
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=> { if (document.hidden) stop(); });
 window.addEventListener('hashchange',followHash);
-for (const link of $('.actions a, .answer a[href^="#"]')) {
+for (const link of $$('.actions a, .answer a[href^="#"]')) {
   link.onclick = () => { if (location.hash===link.hash) followHash(); };
 }
 selectRole('bass');
