@@ -1,6 +1,7 @@
 import {tracks,compose,styles,progression,sections,routes} from './song-score.mjs?v=atlas';
 import {families,links,studies,isStudy,keyOf} from './song-atlas.mjs';
-import {Player} from './song-audio.mjs?v=atlas';
+import {lessons,getLesson,excerpt} from './song-guide.mjs';
+import {Player,render,rate} from './song-audio.mjs?v=atlas';
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
 const mark=(el,on)=>el.setAttribute('aria-pressed',String(on));
@@ -63,6 +64,7 @@ for(const [id,[name,color]] of Object.entries(tracks)) {
 }
 const mixes={all:ids,pair:['drums','bass'],minus:ids.filter(i=>i!=='bass')};
 function mix(list,solo=false) {
+  stopEar();
   if(!solo)soloMemory=null;
   player.mix(list);
   updateTracks();
@@ -144,11 +146,144 @@ function skyline(id) {
     return '<rect x="'+(3*i+.4)+'" y="'+(32-h)+'" width="2.1" height="'+h+'" rx=".7"/>';
   }).join('')+'</svg>';
 }
+// Guided excerpts use their own gain node on the existing audio context.
+// The main transport keeps its position, tempo and selected tracks.
+let audition=null,clips=[],lessonKey='',peerKey='';
+const beatDots=Array.from($('ear-beats').children);
+const clipBeat=60/112,clipDuration=8*clipBeat;
+function earControls(){
+  const both=audition?.indices.length===2;
+  $('ear-play').textContent=both?'■ 停止连播':peerKey?'▶ A、B 连听':'▶ 两步连听';
+  for(const [i,button] of Array.from($('ear-cards').children).entries()){
+    const playing=audition?.current===i;
+    button.classList.toggle('audible',playing);
+    button.querySelector('em').textContent=playing?'■ 停止':'▶ 试听';
+  }
+}
+function stopEar(){
+  if(!audition)return;
+  const {bus,sources,frame}=audition;
+  audition=null;
+  cancelAnimationFrame(frame);
+  const now=player.ctx.currentTime;
+  bus.gain.setTargetAtTime(0,now,.004);
+  for(const src of sources)src.stop(now+.025);
+  for(const b of beatDots)b.classList.remove('lit');
+  earControls();
+}
+function earFrame(){
+  if(!audition)return;
+  const elapsed=Math.max(0,player.ctx.currentTime-audition.start);
+  const part=Math.floor(elapsed/clipDuration);
+  if(part>=audition.indices.length){stopEar();return;}
+  if(audition.current!==audition.indices[part]){
+    audition.current=audition.indices[part];earControls();
+  }
+  const beat=Math.floor(elapsed/clipBeat)%8;
+  if(beat!==audition.beat){
+    audition.beat=beat;
+    beatDots.forEach((b,i)=>b.classList.toggle('lit',i===beat));
+  }
+  audition.frame=requestAnimationFrame(earFrame);
+}
+async function hear(indices){
+  if(audition&&(indices.length===2?audition.indices.length===2:audition.current===indices[0])){
+    stopEar();return;
+  }
+  pause();
+  $('error').hidden=true;
+  let session;
+  try{
+    player.init();
+    const ctx=player.ctx,ready=ctx.resume();
+    const bus=ctx.createGain(),click=ctx.createGain();
+    bus.connect(player.master);click.connect(bus);
+    click.gain.value=Number($('ear-click').checked);
+    session=audition={bus,click,indices,sources:[],current:indices[0]};
+    earControls();
+    await ready;
+    if(audition!==session)return;
+    const buffers=indices.map(index=>{
+      const clip=clips[index];
+      const buffer=ctx.createBuffer(1,Math.round(clipDuration*rate),rate);
+      const samples=buffer.getChannelData(0);
+      for(const [track,events] of excerpt(compose(clip.style),clip)){
+        const pcm=render(track,events,2,112);
+        for(let i=0;i<samples.length;i++)samples[i]+=pcm[i];
+      }
+      return buffer;
+    });
+    session.start=ctx.currentTime+.03;
+    buffers.forEach((buffer,n)=>{
+      const start=session.start+n*clipDuration;
+      const src=ctx.createBufferSource();
+      src.buffer=buffer;src.connect(bus);src.start(start);session.sources.push(src);
+      for(let t=0;t<8;t++){
+        const at=start+t*clipBeat,osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.frequency.value=t%4?860:1320;
+        gain.gain.setValueAtTime(0,at);
+        gain.gain.linearRampToValueAtTime(t%4?.10:.15,at+.001);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+.045);
+        osc.connect(gain).connect(click);
+        osc.start(at);osc.stop(at+.05);session.sources.push(osc);
+      }
+    });
+    earFrame();
+  }catch{
+    if(audition!==session&&session)return;
+    stopEar();$('error').hidden=false;
+    $('error').textContent='片段播放失败，请检查浏览器的声音权限。';
+  }
+}
+$('ear-click').onchange=()=>{
+  if(audition)audition.click.gain.setTargetAtTime(Number($('ear-click').checked),player.ctx.currentTime,.005);
+};
+$('ear-play').onclick=()=>hear([0,1]);
+$('to-ear').onclick=()=>{
+  $('ear').scrollIntoView({block:'start'});
+  $('ear-menu').firstElementChild?.focus({preventScroll:true});
+};
+function showClips(peer){
+  stopEar();
+  peerKey=peer;
+  const lesson=getLesson(lessonKey,peer);
+  clips=lesson.clips;
+  $('ear-question').textContent=lesson.title;
+  for(const b of $('ear-menu').children)mark(b,b.dataset.peer===peer);
+  $('ear-cards').replaceChildren();
+  clips.forEach(({style:id,bar,parts,text},i)=>{
+    const b=makeButton($('ear-cards'),'',()=>hear([i]));
+    const title=peer?('AB'[i]+'  '+shortTitle(id)):(i?'02  再听':'01  先听');
+    const instruments=excerpt(compose(id),clips[i]).map(([p,events])=>tracks[p][0]+(events.length?'':'休止')).join('、');
+    b.setAttribute('aria-label','试听'+title+' · '+instruments+' · 第'+bar+'至'+(bar+1)+'小节');
+    b.style.setProperty('--ink',peer?tint(id):i?'#86dcc9':'#c6adff');
+    b.innerHTML='<span class="ear-row"><b>'+title+'</b><em></em></span><small>'+instruments+' · 第 '+bar+'–'+(bar+1)+' 小节</small><span>'+text+'</span>';
+  });
+  earControls();
+}
+function guideFor(key){
+  $('ear').hidden=mode!=='styles'||!!blind();
+  if($('ear').hidden)return;
+  lessonKey=key;
+  const {caution,peers}=lessons[key];
+  const wrong=question&&question.correct===key&&question.answer!==key?question.answer:'';
+  $('ear-heading').textContent='怎么听出'+shortTitle(key)+'？';
+  $('ear-note').innerHTML='<b>换一首歌听</b>'+caution;
+  $('ear-menu').replaceChildren();
+  for(const peer of new Set(['',...peers,wrong])){
+    const label=peer?'对比'+shortTitle(peer):'听特色';
+    const b=makeButton($('ear-menu'),label,()=>showClips(peer));
+    b.dataset.peer=peer;
+  }
+  showClips(wrong);
+}
+
 function reveal(item) {
   active=item.index;
   const {id,bars}=item;
   const key=keyOf(id),study=isStudy(id),genre=styles[key];
   const info=genre||sections[id];
+  guideFor(key);
   const title=blind()?'猜猜是哪一版':info[0];
   const accent=blind()?'#cfbdff':genre?tint(key):(colors[id]||'#bbaaff');
   $('main-content').style.setProperty('--cue',accent);
@@ -229,11 +364,13 @@ function tick(){
   if(player.playing)frame=requestAnimationFrame(tick);
 }
 function pause(){
+  stopEar();
   token++;
   cancelAnimationFrame(frame);
   player.sync();player.stop();paint();
 }
 async function run(){
+  stopEar();
   const rev=++token;
   $('error').hidden=true;
   cancelAnimationFrame(frame);
@@ -254,6 +391,7 @@ function seek(seconds,play){
 }
 function jump(i,play=player.playing){seek(player.list[i].left,play);}
 function configure(list,tempo,index,play,offset=0){
+  stopEar();
   token++;cancelAnimationFrame(frame);
   player.configure(list,tempo,index,offset);
   active=-1;
@@ -434,8 +572,8 @@ function stylePanel(){
     mark(b,!blind()&&b.dataset.style===question.correct);
     b.classList.toggle('wrong',!blind()&&question.answer!==question.correct&&question.answer===b.dataset.style);
   }
-  $('style-guide').textContent=blind()?'第 '+(attempts+1)+' 题 · 30 种风格随机抽选四种，同曲同速。点风格作答。':
-    (question.answer===question.correct?'答对了！':'你选了'+shortTitle(question.answer)+'。')+' 答案是'+shortTitle(question.correct)+'。'+styles[question.correct][3]+' 点其他选项复听。';
+  $('style-guide').textContent=blind()?'第 '+(attempts+1)+' 题 · 四个选项里有容易混淆的一对。同曲同速，点风格作答。':
+    (question.answer===question.correct?'答对了！':'你选了'+shortTitle(question.answer)+'。')+' 答案是'+shortTitle(question.correct)+'。'+styles[question.correct][3]+' 下方可分轨对照。';
 }
 function chooseStyle(id,play,keep) {
   const solo=independent&&!question;
@@ -463,7 +601,8 @@ function ask(){
   const previous=question?.correct;
   const pool=genres.filter(id=>id!==previous);
   const correct=pool[Math.floor(Math.random()*pool.length)];
-  const options=[correct];
+  const similar=lessons[correct].peers[Math.floor(Math.random()*2)];
+  const options=Math.random()<.5?[correct,similar]:[similar,correct];
   while(options.length<4){
     const id=genres[Math.floor(Math.random()*genres.length)];
     if(!options.includes(id))options.splice(Math.floor(Math.random()*(options.length+1)),0,id);

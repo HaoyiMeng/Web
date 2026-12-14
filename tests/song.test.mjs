@@ -119,3 +119,52 @@ test('odd meter accents, mixed meter and the long arc have real timing differenc
   assert.equal(post.bass[0].pos,128);assert.equal(post.drums[0].pos,256);
   assert.equal(grid('study-postrock').bars.length,48);
 });
+
+import {lessons,contrasts,getLesson,excerpt} from '../js/song-guide.mjs';
+test('every style has two cues, two curated neighbors and matching A/B bars and instruments',()=>{
+  assert.deepEqual(Object.keys(lessons).sort(),Object.keys(styles).sort());
+  assert.equal(Object.keys(contrasts).length,33);
+  for(const [id,lesson] of Object.entries(lessons)){
+    assert.equal(new Set(lesson.peers).size,2);
+    assert.ok(lesson.caution.length>=26);
+    for(const peer of lesson.peers){
+      assert.ok(contrasts[[id,peer].sort().join(' ')]);
+      const {clips:[a,b]}=getLesson(id,peer);
+      assert.equal(a.style,id);assert.equal(b.style,peer);
+      assert.equal(a.bar,b.bar);assert.deepEqual(a.parts,b.parts);
+    }
+    for(const peer of Object.keys(lessons).filter(k=>k!==id)){
+      const answer=getLesson(id,peer);
+      assert.equal(answer.clips[0].style,id);assert.equal(answer.clips[1].style,peer);
+    }
+  }
+});
+test('all guide clips expose audible two-bar excerpts at 112 BPM',()=>{
+  const specs=new Set();
+  for(const [id,lesson] of Object.entries(lessons)){
+    for(const peer of ['',...lesson.peers]){
+      for(const clip of getLesson(id,peer).clips){
+        assert.ok(clip.text.length>15);
+        assert.ok(clip.bar>=1&&clip.bar<=7);
+        const key=[clip.style,clip.bar,...clip.parts].join(' ');
+        if(specs.has(key))continue;
+        specs.add(key);
+        const stems=excerpt(compose(clip.style),clip);
+        assert.ok(stems.some(([,events])=>events.length>0),key);
+        for(const [part,events] of stems){
+          if(!events.length){
+            // Deliberate A/B differences: the counterpart adds a keyboard.
+            assert.equal(part,'keys');assert.ok(peer&&['poppunk','metal','grunge','funk'].includes(clip.style));
+            const other=getLesson(id,peer).clips.find(c=>c.style!==clip.style);
+            assert.ok(excerpt(compose(other.style),other).some(([p,e])=>p===part&&e.length));
+            continue;
+          }
+          assert.ok(events.every(e=>e.pos>=0&&e.pos+e.dur<=32.001));
+          const samples=render(part,events,2,112);
+          assert.equal(samples.length,Math.round(rate*480/112));
+          assert.ok(samples.some(x=>Math.abs(x)>.01));
+        }
+      }
+    }
+  }
+});

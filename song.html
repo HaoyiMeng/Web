@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="./assets/studio.css?v=2">
 <script type="module" src="./js/site.mjs?v=studio1"></script>
 <script type="module" src="./js/studio.mjs?v=2"></script>
-<link rel="stylesheet" href="./assets/song.css?v=atlas">
-<script type="module" src="./js/song.mjs?v=atlas"></script>
+<link rel="stylesheet" href="./assets/song.css?v=ear1">
+<script type="module" src="./js/song.mjs?v=ear1"></script>
 </head>
 <body class="workspace-page song-page" data-area="music" data-page="song">
 <div class="site-shell workspace-shell">
@@ -62,7 +62,7 @@
     </div>
     <div id="genres" role="group" aria-label="盲听选项" hidden></div>
     <div class="topline" id="edition">
-      <div class="choices"><button id="shared">同曲对比</button><button id="original">独立示范</button></div>
+      <div class="choices"><button id="to-ear">怎么分辨 ↓</button><button id="shared">同曲对比</button><button id="original">独立示范</button></div>
       <div class="choices"><button id="pin"></button><button id="swap" hidden></button></div>
     </div>
     <p class="explain" id="style-guide" role="status"></p>
@@ -85,6 +85,28 @@
     <button id="loop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M19 6H7a4 4 0 0 0-4 4v2m6 10-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-2" fill="none" stroke="currentColor" stroke-width="2"/></svg>单段循环</button>
   </div>
   <p id="error" role="alert" hidden></p>
+  <section id="ear" aria-labelledby="ear-heading" hidden>
+    <div class="topline">
+      <h2 id="ear-heading"></h2>
+      <div class="choices" id="ear-menu" role="group" aria-label="选择听辨内容"></div>
+    </div>
+    <h3 id="ear-question"></h3>
+    <div class="ear-cards" id="ear-cards"></div>
+    <div class="ear-controls">
+      <button id="ear-play"></button>
+      <div id="ear-beats" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <label><input id="ear-click" type="checkbox">加节拍器</label>
+      <span>同曲片段 · 112 BPM</span>
+    </div>
+    <p id="ear-note"></p>
+    <details id="ear-basics">
+      <summary>刚开始学？先认底鼓、军鼓、反拍和切分</summary>
+      <p>勾上节拍器，每小节数「一 和 二 和 三 和 四 和」。数字跟着点击声，「和」放在两声正中间。先跟脚下四拍，再听乐器落在数字上还是两拍之间。</p>
+      <p><b>底鼓</b> 是低沉的「咚」，<b>军鼓</b> 是短脆的「啪」，<b>镲片</b> 在更高处发出「呲」。贝斯也很低，但能听出音高在移动。分轨图里，鼓组最下排就是底鼓。</p>
+      <p><b>反拍</b> 在这里指「和」上的音。<b>切分</b> 是把预期的重音移到弱的位置，有时还会把音拖过下一拍。<b>摇摆</b> 则常把「和」往后挪，脚踩的四拍仍等距。</p>
+      <p><b>闷奏</b> 听起来短而紧，像刚拨弦就按住。<b>失真</b> 会让音色发粗、边缘起毛。比较时先数起音次数，再听尾音有多长。</p>
+    </details>
+  </section>
   <div class="workspace">
     <div class="liner">
       <div class="eyeline"><span id="index"></span><span id="bars"></span></div>
@@ -123,6 +145,8 @@
   <p>试听均为本站原创合成示例，人声由旋律音代替。每条连线提示一个听辨角度。延伸曲目供自行查听，乐队可能横跨多种风格。</p>
   <details><summary>延伸阅读与资料来源</summary>
     <div>
+      <a href="https://openmusictheory.github.io/syncopation.html">Open Music Theory · 如何听切分 ↗</a>
+      <a href="https://hub.yamaha.com/guitars/bass/authentic-bass-playing/">Yamaha · 不同风格的贝斯律动 ↗</a>
       <a href="https://musicbrainz.org/genre/0e3fc579-2d24-4f20-9dae-736e1ec78798">MusicBrainz · 摇滚及其分支 ↗</a>
       <a href="https://curriculum.teachrock.org/units/the-roots-of-rock-and-soul">TeachRock · 摇滚与灵魂乐的源流 ↗</a>
       <a href="https://www.jazzinamerica.org/lessonplan/5/1/247">Jazz in America · 摇摆节奏 ↗</a>

@@ -249,3 +249,53 @@ html:has(#library[open]) {overflow:hidden}
   #styles .tools {width:100%;justify-content:space-between}
   #style-guide {line-height:1.55}
 }
+
+/* Listening guide and aligned A/B excerpts */
+#ear {padding:20px 26px;background:linear-gradient(112deg,#1d2032,#131b29);border-bottom:1px solid var(--edge);scroll-margin-top:14px}
+.song-page main #to-ear {color:#eddfff;border-color:#8573a7;background:#342c4d}
+.song-page main #ear-heading {font-size:21px;line-height:1.5;letter-spacing:.01em}
+.song-page main #ear-question {font-size:16px;font-weight:550;margin:12px 0;color:#e0e5f6}
+#ear-menu {gap:5px}
+.song-page main #ear-menu button {font-size:13px;padding:7px 10px}
+.ear-cards {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.song-page main .ear-cards button {display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:13px 17px;border-radius:12px;background:#131926;border:1px solid #353d51;color:#d4dbea;font-size:14px;line-height:1.75}
+.song-page main .ear-cards button:is(:hover,.audible) {border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,#131926)}
+.ear-row {display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-size:16px}
+.ear-row b {white-space:pre}
+.ear-row em {font-size:13px;font-weight:600;font-style:normal}
+.ear-cards small {font-size:13px;color:#b1bbd1}
+.ear-controls,#ear-beats,.ear-controls label {display:flex;align-items:center}
+.ear-controls {gap:15px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:13px}
+.ear-controls label {gap:6px;cursor:pointer}
+.ear-controls input {accent-color:#c5aafb;width:16px;height:16px;margin:0}
+.ear-controls>span {margin-left:auto}
+.song-page main #ear-play {background:#d6c1ff;color:#241834;font-size:14px;border-radius:9px;padding:8px 14px;font-weight:650;min-width:110px}
+#ear-beats {gap:4px}
+#ear-beats i {font-size:12px;font-style:normal;font-variant-numeric:tabular-nums;width:22px;text-align:center;border-radius:5px;color:#b6bfd5;background:#2c3447}
+#ear-beats i:nth-child(5) {margin-left:6px}
+#ear-beats i:nth-child(4n+1) {color:#f2e7ff;box-shadow:inset 0 0 0 1px #8679a9}
+#ear-beats i.lit {background:#d0f4e3;color:#152f29}
+.song-page main #ear-note,#ear-basics {font-size:14px;line-height:1.8;color:#bec8df;margin-top:12px}
+#ear-note b {color:#f0d7a2;margin-right:10px}
+#ear-basics summary {cursor:pointer;color:var(--violet);width:fit-content}
+.song-page main #ear-basics p {margin-top:9px;max-width:76ch}
+@media(max-width:850px){
+  #ear {padding:18px}
+  .ear-controls {gap:10px}
+  .ear-cards {gap:8px}
+}
+@media(max-width:680px){
+  #ear {padding:15px 14px}
+  .ear-cards {grid-template-columns:1fr}
+  .song-page main #ear-menu button {padding:6px;font-size:12px;min-height:34px}
+  .song-page main #ear-heading {font-size:19px}
+  .song-page main #ear-question {font-size:15px;margin-block:10px}
+  .song-page main .ear-cards button {padding:10px 12px;gap:3px}
+  .ear-row {font-size:15px}
+  .ear-controls {display:grid;grid-template-columns:auto 1fr;gap:10px 8px}
+  #ear-beats {justify-content:flex-end;gap:3px}
+  #ear-beats i {width:clamp(14px,4.6vw,22px)}
+  .song-page main #ear-play {min-width:92px;font-size:13px;padding-inline:8px}
+  .ear-controls>span {font-size:12px}
+  .ear-controls label {font-size:12px}
+}
