@@ -201,3 +201,9 @@ details[open]>summary::after {transform:rotate(225deg);margin-bottom:-4px}
   .band-page main .takes button {font-size:12px;gap:4px}
   .duet {font-size:12px}
 }
+
+@media(min-width:761px) {
+  .roster {grid-template-rows:auto repeat(3,auto);row-gap:0}
+  .crew-group {display:grid;grid-template-rows:subgrid;grid-row:span 4}
+  .crew {padding-block:18px}
+}
