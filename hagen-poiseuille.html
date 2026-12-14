@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="沿半径取一圈流体，算出它对流量的贡献，再由流量反推压降和 Darcy 摩阻系数。"><title>圆管层流与沿程压降 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/hagen-poiseuille.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=2">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=2"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+<script type="module" src="./js/viscous.mjs"></script>
+</head><body data-area="library" data-page="hagen-poiseuille"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#viscous-title">← 学习笔记</a><a href="./formulas.html#parallel-flow">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 04 · 不可压缩黏性流动</p>
+<h1>圆管层流与沿程压降<em lang="it">Flusso di Hagen–Poiseuille</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./incompressible-flow.html">4.1 控制方程</a><a href="./couette-poiseuille.html">4.2 平行板流</a><a href="./hagen-poiseuille.html" aria-current="page">4.3 圆管流</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">4.3 / 圆管精确解</p><strong>同样是抛物线，平均速度为什么变了？</strong><p>沿半径取一圈流体，算出它对流量的贡献，再由流量反推压降和 Darcy 摩阻系数。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#pipe">01 · 从平板换到圆管</a><a href="#axis">02 · 为什么对数项必须消失</a><a href="#rings">03 · 平均速度为何只有一半</a><a href="#darcy">04 · 从压降推出 64/Re</a><a href="#lesson-summary">05 · 算例与结论</a></aside>
+<div class="g-content">
+<section class="g-section" id="pipe">
+<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>从平板换到圆管</h2></div>
+<p>半径 R、直径 D = 2R 的直圆管内，取 z 沿管轴，r 从中心向外。考虑定常、不可压缩、恒物性、充分发展的轴对称层流，无旋流，忽略体力。以下取顺流压降 G &gt; 0。</p>
+<div class="g-math"><small>轴向速度简记为 u · 管壁静止</small><span class="math-display" data-tex="(v_r,v_\theta,v_z)=(0,0,u(r)),\quad u(R)=0,\quad |u(0)|&lt;\infty">(vᵣ, vθ, v_z) = (0, 0, u(r))，u(R) = 0，中心速度有限</span></div>
+<p>连续性自动满足，径向和周向动量方程给出 p = p(z)。流体沿 z 运动，速度只随 r 变化，因此对流加速度仍为零。与<a href="./couette-poiseuille.html#reduction">平行板流</a>相比，变化的是黏性扩散项。</p>
+<div class="g-math"><small>圆柱坐标 · 只保留径向导数</small><span class="math-display" data-tex="\nabla^2u=\frac1r\frac{\mathrm d}{\mathrm dr}\left(r\frac{\mathrm du}{\mathrm dr}\right)=u&#x27;&#x27;+\frac{u&#x27;}r">∇²u = (1/r) d(ru′)/dr = u″ + u′/r</span></div>
+<p>一段圆柱面的面积随 r 增大。即使内外表面上的剪应力相近，作用的面积也不同。这就是求径向净作用时，导数里面要乘 r 的几何原因。</p>
+<div class="g-math"><small>轴向动量平衡 · G = Δp/L</small><span class="math-display" data-tex="\frac{\mu}{r}\frac{\mathrm d}{\mathrm dr}(ru&#x27;)=\frac{\mathrm dp}{\mathrm dz}=-G,\quad p(z)=p_0-Gz">μ(ru′)′/r = dp/dz = −G，p(z) = p₀ − Gz</span></div>
+</section>
+<section class="g-section" id="axis">
+<div class="g-section-head"><p class="g-eyebrow">02 / INTEGRATION</p><h2>为什么对数项必须消失</h2></div>
+<p>先在 r &gt; 0 处乘以 r/μ，积分后再除以 r。第二次积分时，C₁/r 产生对数项。</p>
+<div class="g-math"><small>保留积分常数 · 用 R 使对数的自变量无量纲</small><span class="math-display" data-tex="\begin{aligned}(ru&#x27;)&#x27;&amp;=-Gr/\mu\\ru&#x27;&amp;=-Gr^2/(2\mu)+C_1\\u&#x27;&amp;=-Gr/(2\mu)+C_1/r\\u&amp;=-Gr^2/(4\mu)+C_1\ln(r/R)+C_2\end{aligned}">(ru′)′ = −Gr/μ → ru′ = −Gr²/(2μ) + C₁ → u = −Gr²/(4μ) + C₁ ln(r/R) + C₂</span></div>
+<p>管轴包含在流体内。r 趋近 0 时对数发散，要让速度有限就必须令 C₁ = 0。此时 u′(0) = 0 也满足轴对称性。再用无滑移 u(R) = 0，得到 C₂ = GR²/(4μ)。</p>
+<div class="g-math"><small>Hagen–Poiseuille 速度剖面</small><span class="math-display" data-tex="\boxed{u(r)=\frac{G}{4\mu}(R^2-r^2)},\qquad u_{\max}=\frac{GR^2}{4\mu}">u(r) = G(R² − r²)/(4μ)，uₘₐₓ = GR²/(4μ)</span></div>
+<details><summary>平板解分母是 2μ，这里为何是 4μ？</summary><p>将二次项代回算子。平板上 (y²)″ = 2，圆管里 (r²)″ + (r²)′/r = 2 + 2 = 4。若换成环形管道，流体不经过 r = 0，也就不能再用中心有限来去掉对数项。</p></details>
+</section>
+<section class="g-section" id="rings">
+<div class="g-section-head"><p class="g-eyebrow">03 / AREA WEIGHTING</p><h2>平均速度为何只有一半</h2></div>
+<p>取一圈厚度为 dr 的薄环。每一圈的流量是局部速度乘以环面积 dA = 2πr dr。越接近管壁，速度越小，面积权重却越大。</p>
+<div class="g-math"><small>整个圆截面的体积流量 · m³/s</small><span class="math-display" data-tex="\begin{aligned}Q&amp;=\int_0^R u(r)\,2\pi r\,\mathrm dr\\&amp;=2\pi u_{\max}\left[\frac{r^2}{2}-\frac{r^4}{4R^2}\right]_0^R\\&amp;=\frac{\pi R^2u_{\max}}2=\frac{\pi GR^4}{8\mu}\end{aligned}">Q = ∫₀ᴿ u(r) 2πr dr = πR²uₘₐₓ/2 = πGR⁴/(8μ)</span></div>
+<div class="g-math"><small>面积平均 · Δp 为入口压力减出口压力</small><span class="math-display" data-tex="\bar u=\frac{Q}{\pi R^2}=\frac{u_{\max}}2=\frac{GR^2}{8\mu},\qquad Q=\frac{\pi R^4\Delta p}{8\mu L}">ū = Q/(πR²) = uₘₐₓ/2 = GR²/(8μ)，Q = πR⁴Δp/(8μL)</span></div>
+<div class="vf-lab" data-flow="pipe" hidden>
+<label>选取半径 a = r/R <output for="radius"></output><input type="range" min="0" max="1" step=".01" value=".5" id="radius"></label>
+<svg viewBox="0 0 360 182" role="img" aria-label="左侧圆截面选区与右侧归一化局部速度曲线同步，标记同一半径。"></svg>
+<div class="vf-result" aria-live="polite"></div></div>
+<p>积分上限换成 aR，得到内圈面积占比 a²、流量占比 2a² − a⁴。半径取一半时，里面只有 25% 的面积，却输送了 43.75% 的流量。</p>
+<div class="g-two"><div class="g-card"><h3>静止平板 · 2/3</h3><p>等厚条带面积相等，平均时直接对高度积分。若沿圆管的一条直径等距取样，也会得到 2/3，但那只是线平均。</p></div><div class="g-card"><h3>圆管 · 1/2</h3><p>等厚圆环面积不同。靠壁的低速流体占据更大的面积，所以同样的归一化抛物线给出更低的截面平均值。</p></div></div>
+</section>
+<section class="g-section" id="darcy">
+<div class="g-section-head"><p class="g-eyebrow">04 / DARCY FRICTION FACTOR</p><h2>从压降推出 64/Re</h2></div>
+<p>用直径 D 和截面平均速度定义雷诺数。Darcy 摩阻系数 λ 表示每一段直径长度上的压降与动压之比。</p>
+<div class="g-math"><small>从平均速度反解压强梯度</small><span class="math-display" data-tex="G=\frac{8\mu\bar u}{R^2}=\frac{32\mu\bar u}{D^2},\qquad \mathrm{Re}_D=\frac{\rho\bar u D}{\mu}=\frac{\bar u D}{\nu}">G = 8μū/R² = 32μū/D²，Re_D = ρūD/μ = ūD/ν</span></div>
+<div class="g-math"><small>Darcy–Weisbach · 充分发展圆管层流</small><span class="math-display" data-tex="\begin{aligned}\lambda&amp;=\frac{GD}{\rho\bar u^2/2}=\frac{64\mu}{\rho\bar u D}=\boxed{\frac{64}{\mathrm{Re}_D}}\\\Delta p&amp;=\lambda\frac LD\frac{\rho\bar u^2}{2}\end{aligned}">λ = GD/(ρū²/2) = 64/Re_D，Δp = λ(L/D)ρū²/2</span></div>
+<p>32 来自 R² = D²/4，动压里的 1/2 再贡献一个 2。若资料采用 Fanning 摩阻系数，数值是 Darcy 的四分之一，即 16/Re_D。</p>
+<div class="g-hint">课件取 Re_D ≈ 2300 作为圆管转捩的经验参考。实际转捩受入口扰动等条件影响。入口发展段、局部损失和湍流压降需要分别处理。</div>
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">05 / TAKEAWAYS</p><h2>算例与结论</h2></div>
+<p>取 ρ = 1000 kg/m³、μ = 0.001 Pa·s、D = 10 mm、L = 2 m、平均速度 0.10 m/s。先将直径换成 0.010 m，算得 Re_D = 1000，λ = 0.064。</p>
+<div class="g-math"><small>用两种方法核对沿程压降</small><span class="math-display" data-tex="\begin{aligned}\Delta p&amp;=0.064\times200\times5\,\mathrm{Pa}=64\,\mathrm{Pa}\\&amp;=\frac{32\mu L\bar u}{D^2}=64\,\mathrm{Pa}\end{aligned}">Δp = 0.064 × 200 × 5 Pa = 32μLū/D² = 64 Pa</span></div>
+<p>保持压降、长度和黏度不变时，流量随半径的四次方增长。保持流量不变时，所需压降随半径的四次方减小。改变管径后，要重新判断流态。</p>
+<details><summary>用中心速度代入雷诺数会怎样？</summary><p>本例中心速度是 0.20 m/s，会把雷诺数算成 2000。若连动压也用中心速度，摩阻系数减半而动压变为四倍，最终压降会误算为 128 Pa。</p></details>
+<div class="g-link-row"><a href="./numbers.html#reynolds">雷诺数的物理意义 ↗</a><a href="./couette-poiseuille.html#flux">对照平板的单位宽度流量 ↗</a></div>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./couette-poiseuille.html">← 平行板流</a><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./study-notes.html#viscous-title">回到本章目录 ↗</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

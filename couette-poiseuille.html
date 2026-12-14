@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="把壁面拖动和压差驱动分开看。调节压强梯度，观察速度剖面如何从直线弯成抛物线。"><title>平行板间的 Couette–Poiseuille 流 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/couette-poiseuille.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=2">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=2"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+<script type="module" src="./js/viscous.mjs"></script>
+</head><body data-area="library" data-page="couette-poiseuille"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#viscous-title">← 学习笔记</a><a href="./formulas.html#parallel-flow">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 04 · 不可压缩黏性流动</p>
+<h1>平行板间的 Couette–Poiseuille 流<em lang="it">Corrente tra due piani paralleli</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./incompressible-flow.html">4.1 控制方程</a><a href="./couette-poiseuille.html" aria-current="page">4.2 平行板流</a><a href="./hagen-poiseuille.html">4.3 圆管流</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">4.2 / 平行板精确解</p><strong>两块板反向运动，流量会抵消吗？</strong><p>把壁面拖动和压差驱动分开看。调节压强梯度，观察速度剖面如何从直线弯成抛物线。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#plates">01 · 先写速度和壁面条件</a><a href="#reduction">02 · 为什么压强梯度是常数</a><a href="#solution">03 · 两次积分与两个边界条件</a><a href="#profile">04 · 看压力怎样改变剖面</a><a href="#flux">05 · 积分求流量与平均速度</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
+<div class="g-content">
+<section class="g-section" id="plates">
+<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>先写速度和壁面条件</h2></div>
+<p>两块无限宽的平板位于 y = ±h，间隙总高为 2h。取 x 向右，y 向上。上板以 +U 向右运动，下板以 −U 向左运动，U ≥ 0。考察恒物性、定常、充分发展的二维层流，忽略体力。</p>
+<div class="g-math"><small>无滑移 · 流体贴着壁面一起运动</small><span class="math-display" data-tex="\boldsymbol V=(u(y),0,0),\qquad u(h)=U,\quad u(-h)=-U">V = (u(y), 0, 0)，u(h) = U，u(−h) = −U</span></div>
+<p>充分发展意味着沿 x 走，速度剖面保持不变。沿 y 穿过间隙，速度却可以变化。<a href="./incompressible-flow.html#components">回看四行分量方程 ↗</a></p>
+</section>
+<section class="g-section" id="reduction">
+<div class="g-section-head"><p class="g-eyebrow">02 / REDUCTION</p><h2>为什么压强梯度是常数</h2></div>
+<ol><li><strong>连续性</strong>　uₓ = 0，v = w = 0，无散条件自动满足。</li><li><strong>横向动量</strong>　y、z 方向速度处处为零，又没有体力，因此 pᵧ = p_z = 0，只剩 p(x)。</li><li><strong>流向动量</strong>　定常消去 uₜ。充分发展使 u uₓ = 0，无横向速度使 v uᵧ = w u_z = 0。黏性项只剩 μuᵧᵧ。</li></ol>
+<div class="g-math"><small>沿 x 的压力驱动与黏性扩散平衡</small><span class="math-display" data-tex="0=-\frac{\mathrm dp}{\mathrm dx}+\mu\frac{\mathrm d^2u}{\mathrm dy^2}">0 = −dp/dx + μ d²u/dy²</span></div>
+<p>左边的压力导数只随 x 变，右边的速度曲率只随 y 变。固定 y 改变 x，等式仍须成立，故两者只能等于同一个常数。</p>
+<div class="g-math"><small>定义 G · 正值表示顺流向降压</small><span class="math-display" data-tex="\mu u&#x27;&#x27;(y)=\frac{\mathrm dp}{\mathrm dx}=-G,\qquad p(x)=p_0-Gx">μu″ = dp/dx = −G，p(x) = p₀ − Gx</span></div>
+<p>这一步没有假设雷诺数很小。非线性项在所选速度场中恰好为零。</p>
+</section>
+<section class="g-section" id="solution">
+<div class="g-section-head"><p class="g-eyebrow">03 / INTEGRATION</p><h2>两次积分与两个边界条件</h2></div>
+<div class="g-math"><small>先除以 μ，再沿 y 积分两次</small><span class="math-display" data-tex="\begin{aligned}u&#x27;(y)&amp;=-Gy/\mu+C_1\\u(y)&amp;=-Gy^2/(2\mu)+C_1y+C_2\end{aligned}">u′ = −Gy/μ + C₁，u = −Gy²/(2μ) + C₁y + C₂</span></div>
+<div class="g-math"><small>代入上下板 · 相减求斜率，相加求截距</small><span class="math-display" data-tex="\begin{aligned}U&amp;=-Gh^2/(2\mu)+C_1h+C_2\\-U&amp;=-Gh^2/(2\mu)-C_1h+C_2\\C_1&amp;=U/h,\quad C_2=Gh^2/(2\mu)\end{aligned}">±U = −Gh²/(2μ) ± C₁h + C₂，C₁ = U/h，C₂ = Gh²/(2μ)</span></div>
+<div class="g-math"><small>Couette–Poiseuille · 线性项加抛物线项</small><span class="math-display" data-tex="\boxed{u(y)=\frac{U}{h}y+\frac{G}{2\mu}(h^2-y^2)}">u(y) = Uy/h + G(h² − y²)/(2μ)</span></div>
+<div class="g-two"><div class="g-card"><h3>G = 0 · 纯 Couette 流</h3><p>两板反向拖动流体，速度线性变化。中心速度为零，剪应力 μU/h 处处相同。</p></div><div class="g-card"><h3>U = 0 · 平面 Poiseuille 流</h3><p>两板静止，压力驱动流体。若 G &gt; 0，速度在中心达到最大值 Gh²/(2μ)，两壁为零。</p></div></div>
+<p>这两项能叠加，原因是简化后的常微分方程和边界条件都是线性的。一般的 Navier–Stokes 解不能随意叠加。</p>
+</section>
+<section class="g-section" id="profile">
+<div class="g-section-head"><p class="g-eyebrow">04 / INTERACTIVE</p><h2>看压力怎样改变剖面</h2></div>
+<p>当 U &gt; 0 时，用 η = y/h 表示位置。课件中的无量纲压力参数 P 等于压力驱动的中心速度除以壁速。P 为正时压强沿 x 下降，P 为负时则相反。</p>
+<div class="g-math"><small>无量纲形式 · 静止壁面改用有量纲解</small><span class="math-display" data-tex="P=-\frac{h^2}{2\mu U}\frac{\mathrm dp}{\mathrm dx},\qquad\frac uU=\eta+P(1-\eta^2)">P = Gh²/(2μU)，u/U = η + P(1 − η²)</span></div>
+<div class="vf-lab" data-flow="plates" hidden>
+<div class="vf-switch"><button type="button" data-preset="0">纯剪切</button><button type="button" data-preset="1">顺压梯度</button><button type="button" data-preset="-1">逆压梯度</button><button type="button" data-preset="fixed">静止双壁</button></div>
+<label>压力参数 P <output for="drive"></output><input type="range" min="-2" max="2" step=".05" value="1" id="drive"></label>
+<svg viewBox="0 0 360 236" role="img" aria-label="纵坐标为板间位置，横坐标为速度。箭头表示流动方向和大小。"></svg>
+<div class="vf-result" aria-live="polite"></div></div>
+<p>试把 P 由 0 调到 1。两端速度锁在壁速上，中心速度从 0 变成 U。对剖面求导可得斜率 1 − 2Pη，因此只有 |P| &gt; 1/2 时，极值点才移入两板之间。P = 1 时峰值在 y = h/2，达到 1.25U。</p>
+</section>
+<section class="g-section" id="flux">
+<div class="g-section-head"><p class="g-eyebrow">05 / FLOW RATE</p><h2>积分求流量与平均速度</h2></div>
+<p>沿板宽取一米，流量按单位宽度记为 q（课件记 Q）。线性项是奇函数，上下半区积分抵消。压力项是偶函数，两边贡献相同。</p>
+<div class="g-math"><small>单位宽度体积流量 · m²/s</small><span class="math-display" data-tex="\begin{aligned}q&amp;=\int_{-h}^h u(y)\,\mathrm dy\\&amp;=\frac{G}{2\mu}\left[h^2y-\frac{y^3}{3}\right]_{-h}^{h}=\frac{2Gh^3}{3\mu}\end{aligned}">q = ∫₋ₕʰ u dy = G[h²y − y³/3]₋ₕʰ/(2μ) = 2Gh³/(3μ)</span></div>
+<div class="g-math"><small>截面平均速度与反算压降</small><span class="math-display" data-tex="\bar u=\frac q{2h}=\frac{Gh^2}{3\mu},\qquad\frac{\mathrm dp}{\mathrm dx}=-\frac{3\mu q}{2h^3}">ū = q/(2h) = Gh²/(3μ)，dp/dx = −3μq/(2h³)</span></div>
+<p>若宽度为 b 且忽略侧壁效应，实际体积流量为 Q = bq。对静止双壁、G &gt; 0 的平面 Poiseuille 流，平均速度为中心最大速度的 2/3。</p>
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>结论与自检</h2></div>
+<div class="g-hint">壁面速度决定线性部分，压强梯度决定曲率。只有在这里等速反向的条件下，两块板对净流量的贡献才恰好抵消。净流量为零时仍然可以有剪切和耗散。</div>
+<details><summary>若只有上板以 U 运动，下板静止，还能用 q = 2Gh³/(3μ) 吗？</summary><p>需要加上壁面拖动的流量。线性项变为 U(y + h)/(2h)，跨越间隙积分得到 Uh。此时即使没有压差，仍有流体向右输送。</p></details>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./incompressible-flow.html">← 控制方程</a><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./hagen-poiseuille.html">下一节 · 圆管流 →</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

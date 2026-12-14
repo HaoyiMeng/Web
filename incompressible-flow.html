@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="从连续性方程出发，读懂三个方向的动量平衡，再判断何时可以单独求温度。"><title>不可压缩流动的控制方程 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/incompressible-flow.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=2">
+<script type="module" src="./js/site.mjs?v=studio1"></script>
+<script type="module" src="./js/studio.mjs?v=2"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+</head><body data-area="library" data-page="incompressible-flow"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./focus.html" data-area="focus">专注</a><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#viscous-title">← 学习笔记</a><a href="./formulas.html#parallel-flow">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 04 · 不可压缩黏性流动</p>
+<h1>不可压缩流动的控制方程<em lang="it">Equazioni di Navier–Stokes per fluidi incomprimibili</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./incompressible-flow.html" aria-current="page">4.1 控制方程</a><a href="./couette-poiseuille.html">4.2 平行板流</a><a href="./hagen-poiseuille.html">4.3 圆管流</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">4.1 / 连续性 · 动量 · 能量</p><strong>密度已知，压力又由什么决定？</strong><p>从连续性方程出发，读懂三个方向的动量平衡，再判断何时可以单独求温度。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#mass">01 · 不可压缩与常密度</a><a href="#system">02 · 从应力到方程组</a><a href="#components">03 · 逐行读懂四个方程</a><a href="#pressure">04 · 压力怎样维持无散条件</a><a href="#heat">05 · 耗散与温度反馈</a><a href="#lesson-summary">06 · 结论与下一步</a></aside>
+<div class="g-content">
+<section class="g-section" id="mass">
+<div class="g-section-head"><p class="g-eyebrow">01 / MASS</p><h2>不可压缩与常密度</h2></div>
+<p>沿着流线经过一片密度更高的区域，微团自身的密度一定会增大吗？先区分两种观察方式。固定探头测到的是局部变化，跟着微团测到的还要算上运动带来的变化。</p>
+<div class="g-math"><small>物质导数 · 对任意标量 a</small><span class="math-display" data-tex="\frac{\mathrm Da}{\mathrm Dt}=\frac{\partial a}{\partial t}+\boldsymbol V\cdot\nabla a">Da/Dt = ∂a/∂t + V·∇a</span></div>
+<p>把质量守恒中的乘积展开，前两项合起来就是密度的物质导数。</p>
+<div class="g-math"><small>连续性方程</small><span class="math-display" data-tex="\begin{aligned}0&amp;=\partial_t\rho+\nabla\cdot(\rho\boldsymbol V)\\&amp;=\partial_t\rho+\boldsymbol V\cdot\nabla\rho+\rho\nabla\cdot\boldsymbol V\\&amp;=\frac{\mathrm D\rho}{\mathrm Dt}+\rho\nabla\cdot\boldsymbol V\end{aligned}">∂ₜρ + ∇·(ρV) = Dρ/Dt + ρ∇·V = 0</span></div>
+<div class="g-two"><div class="g-card"><h3>不可压缩 · incomprimibile</h3><p>微团体积不变。密度为正时，∇·V = 0 与 Dρ/Dt = 0 等价。不同微团仍可带着各自的密度运动。</p></div><div class="g-card"><h3>再加均匀 · omogeneo</h3><p>若各处密度也相同，∇ρ = 0，对流项消失，便有 ∂ρ/∂t = 0。此时才能把 ρ 当作时空常数。</p></div></div>
+<p>例如密度分布 ρ = F(x − Ut) 随匀速流整体平移。固定位置的读数会变，但沿微团的轨迹 x = x₀ + Ut，读数始终是 F(x₀)。</p>
+</section>
+<section class="g-section" id="system">
+<div class="g-section-head"><p class="g-eyebrow">02 / GOVERNING EQUATIONS</p><h2>从应力到方程组</h2></div>
+<p>取均匀不可压缩的牛顿流体。V = (u, v, w)，p 为压力，f 是单位质量体力。先写黏性应力和傅里叶热流，再代入动量与内能平衡。</p>
+<div class="g-math"><small>应变率张量、黏性应力与热流</small><span class="math-display" data-tex="\boldsymbol S=\tfrac12[\nabla\boldsymbol V+(\nabla\boldsymbol V)^{\mathsf T}],\quad\boldsymbol\tau=2\mu\boldsymbol S,\quad\boldsymbol q=-k\nabla T">S = [∇V + (∇V)ᵀ]/2，τ = 2μS，q = −k∇T</span></div>
+<p>动力黏度 μ 和导热系数 k 为常数时，可以将它们移到微分算子外面。应力散度的第二项恰好含有速度散度。</p>
+<div class="g-math"><small>黏性项为什么只剩拉普拉斯算子</small><span class="math-display" data-tex="\begin{aligned}\nabla\cdot\boldsymbol\tau&amp;=\mu\nabla^2\boldsymbol V+\mu\nabla(\nabla\cdot\boldsymbol V)\\&amp;=\mu\nabla^2\boldsymbol V\end{aligned}">∇·τ = μ∇²V + μ∇(∇·V) = μ∇²V</span></div>
+<div class="g-math"><small>恒物性 · 质量、动量、温度</small><span class="math-display" data-tex="\begin{aligned}\nabla\cdot\boldsymbol V&amp;=0\\\rho\frac{\mathrm D\boldsymbol V}{\mathrm Dt}&amp;=-\nabla p+\mu\nabla^2\boldsymbol V+\rho\boldsymbol f\\\rho c\frac{\mathrm DT}{\mathrm Dt}&amp;=\Phi+k\nabla^2 T+q_v\end{aligned}">∇·V = 0 ｜ ρ DV/Dt = −∇p + μ∇²V + ρf ｜ ρc DT/Dt = Φ + k∇²T + qᵥ</span></div>
+<p>这里取比内能 e = cT + 常数。不可压缩使压缩功 −p∇·V 消失，压力梯度仍作用于动量。Φ 是单位体积黏性耗散，qᵥ 是体积热源，两者的单位都是 W/m³。</p>
+<div class="g-hint">若 μ 或 k 会变，就要保留 ∇·τ 或 ∇·(k∇T)。只知道流动不可压缩，还无法从导数中提出这些系数。</div>
+</section>
+<section class="g-section" id="components">
+<div class="g-section-head"><p class="g-eyebrow">03 / CARTESIAN COMPONENTS</p><h2>逐行读懂四个方程</h2></div>
+<p>先只看力学问题。未知量是三个速度分量和一个压力。连续性给出一个约束，动量方程沿三个方向各写一行。将动量方程除以 ρ，并记运动黏度 ν = μ/ρ。</p>
+<div class="g-math"><small>指标形式 · j 求和，动量式中的 i 指定方向</small><span class="math-display" data-tex="\begin{aligned}\partial_i u_i&amp;=0\\\partial_t u_i+u_j\partial_j u_i&amp;=-\frac{1}{\rho}\partial_i p+\nu\partial_j\partial_j u_i+f_i\end{aligned}">∂ᵢuᵢ = 0，∂ₜuᵢ + uⱼ∂ⱼuᵢ = −∂ᵢp/ρ + ν∂ⱼ∂ⱼuᵢ + fᵢ</span></div>
+<p>令 x₁、x₂、x₃ 对应 x、y、z，u₁、u₂、u₃ 对应 u、v、w。下式用 uₓ 表示 ∂u/∂x，用 uₓₓ 表示二阶偏导。每一行左边的三个乘数都按 u、v、w 排列。</p>
+<div class="g-math"><small>笛卡尔坐标 · 连续性与三个动量分量</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y+w_z&amp;=0\\u_t+u u_x+v u_y+w u_z&amp;=-p_x/\rho+\nu\nabla^2u+f_x\\v_t+u v_x+v v_y+w v_z&amp;=-p_y/\rho+\nu\nabla^2v+f_y\\w_t+u w_x+v w_y+w w_z&amp;=-p_z/\rho+\nu\nabla^2w+f_z\end{aligned}">uₓ + vᵧ + w_z = 0 ／ uₜ + u uₓ + v uᵧ + w u_z = −pₓ/ρ + ν∇²u + fₓ ／ vₜ + u vₓ + v vᵧ + w v_z = −pᵧ/ρ + ν∇²v + fᵧ ／ wₜ + u wₓ + v wᵧ + w w_z = −p_z/ρ + ν∇²w + f_z</span></div>
+<h3>以 x 方向为例</h3>
+<ul><li><strong>uₜ</strong> 是固定位置的局部加速度。定常只会消去这一项。</li><li><strong>v uᵧ</strong> 表示微团以 v 横穿不同的 y 层，从而改变自己的 x 向速度。即使 uᵧ 很大，只要 v = 0，这一项就为零。</li><li><strong>−pₓ/ρ</strong> 表示压强沿 x 下降时，压力推动微团向正方向加速。</li><li><strong>ν∇²u</strong> 包含 ν(uₓₓ + uᵧᵧ + u_zz)，描述黏性引起的动量扩散。fₓ 是体力的 x 分量。</li></ul>
+<details><summary>代入 u = ay，v = w = 0，哪些项还在？</summary><p>uᵧ = a，但 v uᵧ = 0，且 uᵧᵧ = 0。无体力时压力均匀。相邻流层间仍有剪应力 μa，它在两侧的作用相互抵消。下一节的纯 Couette 流正好满足这些条件。</p></details>
+</section>
+<section class="g-section" id="pressure">
+<div class="g-section-head"><p class="g-eyebrow">04 / PRESSURE</p><h2>压力怎样维持无散条件</h2></div>
+<p>在这个模型中，密度已经给定。压力要让动量方程算出的速度同时满足无散条件。对恒物性动量方程取散度，局部项和黏性项都含 ∇·V 的导数，因此消失。</p>
+<div class="g-math"><small>压力泊松方程 · 对流项移到右边后带负号</small><span class="math-display" data-tex="\nabla^2p=-\rho\nabla\cdot[(\boldsymbol V\cdot\nabla)\boldsymbol V]+\rho\nabla\cdot\boldsymbol f">∇²p = −ρ∇·[(V·∇)V] + ρ∇·f</span></div>
+<p>若体力均匀，最后一项为零。还需要与动量方程相容的边界条件。若只给压力的法向导数，压力还差一个任意常数，可以指定参考点压力。</p>
+<div class="g-card"><h3>∇²p = 0 时可以有压降吗？</h3><p>可以。p = p₀ − Gx 的二阶导数为零，一阶导数仍是 −G。平行板流和圆管流都将用到这个区别。</p></div>
+</section>
+<section class="g-section" id="heat">
+<div class="g-section-head"><p class="g-eyebrow">05 / DISSIPATION</p><h2>耗散与温度反馈</h2></div>
+<p>对温度使用同一个物质导数。速度通过对流输送热量，速度梯度又通过形变把机械能转化成内能。</p>
+<div class="g-math"><small>温度方程的分量形式</small><span class="math-display" data-tex="\rho c(T_t+uT_x+vT_y+wT_z)=\Phi+k(T_{xx}+T_{yy}+T_{zz})+q_v">ρc(Tₜ + uTₓ + vTᵧ + wT_z) = Φ + k(Tₓₓ + Tᵧᵧ + T_zz) + qᵥ</span></div>
+<div class="g-math"><small>单位体积耗散 · 对应课件的 ρ𝒟</small><span class="math-display" data-tex="\Phi=\boldsymbol\tau:\nabla\boldsymbol V=2\mu\sum_{i,j} S_{ij}^2\geq 0">Φ = τ:∇V = 2μ Σᵢⱼ Sᵢⱼ² ≥ 0</span></div>
+<details><summary>展开成三个正应变项和三个剪切项</summary>
+<div class="g-math"><small>冒号表示对应分量相乘后求和</small><span class="math-display" data-tex="\begin{aligned}\Phi/\mu={}&amp;2(u_x^2+v_y^2+w_z^2)\\&amp;+(u_y+v_x)^2+(u_z+w_x)^2\\&amp;+(v_z+w_y)^2\end{aligned}">Φ/μ = 2(uₓ² + vᵧ² + w_z²) + (uᵧ + vₓ)² + (u_z + wₓ)² + (v_z + wᵧ)²</span></div>
+<p>平行剪切流只剩 Φ = μ(du/dy)²。刚体旋转 u = −Ωy、v = Ωx、w = 0 时，两个交叉导数恰好抵消，虽有旋转却没有黏性耗散。</p></details>
+<h3>可以先算速度，再算温度吗？</h3>
+<p>若物性恒定且体力不依赖温度，可以先求速度和压力，再求温度。自然对流中，温差会改变浮力，温度又会反过来影响速度。</p>
+<div class="g-math"><small>Boussinesq 近似 · 只在重力项保留密度变化</small><span class="math-display" data-tex="\rho\boldsymbol g\simeq\rho_0[1-\beta(T-T_0)]\boldsymbol g">ρg ≈ ρ₀[1 − β(T − T₀)]g</span></div>
+<p>β 是体膨胀系数（课件记 α）。当 |β(T − T₀)| 很小时，惯性项用 ρ₀，基准重力可并入静水压。剩下的 −ρ₀β(T − T₀)g 使较热的流体受到向上的浮力。</p>
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>结论与下一步</h2></div>
+<p>先用质量守恒约束速度，再用三个动量分量求速度和压力，最后看温度是否反馈到动量。给定边界条件，非定常问题还需初始条件。</p>
+<div class="g-hint">进入平行流时，先写速度的方向和它依赖的坐标。u(y) 可以有剪切，却没有横向输运。这一步决定了非线性对流项为何能精确消失。</div>
+<div class="g-link-row"><a href="./formulas.html#navier-stokes">一般方程与闭合关系</a><a href="./formulas.html#internal-energy">内能平衡</a><a href="https://ocw.mit.edu/courses/2-29-numerical-marine-hydrodynamics-13-024-spring-2003/03f0a6e68f7ff83bb95579f26859f545_fluid_mech.pdf#page=11">MIT · 压力方程推导 ↗</a></div>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./couette-poiseuille.html">下一节 · 平行板流 →</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

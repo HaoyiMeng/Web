@@ -1,3 +1,4 @@
+import {parallelFlowFormula} from './formulas-parallel-flow.mjs';
 import {v,b,o,n,t,row,sub,sup,frac,eq,plus,par,dot,grad,div,dt,pt,integral,surface,equation} from './formula-math.mjs';
 import {energyFormulas} from './formulas-energy.mjs';
 import {navierStokesFormula} from './formulas-navier-stokes.mjs';
@@ -140,7 +141,8 @@ export const formulaGroups = [
 export const formulas = [
   ...coreFormulas.slice(0,3),
   ...energyFormulas.filter(item=>item.id!=='entropy'),
-  navierStokesFormula,
+  {...navierStokesFormula,related:[...navierStokesFormula.related,'parallel-flow']},
+  parallelFlowFormula,
   thinAirfoilFormula,
   {...glauertFormula,related:[...glauertFormula.related,'glauert-integral']},
   ...energyFormulas.filter(item=>item.id==='entropy'),

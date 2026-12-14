@@ -1,5 +1,6 @@
 /* Standardized short LaTeX previews for Library summaries. */
 const symbols = {
+  "λ = 64/Re": "\\lambda=64/\\mathrm{Re}_D",
   "A₀、Aₙ": "A_0,\\;A_n",
   "∂ / ∂t": "\\frac{\\partial}{\\partial t}",
   "ρ": "\\rho",
