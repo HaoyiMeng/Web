@@ -42,5 +42,6 @@ export const catalog = [
   {"id":"blender","group":"blender","title":"渲染 / 动画","subtitle":"Blender · 操作与渲染","short":"渲染","tags":"三渲二 3d"},
   {"id":"blender-character-controls","group":"blender","title":"如何设置旋转中心？","subtitle":"游标 · 视角 · 骨骼与 IK","tags":"pivot origin 3d cursor 姿态 约束 相机 快捷键"},
   {"id":"blender-outline","group":"blender","title":"如何描边与勾线？","subtitle":"整件 · 局部 · 内部线条","tags":"接线图 外壳 手指 头发 服装 线稿 三渲二"},
+  {"id":"blender-optical-effects","group":"blender","title":"蓝蔷薇与玻璃","subtitle":"程序化光学 · 折射 · 透射 · 色散 · 合成实验","tags":"玻璃材质 玻璃字 磨砂 波纹 噪声 焦散 蓝蔷薇 refraction transmission compositor dispersion halation shader"},
   {"id":"blender-dictionary","group":"blender","title":"修改器与节点词典","subtitle":"547 个词条 · 中英文检索","tags":"几何 着色 材质 合成 词典 字典 node modifier"}
 ];
