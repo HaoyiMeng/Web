@@ -1,4 +1,4 @@
-import {entries} from './blender-entries.mjs';
+import {entries} from './blender-entries.mjs?v=roles1';
 
 export const scopes = {A:'全部',M:'修改器',G:'几何节点',S:'着色节点',C:'合成节点',T:'旧版纹理',F:'收藏'};
 export const byId = new Map(entries.map(e=>[e.id,e]));

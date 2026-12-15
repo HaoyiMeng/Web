@@ -1,6 +1,6 @@
 // Socket notation: > output, < input, plain rows are settings. Endpoints
 // reference a node key and row number, so repeated Vector Math nodes stay distinct.
-import {byId} from './blender-search.mjs';
+import {byId} from './blender-search.mjs?v=roles1';
 const types = {
   coord:'ShaderNodeTexCoord', image:'ShaderNodeTexImage', emit:'ShaderNodeEmission',
   surface:'ShaderNodeOutputMaterial', noise:'ShaderNodeTexNoise', vec:'ShaderNodeVectorMath',
@@ -151,6 +151,7 @@ function diagram(root) {
     const box=el('div','patch-node patch-'+type);
     const heading=el('a','node-ref',entry.en);
     heading.href='./blender-dictionary.html#'+entry.id;
+    if (type==='vec') heading.dataset.operation=rows[1];
     heading.target='_blank';
     heading.rel='noopener';
     heading.title='查词典 · '+entry.zh;

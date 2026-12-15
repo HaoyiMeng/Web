@@ -1,0 +1,26 @@
+/* Same reading order in the lesson panel and the full reference. */
+.dict-guide {font-size:15px;line-height:1.75;color:#c7d7e2;overflow-wrap:anywhere;margin:14px 0 18px}
+.dict-guide .dict-mode {display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;font-weight:650;color:#a6e2d8}
+.dict-guide .dict-mode select {display:block;flex:1 1 200px;min-width:0;max-width:100%;padding:8px 10px;border-radius:7px;background:#10232f;border:1px solid #496378;color:#edf6fb;font:500 15px/1.5 system-ui}
+.dict-guide .dict-mode select:focus-visible {outline:2px solid #f1ce8d;outline-offset:2px}
+.dict-guide .dict-op,#index-result .dict-guide .dict-op {margin:10px 0;padding:10px 13px;background:#13313a;border-left:3px solid #72d6bf;color:#e0f6f2}
+.dict-guide .dict-note {margin:12px 0;font-size:.95em;color:#bed3e6}
+.dict-guide .dict-parts {margin:16px 0 0;padding:0;border-top:1px solid #334956}
+.dict-guide .dict-parts h4 {font-size:14px;color:#8ce1d4;margin:12px 0 5px}
+.dict-guide dl {display:grid;grid-template-columns:minmax(85px,31%) minmax(0,1fr);gap:10px 16px;margin:8px 0}
+.dict-guide dt,.dict-guide dd {margin:0;padding:0;line-height:1.65}
+.dict-guide dt {font-size:.94em;font-weight:650;color:#e6eff9}
+.dict-guide dd {color:#b9cddd}
+#node-index .dict-guide {font-size:14px}
+#node-index .dict-guide dl {display:block}
+#node-index .dict-guide dt {margin:10px 0 1px;color:#e0edff}
+#node-index .dict-guide select {font-size:14px;width:100%}
+@media(max-width:600px){
+ .dict-guide dl {display:block}
+ .dict-guide dt {margin:12px 0 3px}
+ #node-index .dict-guide select,.dict-guide .dict-mode select {font-size:16px}
+}
+
+.dict-guide .dict-all {margin-top:18px}
+.dict-guide .dict-all summary {cursor:pointer;color:#a6e2d8;font-weight:600}
+.dict-guide .dict-op[hidden] {display:none}

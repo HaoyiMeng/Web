@@ -1,4 +1,5 @@
-import {byId, scopes, lookup, norm} from './blender-search.mjs';
+import {explain} from './blender-explanations.mjs?v=1';
+import {byId, scopes, lookup} from './blender-search.mjs?v=roles1';
 
 const $ = id => document.getElementById(id);
 const query = $('query'), topic = $('topic'), sort = $('sort'), list = $('results'), detail = $('detail');
@@ -36,27 +37,6 @@ function locationHint(e) {
   if (['CLOTH','COLLISION','DYNAMIC_PAINT','FLUID','SOFT_BODY'].includes(e.id)) return '物理属性（Physics）→ 启用对应模拟';
   return (e.flags?.includes('蜡笔物体') ? '选中蜡笔物体 → ' : '选中适用物体 → ') + '扳手 → Add Modifier → 搜索';
 }
-const portNames = {
-  Geometry:'几何体',Selection:'选区',Position:'位置',Offset:'偏移量',Inverted:'反选',Normal:'法线',
-  'True Normal':'真实法线',Name:'名称',Attribute:'属性',Exists:'是否存在',Material:'材质',Value:'数值',
-  Vector:'向量',Scale:'缩放',Backfacing:'是否为背面',Fac:'系数',Factor:'系数',Shader:'着色器',
-  Surface:'表面',Volume:'体积',Displacement:'置换',Thickness:'厚度',Color:'颜色',Strength:'强度',
-  'Base Color':'基础色',Metallic:'金属度',Roughness:'粗糙度',IOR:'折射率',Alpha:'不透明度',
-  Rotation:'旋转',Image:'图像',Mask:'遮罩',Distance:'距离',Result:'结果',Instances:'实例',
-  Points:'点',Mesh:'网格',Curve:'曲线',Tangent:'切线',Index:'索引',Depth:'深度',Size:'尺寸'
-};
-function group(title, values, cls='') {
-  const box = el('div', 'group '+cls);
-  box.append(el('h3','',title));
-  const tags = el('div','tags');
-  for (const value of values) {
-    const chip = el('span','',value);
-    if (cls && Object.hasOwn(portNames,value)) chip.append(el('small','',portNames[value]));
-    tags.append(chip);
-  }
-  box.append(tags);
-  return box;
-}
 function renderDetail(e) {
   detail.replaceChildren();
   detail.hidden = !e;
@@ -73,33 +53,14 @@ function renderDetail(e) {
   }, 'star');
   star.setAttribute('aria-pressed',String(saved.has(e.id)));
   heading.append(el('div','entry-kind',[names(e),e.topic,...(e.flags||[])].join(' / ')),star);
-  detail.append(heading,el('h2','',e.zh),el('div','english',e.en),el('p','definition',e.summary),
-    el('div','location',locationHint(e)));
-  if (e.controls) detail.append(group('常用设置',e.controls));
-  if (e.sockets) {
-    const ports = el('div','ports');
-    e.sockets.forEach((items,i) => ports.append(group(i?'输出 · Output':'输入 · Input',items.length?items:['无'],items.length?(i?'output':'input'):'')));
-    detail.append(ports,el('p','note','这里列出默认接口。切换模式、数据类型或节点组后，接口会随之变化。'));
-  }
-  if (e.tip) detail.append(el('p','tip',e.tip));
+  detail.append(heading,el('h2','',e.zh),el('div','english',e.en),el('p','definition',e.summary));
+  explain(detail,e,query.value);
+  detail.append(el('div','location',locationHint(e)));
   const lesson = {
     GeometryNodeInputNamedAttribute:'local', GeometryNodeSeparateGeometry:'local',
     LINEART:'inner', SOLIDIFY:'parts'
   }[e.id] || e.lesson;
   if (lesson) detail.append(link('在描边教程中查看相关步骤 ↗','./blender-outline.html#'+lesson,'lesson'));
-  if (e.modes) {
-    const modes = el('details','modes');
-    modes.append(el('summary','', '运算模式 · '+e.modes.length));
-    const tags = el('div','tags');
-    const words = query.value.split(/\s+/).map(norm).filter(Boolean);
-    for (const mode of e.modes) {
-      const match = words.some(w => norm(mode).includes(w));
-      if (match) modes.open = true;
-      tags.append(el(match?'mark':'span','',mode));
-    }
-    modes.append(tags);
-    detail.append(modes);
-  }
   const peers = e.related?.map(id=>byId.get(id)) ||
     [...byId.values()].filter(item=>item.scope===e.scope && item.topic===e.topic && item!==e).slice(0,4);
   if (peers.length) {
