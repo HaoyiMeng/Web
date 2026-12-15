@@ -24,18 +24,6 @@
 .optical-page .study-note {margin:20px 0;border:1px solid #2e4856;background:#0f1d2a;padding:14px 18px;border-radius:10px}
 .optical-page .study-note summary {cursor:pointer;font-weight:600;color:#c5e5f5}
 .optical-page .study-note p:last-child {margin-bottom:0}
-.wire-list,.branch-map {margin:20px 0;padding:14px 18px;border:1px solid #334661;border-radius:12px;background:#101c2c}
-.wire-list>div {display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;padding:8px 0}
-.wire-list>div+div {border-top:1px solid #29394e}
-.wire-list span:first-child {text-align:right}
-.wire-list em {display:block;color:#a6bde2;font:14px/1.5 Consolas,monospace}
-.wire-list i,.branch-map b {text-align:center;font-style:normal;color:#9bbce5}
-.branch-map {display:grid;grid-template-columns:1fr 1.4fr;text-align:center;font-size:.94rem;line-height:1.65}
-.branch-map div {display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0 6px;gap:5px}
-.branch-map small {color:#abbfdb}
-.branch-map div:last-child {grid-column:1/-1}
-.branch-map div:last-child:before {content:"";width:51%;border-top:1px solid #50708e;transform:translateX(-8%)}
-.branch-map div:last-child span {padding:3px 14px;background:#1a2c46;border:1px solid #395374;border-radius:6px}
 #node-index {position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;max-height:calc(100dvh - 36px);background:#101d29;border:1px solid #31495a;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.65;overflow-wrap:anywhere;box-shadow:0 10px 24px #02070c30}
 .index-head {display:flex;align-items:center;gap:12px;padding:12px 12px 8px 17px}
 .index-head strong {font-size:16px}
@@ -89,7 +77,6 @@
   .optical-page .toc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .optical-page .toc a {padding:8px}
   .optical-page .equation {font-size:13px;padding:10px}
-  .wire-list,.branch-map {padding:10px 8px;font-size:13px}
   .optical-page .study-note {padding:12px}
   .optical-page .lab figcaption {font-size:12px}
 }
@@ -101,3 +88,48 @@
   #node-index,#index-open,.asset-row {display:none}
   .optical-page .reading-layout {display:block}
 }
+/* Socket diagrams use the same visual language as the outline lesson. */
+.optical-page .patch:empty {display:none}
+.optical-page .patch {margin:24px 0;border-radius:12px;border:1px solid #39515f;background:#101b25;overflow:hidden}
+.patch-title {font-size:15px;color:#d4ede8;padding:11px 16px;font-weight:650;border-bottom:1px solid #2e4352}
+.patch-pan {overflow:auto;max-width:100%;scrollbar-color:#466472 #11202a;background:radial-gradient(#294051 1px,transparent 1px) 0 0/16px 16px,#101923}
+.patch-pan:focus-visible {outline:2px solid #f1ce8d;outline-offset:-3px}
+.patch-sheet {position:relative;margin:auto}
+.patch-sheet svg {position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.patch-node {position:absolute;width:158px;font:13px/25px "Segoe UI","Microsoft YaHei",sans-serif;color:white;background:#28313e;border-radius:7px;box-shadow:0 0 0 1px #475865,0 4px 10px #05091355;padding-bottom:6px;white-space:nowrap}
+.patch-node.dim:not(:focus-within,:hover) {opacity:.46}
+.optical-page .patch-node a.node-ref {display:block;color:white;text-decoration:none;background:#873e59;border-radius:7px 7px 0 0;padding:0 9px;font-weight:650;line-height:30px}
+.optical-page .patch-node:is(.patch-vec,.patch-move) a {background:#534588}
+.optical-page .patch-node:is(.patch-noise,.patch-image) a {background:#865429}
+.optical-page .patch-node:is(.patch-emit,.patch-clear,.patch-blend) a {background:#36653e}
+.optical-page .patch-node:is(.patch-ramp,.patch-gamma,.patch-range,.patch-mix,.patch-blur) a {background:#206064}
+.optical-page .patch-node a.node-ref:is(:hover,:focus-visible,.is-reading) {box-shadow:inset 0 0 0 2px #a0ffeb;color:#fff;text-decoration:underline}
+.patch-setting {text-align:center;background:#18202b;margin:2px 8px;line-height:21px;border-radius:4px;display:flow-root}
+.patch-node {display:flex;flex-direction:column}
+.patch-in,.patch-out {position:relative;padding-inline:12px;line-height:25px}
+.patch-out {text-align:right}
+.patch-in::before,.patch-out::after {position:absolute;content:"";width:9px;height:9px;top:8px;left:-4.5px;border-radius:50%;box-shadow:0 0 0 1px #0008;background:var(--pin)}
+.patch-out::after {left:auto;right:-4.5px}
+.patch-controls {display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;gap:7px;padding:12px 14px 0}
+.patch-controls button,.patch-select {padding:6px 9px;font:14px/1.6 system-ui;border:1px solid #415d6b;border-radius:7px;color:#deecef;background:#162632;min-height:40px}
+.patch-select {width:100%;min-width:0;text-overflow:ellipsis}
+.patch-controls button:hover {background:#204147;border-color:var(--accent)}
+.patch-note {font-size:14px;color:#c1d3df;padding:10px 16px 14px;line-height:1.75}
+.patch-note strong,.patch-note span {display:block}
+.optical-page .patch-note strong {color:#9fe0d3;font-size:13px}
+.optical-page .card-lab {margin:22px 0;padding:12px;background:#101c2c;border:1px solid #344d65;border-radius:12px}
+.card-lab img {display:block;width:100%;height:auto;border-radius:7px}
+.optical-page .card-lab .actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.optical-page .card-lab .actions button {padding:7px 3px}
+.optical-page .card-lab figcaption {min-height:3.5em;font-size:15px;line-height:1.75}
+.card-source {display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.card-source small {color:#a7bfd2}
+@media(max-width:600px){
+  .patch-controls {grid-template-columns:36px minmax(0,1fr) 36px auto;padding:10px 8px 0;gap:5px}
+  .patch-controls button,.patch-select {padding:5px;font-size:13px}
+  .patch-note {padding:10px 12px}
+  .optical-page .card-lab .actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .optical-page .card-lab figcaption {font-size:14px}
+}
+.patch-title {display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.55}
+.patch-title button {white-space:nowrap;flex-shrink:0;font:13px/1.5 system-ui;color:#b1e3df;background:#17323a;padding:5px 10px}

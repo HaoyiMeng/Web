@@ -2,12 +2,17 @@ import {byId, lookup, scopes, norm} from './blender-search.mjs';
 
 // The lesson only adds examples. Names, sockets and search ranking come from the full dictionary.
 const examples = {
+  ShaderNodeBsdfGlass:'用于实体文字。把 BSDF 接 Surface，透射光线才能看到文字后方的发光板。',
+  ShaderNodeBsdfTransparent:'用在发光板上。颜色保持白色，接上方 Shader，让暗区透出蔷薇。',
+  ShaderNodeMixShader:'隐形墙里，上方接透明，下方接发光。Fac 从 0 到 1，发光比例逐渐增大。',
+  ShaderNodeValToRGB:'左色标控制最暗处的底光，移动两枚色标可改变发光区域和边界。',
+  CompositorNodeGlare:'用 Fog Glow 把高光向字外扩散。它处理渲染好的图像，不能代替玻璃背后的发光板。',
   ShaderNodeTexCoord:'取 Window 输出。一根线给噪声，另一根保留原始坐标。相机视图左下角是 (0, 0)。',
   ShaderNodeTexImage:'Vector 决定读图的位置，Color 才是读出的颜色。先直连 Window，再换成 Add 的结果。',
-  ShaderNodeEmission:'把图像的 Color 接到这里，Strength 设为 1，输出接材质的 Surface。',
+  ShaderNodeEmission:'底图用 Strength 1 直连 Surface。隐形墙用青蓝色、强度 3，接 Mix Shader 下方输入。',
   ShaderNodeOutputMaterial:'用 Surface 接住 Emission。颜色先交给着色器，这里才是材质的终点。',
   ShaderNodeBsdfPrincipled:'本例用自发光显示底图，可以断开这个默认着色器，留下材质输出。',
-  ShaderNodeTexNoise:'用 Color 的红、绿分量分别驱动横向和纵向偏移。Scale 越大，波纹排得越密。',
+  ShaderNodeTexNoise:'磨砂用 Color 控制横纵偏移，隐形墙用 Fac 控制发光比例。Scale 越大，纹理越密。',
   ShaderNodeVectorMath:'选 Subtract 减去 0.5，再用 Multiply 控制两轴幅度，最后 Add 加回 Window。调色时用 Minimum 限制各通道上限。',
   ShaderNodeGamma:'接在底图和颜色增益之间。指数 1 不改变颜色，大于 1 时，0 到 1 之间的中间调变暗。',
   CompositorNodeRLayers:'准备两个节点。BG 取 Image 供玻璃取色，Letters 取 Alpha 决定字形范围。',
@@ -75,10 +80,10 @@ function browse() {
   chapterBox.hidden = !!q;
   matches = [];
   if (!q) {
-    result.append(element('p','点正文中的虚线词，或从本节选一个节点。滚动正文时，列表会跟随章节更新。','index-tip'));
+    result.append(element('p','点图中的节点标题、正文中的虚线词，或从本节选一个节点。滚动正文时，列表会跟随章节更新。','index-tip'));
   } else {
     matches = lookup(q);
-    const local = {window:'ShaderNodeTexCoord', alpha:'CompositorNodeRLayers', 噪声:'ShaderNodeTexNoise',
+    const local = {隐形墙:'ShaderNodeMixShader',玻璃字:'ShaderNodeBsdfGlass',发光板:'ShaderNodeEmission',光晕:'CompositorNodeGlare',window:'ShaderNodeTexCoord', alpha:'CompositorNodeRLayers', 噪声:'ShaderNodeTexNoise',
       磨砂:'ShaderNodeTexNoise', 波纹:'ShaderNodeTexNoise', 色散:'CompositorNodeScale',
       色散层:'CompositorNodeScale', 遮罩:'CompositorNodeRLayers', 透光:'ShaderNodeMix',
       subtract:'ShaderNodeVectorMath', multiply:'ShaderNodeVectorMath', minimum:'ShaderNodeVectorMath', add:'ShaderNodeVectorMath'};
