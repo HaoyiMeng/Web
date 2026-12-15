@@ -41,6 +41,16 @@ const canvas=()=>Object.assign(document.createElement('canvas'),{width:W,height:
 const ctx=c=>c.getContext('2d',{willReadFrequently:true});
 const base=canvas(),grid=canvas(),textMask=canvas(),temp=canvas(),channel=canvas(),halo=canvas();
 const rose=roseTexture();
+const saveRose=$('rose-save');
+if(saveRose){
+  saveRose.disabled=false;
+  saveRose.addEventListener('click',()=>{
+    const link=document.createElement('a');
+    link.download='HaoyiStudio-blue-rose.png';
+    link.href=rose.toDataURL('image/png');
+    link.click();
+  });
+}
 function cover(img){const c=ctx(base);c.fillStyle='#06102b';c.fillRect(0,0,W,H);const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,s=Math.max(W/iw,H/ih);c.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);}
 cover(rose);
 {const c=ctx(grid);c.fillStyle='#101e36';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=20)for(let x=0;x<W;x+=20){c.fillStyle=((x/20+y/20)%2)?'#172943':'#314c74';c.fillRect(x,y,20,20);}c.strokeStyle='#a1caff';c.lineWidth=.8;for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}for(let y=0;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}c.strokeStyle='#f3ce9c';c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();}
