@@ -1,6 +1,6 @@
 import {catalog} from './studio-catalog.mjs';
 // Load the decorative theme independently so it cannot block the directory.
-if(document.body.dataset.area==='blender')import('./glass-hero.mjs?v=render3').catch(error=>console.warn('Wallpaper unavailable:',error));
+if(document.body.dataset.area==='blender')import('./glass-hero.mjs?v=rose4').catch(error=>console.warn('Wallpaper unavailable:',error));
 
 const sections=catalog.filter(item=>item.short);
 const trigger=document.querySelector('[data-finder]');
