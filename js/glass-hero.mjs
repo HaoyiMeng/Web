@@ -1,9 +1,11 @@
 /* Animated screen-space glass inspired by the Blue Rose Blender study.
    No external assets: the rose is a procedural texture; the lettering is a mask. */
-// A viewport-fixed wallpaper, not a section in the document flow.
-const KEY='haoyi-studio-wallpaper-v1';
-const style=document.createElement('style');style.textContent="/* Site-wide Blue Rose theme: a fixed decorative layer behind all page content. */\nbody.hs-rose-theme{isolation:isolate;background:#081121!important}\n.hs-glass-wallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#173b83,transparent 58%),radial-gradient(ellipse at 12% 18%,#102b66,transparent 65%),linear-gradient(140deg,#060d20,#0c1836 74%,#221535)}\n.hs-glass-wallpaper[hidden]{display:none!important}\n.hs-glass-wallpaper canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.hs-glass-wallpaper.is-rendered canvas{display:block}\n.hs-glass-wordmark{position:absolute;top:81%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font:500 min(12vw,18vh)/1 Georgia,serif;letter-spacing:-.025em;color:#3e829b;text-shadow:1px 0 #805174,-2px 0 #314d99,0 0 24px #49b3f744;opacity:.65}\n.hs-glass-wallpaper.is-rendered .hs-glass-wordmark{display:none}\nbody.hs-rose-theme[data-hub] .site-shell{background:transparent}\nbody.hs-rose-theme[data-page=index] .hs-space{background:radial-gradient(ellipse 81% 110% at 91% -5%,color-mix(in srgb,var(--tone) 13%,transparent),transparent),color-mix(in srgb,#121d2c 84%,transparent);border-color:color-mix(in srgb,var(--tone) 27%,#131c27)}\nbody.hs-rose-theme[data-page=index] .hs-space:hover{border-color:var(--tone)}\nbody.hs-rose-theme[data-page=index] :is(.today-summary,.quick-panel){background:#111c2cda}\nbody.hs-rose-theme[data-hub] .space-grid--submenu .space-card{background:linear-gradient(115deg,color-mix(in srgb,#101b2a 88%,transparent) 52%,color-mix(in srgb,var(--tile-accent) 9%,#121d2bdd))}\n.hs-glass-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;border:1px solid #6b8eb650;border-radius:20px;min-height:32px;padding:7px 12px;background:#0b1528e8;color:#b9c9de;font:500 11px/1.3 system-ui,sans-serif;cursor:pointer}\n.hs-glass-toggle:hover{background:#1b3150;color:#fff}\n.hs-glass-toggle:focus-visible{outline:2px solid #83dcff;outline-offset:3px}\n@media(max-width:600px){.hs-glass-toggle{right:8px;bottom:8px;font-size:10px;padding:6px 9px}.hs-glass-wordmark{font-size:12vw}}\n";document.head.append(style);
-if(document.body.matches('[data-area][data-page]')&&!document.querySelector('.hs-glass-wallpaper')){
+// A viewport-fixed wallpaper for the rendering workspace only.
+const KEY='haoyi-studio-render-wallpaper-v1';
+const isRenderArea=document.body.matches('[data-area="blender"]');
+const isRenderHome=document.body.matches('[data-page="blender"]');
+if(isRenderArea){const style=document.createElement('style');style.textContent="/* Blue Rose wallpaper, exclusive to the rendering workspace. */\nbody[data-area=\"blender\"].hs-rose-theme{isolation:isolate;background:#081121!important}\n.hs-glass-wallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#173b83,transparent 58%),radial-gradient(ellipse at 12% 18%,#102b66,transparent 65%),linear-gradient(140deg,#060d20,#0c1836 74%,#221535)}\n.hs-glass-wallpaper[hidden]{display:none!important}\n.hs-glass-wallpaper canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.hs-glass-wallpaper.is-rendered canvas{display:block}\n.hs-glass-wordmark{position:absolute;top:88%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font:italic 400 clamp(22px,6.8vw,88px)/1 Georgia,serif;letter-spacing:.035em;color:#527b9c;text-shadow:1px 0 #634868,-1px 0 #334f99,0 0 18px #49b3f733;opacity:.40}\n.hs-glass-wallpaper.is-rendered .hs-glass-wordmark{display:none}\nbody.hs-rose-theme[data-area=\"blender\"]:not([data-page=\"blender\"]) .hs-glass-wallpaper{opacity:.55}\nbody.hs-rose-theme[data-area=\"blender\"]:not([data-page=\"blender\"]) .hs-glass-wordmark{display:none}\n.hs-glass-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;border:1px solid #6b8eb650;border-radius:20px;min-height:32px;padding:7px 12px;background:#0b1528e8;color:#b9c9de;font:500 11px/1.3 system-ui,sans-serif;cursor:pointer}\n.hs-glass-toggle:hover{background:#1b3150;color:#fff}\n.hs-glass-toggle:focus-visible{outline:2px solid #83dcff;outline-offset:3px}\n@media(max-width:600px){.hs-glass-toggle{right:8px;bottom:8px;font-size:10px;padding:6px 9px}}\n";document.head.append(style);}
+if(isRenderArea&&!document.querySelector('.hs-glass-wallpaper')){
   const root=document.createElement('div');
   root.className='hs-glass-wallpaper';
   root.setAttribute('aria-hidden','true');
@@ -45,14 +47,14 @@ function initGlass(hero,toggle) {
     'float halo(vec2 p){return texture2D(mask,clamp(p,0.,1.)).g;}',
     'vec3 glass(vec2 p){float t=time*.20;vec2 n=vec2(fbm(p*8.+vec2(t,0.)),fbm(p*8.+vec2(9.,-t)))-.5;',
     'vec2 delta=n*vec2(.055,.105)+pointer*.008;vec3 c=field(p+delta);float l=dot(c,vec3(.18,.48,.34));',
-    'vec3 light=vec3(.06,.32,.56)+vec3(.05,.46,.39)*smoothstep(.15,.83,fbm(p*5.+vec2(t,-t*.5)));',
-    'c=light*(.38+1.65*l)+c*vec3(.44,1.15,1.2);c*=vec3(1.+n.x*.7,1.+n.y*.65,1.+n.x*.16);',
+    'vec3 light=vec3(.06,.18,.33)+vec3(.055,.23,.27)*smoothstep(.15,.83,fbm(p*5.+vec2(t,-t*.5)));',
+    'c=light*(.24+1.15*l)+c*vec3(.76,1.06,1.15);c*=vec3(1.+n.x*.38,1.+n.y*.42,1.+n.x*.16);',
     'return min(c,vec3(.78,1.,1.));}',
-    'void main(){vec2 p=uv;vec3 bg=field(p);vec2 d=p-.5;vec2 pr=.5+d/1.012, pb=.5+d/.988;',
+    'void main(){vec2 p=uv;vec3 bg=field(p);vec2 d=p-.5;vec2 pr=.5+d/1.006, pb=.5+d/.994;',
     'float r=glyph(pr),g=glyph(p),b=glyph(pb);vec3 m=vec3(r,g,b);',
     'vec3 c=vec3(0.);if(max(r,max(g,b))>.001){c=vec3(glass(pr).r,glass(p).g,glass(pb).b);}',
-    'float fringe=max(0.,r-g);c.r=max(c.r,fringe*.72);',
-    'vec3 outc=mix(bg,c,m*.57)+halo(p)*vec3(.012,.045,.080);',
+    'float fringe=max(0.,r-g);c.r=max(c.r,fringe*.26);',
+    'vec3 outc=mix(bg,c,m*.36)+halo(p)*vec3(.008,.022,.041);',
     'float vig=1.-.40*smoothstep(.22,.80,length(d*vec2(1.,.75)));',
     'outc*=vig*.80;gl_FragColor=vec4(clamp(outc,0.,1.),1.);}'
   ].join('\n');
@@ -97,12 +99,14 @@ function initGlass(hero,toggle) {
   function updateMask(w,h){
     const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
     const text='Haoyistudio';
-    let size=Math.min(w*.145,h*.19);ctx.font='500 '+size+'px Georgia, serif';
-    size*=Math.min(1,w*.86/ctx.measureText(text).width);
-    ctx.font='500 '+size+'px Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    let size=Math.min(w*.068,h*.105,88*w/Math.max(1,hero.clientWidth));ctx.font='italic 400 '+size+'px Georgia, serif';
+    size*=Math.min(1,w*.60/ctx.measureText(text).width);
+    ctx.font='italic 400 '+size+'px Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillStyle='black';ctx.fillRect(0,0,w,h);
-    ctx.save();ctx.filter='blur('+Math.max(3,Math.round(h*.022))+'px)';ctx.fillStyle='#00ff00';ctx.fillText(text,w*.5,h*.81);ctx.restore();
-    ctx.globalCompositeOperation='lighter';ctx.fillStyle='#ff0000';ctx.fillText(text,w*.5,h*.81);ctx.globalCompositeOperation='source-over';
+    if(isRenderHome){
+      ctx.save();ctx.filter='blur('+Math.max(2,Math.round(h*.012))+'px)';ctx.fillStyle='#00ff00';ctx.fillText(text,w*.5,h*.88);ctx.restore();
+      ctx.globalCompositeOperation='lighter';ctx.filter='blur('+Math.max(.5,h*.0012)+'px)';ctx.fillStyle='#ff0000';ctx.fillText(text,w*.5,h*.88);ctx.filter='none';ctx.globalCompositeOperation='source-over';
+    }
     if(mask)gl.deleteTexture(mask);mask=texture(1,c);
   }
   function resize(){if(failed)return;const rect=hero.getBoundingClientRect();if(mode==='off')return;const dpr=Math.min(devicePixelRatio||1,1.25,1440/Math.max(rect.width,1),Math.sqrt(1000000/Math.max(1,rect.width*rect.height)));const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h||!mask){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);updateMask(w,h);}draw();}
