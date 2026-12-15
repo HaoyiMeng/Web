@@ -1,17 +1,36 @@
 /* Animated screen-space glass inspired by the Blue Rose Blender study.
    No external assets: the rose is a procedural texture; the lettering is a mask. */
-const hero = document.querySelector('.hs-glass-hero');
-if (hero) initGlass(hero);
-function initGlass(hero) {
+// A viewport-fixed wallpaper, not a section in the document flow.
+const KEY='haoyi-studio-wallpaper-v1';
+if(document.body.matches('[data-area][data-page]')&&!document.querySelector('.hs-glass-wallpaper')){
+  const root=document.createElement('div');
+  root.className='hs-glass-wallpaper';
+  root.setAttribute('aria-hidden','true');
+  root.innerHTML='<canvas></canvas><div class="hs-glass-wordmark">Haoyistudio</div>';
+  const control=document.createElement('button');
+  control.type='button';control.className='hs-glass-toggle';control.hidden=true;
+  control.title='切换动态背景、静态背景或原主题';
+  document.body.prepend(root);
+  document.body.append(control);
+  initGlass(root,control);
+}
+function initGlass(hero,toggle) {
   const canvas = hero.querySelector('canvas');
-  const toggle = hero.querySelector('button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let gl, program, mask, rose, frame = 0, last = -Infinity, time = 0;
-  let playing = !reduced.matches, inView = true, failed = false;
+  let mode='auto';
+  try{const saved=localStorage.getItem(KEY);if(['auto','live','still','off'].includes(saved))mode=saved;}catch{}
+  let playing = false, inView = true, failed = false;
+  function applyMode(){
+    playing=mode==='live'||(mode==='auto'&&!reduced.matches);
+    document.body.classList.toggle('hs-rose-theme',mode!=='off');
+    hero.hidden=mode==='off';
+  }
+  applyMode();
   let pointer = [0,0], current = [0,0], uniforms = {};
   const vertex = 'attribute vec2 a; varying vec2 uv; void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   const fragment = [
-    'precision mediump float;',
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
     'varying vec2 uv; uniform sampler2D rose,mask; uniform vec2 resolution,pointer; uniform float time;',
     'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}',
@@ -30,11 +49,11 @@ function initGlass(hero) {
     'return min(c,vec3(.78,1.,1.));}',
     'void main(){vec2 p=uv;vec3 bg=field(p);vec2 d=p-.5;vec2 pr=.5+d/1.012, pb=.5+d/.988;',
     'float r=glyph(pr),g=glyph(p),b=glyph(pb);vec3 m=vec3(r,g,b);',
-    'vec3 c=vec3(glass(pr).r,glass(p).g,glass(pb).b);',
+    'vec3 c=vec3(0.);if(max(r,max(g,b))>.001){c=vec3(glass(pr).r,glass(p).g,glass(pb).b);}',
     'float fringe=max(0.,r-g);c.r=max(c.r,fringe*.72);',
-    'vec3 outc=bg*(1.-m)+c*m+halo(p)*vec3(.025,.10,.18);',
+    'vec3 outc=mix(bg,c,m*.57)+halo(p)*vec3(.012,.045,.080);',
     'float vig=1.-.40*smoothstep(.22,.80,length(d*vec2(1.,.75)));',
-    'outc*=vig;gl_FragColor=vec4(clamp(outc,0.,1.),1.);}'
+    'outc*=vig*.80;gl_FragColor=vec4(clamp(outc,0.,1.),1.);}'
   ].join('\n');
 
   function roseTexture() {
@@ -77,19 +96,19 @@ function initGlass(hero) {
   function updateMask(w,h){
     const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
     const text='Haoyistudio';
-    let size=Math.min(w*.14,h*.46);ctx.font='500 '+size+'px Georgia, serif';
+    let size=Math.min(w*.145,h*.19);ctx.font='500 '+size+'px Georgia, serif';
     size*=Math.min(1,w*.86/ctx.measureText(text).width);
     ctx.font='500 '+size+'px Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillStyle='black';ctx.fillRect(0,0,w,h);
-    ctx.save();ctx.filter='blur('+Math.max(3,Math.round(h*.022))+'px)';ctx.fillStyle='#00ff00';ctx.fillText(text,w/2,h*.49);ctx.restore();
-    ctx.globalCompositeOperation='lighter';ctx.fillStyle='#ff0000';ctx.fillText(text,w/2,h*.49);ctx.globalCompositeOperation='source-over';
+    ctx.save();ctx.filter='blur('+Math.max(3,Math.round(h*.022))+'px)';ctx.fillStyle='#00ff00';ctx.fillText(text,w*.5,h*.81);ctx.restore();
+    ctx.globalCompositeOperation='lighter';ctx.fillStyle='#ff0000';ctx.fillText(text,w*.5,h*.81);ctx.globalCompositeOperation='source-over';
     if(mask)gl.deleteTexture(mask);mask=texture(1,c);
   }
-  function resize(){if(failed)return;const rect=hero.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,1.5,1440/Math.max(rect.width,1));const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h||!mask){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);updateMask(w,h);}draw();}
+  function resize(){if(failed)return;const rect=hero.getBoundingClientRect();if(mode==='off')return;const dpr=Math.min(devicePixelRatio||1,1.25,1440/Math.max(rect.width,1),Math.sqrt(1000000/Math.max(1,rect.width*rect.height)));const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h||!mask){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);updateMask(w,h);}draw();}
   function draw(){if(failed||!mask)return;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.pointer,current[0],current[1]);gl.uniform1f(uniforms.time,time);gl.drawArrays(gl.TRIANGLES,0,6);}
-  function tick(now){frame=0;if(!playing||!inView||document.hidden||failed)return;if(now-last>=33){time+=Math.min(.1,Number.isFinite(last)?(now-last)/1000:0);last=now;current[0]+=(pointer[0]-current[0])*.08;current[1]+=(pointer[1]-current[1])*.08;draw();}frame=requestAnimationFrame(tick);}
-  function sync(){toggle.setAttribute('aria-pressed',String(!playing));toggle.textContent=playing?'暂停动态':'播放动态';if(playing&&inView&&!document.hidden&&!failed){if(!frame){last=-Infinity;frame=requestAnimationFrame(tick);}}else if(frame){cancelAnimationFrame(frame);frame=0;}}
-  function fallback(){failed=true;if(frame)cancelAnimationFrame(frame);frame=0;hero.classList.remove('is-rendered');toggle.hidden=true;}
+  function tick(now){frame=0;if(!playing||!inView||document.hidden||failed)return;if(now-last>=41){time+=Math.min(.1,Number.isFinite(last)?(now-last)/1000:0);last=now;current[0]+=(pointer[0]-current[0])*.08;current[1]+=(pointer[1]-current[1])*.08;draw();}frame=requestAnimationFrame(tick);}
+  function sync(){applyMode();toggle.textContent=mode==='off'?'背景 · 原主题':playing&&!failed?'背景 · 动态':'背景 · 静态';toggle.setAttribute('aria-label',toggle.textContent+'，点击切换背景');if(playing&&inView&&!document.hidden&&!failed&&mode!=='off'){if(!frame){last=-Infinity;frame=requestAnimationFrame(tick);}}else if(frame){cancelAnimationFrame(frame);frame=0;}}
+  function fallback(){failed=true;if(frame)cancelAnimationFrame(frame);frame=0;hero.classList.remove('is-rendered');toggle.hidden=false;sync();}
   try {
     gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
     if(!gl)throw Error('WebGL unavailable');
@@ -101,12 +120,17 @@ function initGlass(hero) {
     rose=texture(0,roseTexture());gl.uniform1i(uniforms.rose,0);gl.uniform1i(uniforms.mask,1);
     resize();hero.classList.add('is-rendered');toggle.hidden=false;sync();
     if('ResizeObserver'in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize);
-    if('IntersectionObserver'in window)new IntersectionObserver(e=>{inView=e[0].isIntersecting;sync();}).observe(hero);
+    
     document.addEventListener('visibilitychange',sync);
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
-    hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!playing)return;const r=hero.getBoundingClientRect();pointer=[(e.clientX-r.left)/r.width-.5,.5-(e.clientY-r.top)/r.height];});
-    hero.addEventListener('pointerleave',()=>{pointer=[0,0];});
-    toggle.addEventListener('click',()=>{playing=!playing;sync();});
-    const motion=()=>{playing=!reduced.matches;sync();};if(reduced.addEventListener)reduced.addEventListener('change',motion);else reduced.addListener(motion);
-  }catch(e){fallback();console.warn('Glass hero fallback:',e);}
+    window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!playing||mode==='off')return;pointer=[e.clientX/Math.max(1,innerWidth)-.5,.5-e.clientY/Math.max(1,innerHeight)];},{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>{pointer=[0,0];});
+  }catch(e){fallback();console.warn('Glass wallpaper fallback:',e);}
+  toggle.addEventListener('click',()=>{
+    mode=mode==='off'?(failed||reduced.matches?'still':'live'):(playing&&!failed?'still':'off');
+    try{localStorage.setItem(KEY,mode);}catch{}
+    sync();if(mode!=='off'&&!failed)resize();
+  });
+  const motion=()=>{if(mode==='auto')sync();};
+  if(reduced.addEventListener)reduced.addEventListener('change',motion);else reduced.addListener(motion);
 }
