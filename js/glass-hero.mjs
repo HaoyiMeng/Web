@@ -1,15 +1,14 @@
 /* Animated screen-space glass inspired by the Blue Rose Blender study.
-   No external assets: the rose is a procedural texture; the lettering is a mask. */
+   No external assets: the rose is a procedural texture. */
 // A viewport-fixed wallpaper for the rendering workspace only.
 const KEY='haoyi-studio-render-wallpaper-v1';
 const isRenderArea=document.body.matches('[data-area="blender"]');
-const isRenderHome=document.body.matches('[data-page="blender"]');
-if(isRenderArea){const style=document.createElement('style');style.textContent="/* Blue Rose wallpaper, exclusive to the rendering workspace. */\nbody[data-area=\"blender\"].hs-rose-theme{isolation:isolate;background:#081121!important}\n.hs-glass-wallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#173b83,transparent 58%),radial-gradient(ellipse at 12% 18%,#102b66,transparent 65%),linear-gradient(140deg,#060d20,#0c1836 74%,#221535)}\n.hs-glass-wallpaper[hidden]{display:none!important}\n.hs-glass-wallpaper canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.hs-glass-wallpaper.is-rendered canvas{display:block}\n.hs-glass-wordmark{position:absolute;top:88%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font:italic 400 clamp(22px,6.8vw,88px)/1 Georgia,serif;letter-spacing:.035em;color:#527b9c;text-shadow:1px 0 #634868,-1px 0 #334f99,0 0 18px #49b3f733;opacity:.40}\n.hs-glass-wallpaper.is-rendered .hs-glass-wordmark{display:none}\nbody.hs-rose-theme[data-area=\"blender\"]:not([data-page=\"blender\"]) .hs-glass-wallpaper{opacity:.55}\nbody.hs-rose-theme[data-area=\"blender\"]:not([data-page=\"blender\"]) .hs-glass-wordmark{display:none}\n.hs-glass-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;border:1px solid #6b8eb650;border-radius:20px;min-height:32px;padding:7px 12px;background:#0b1528e8;color:#b9c9de;font:500 11px/1.3 system-ui,sans-serif;cursor:pointer}\n.hs-glass-toggle:hover{background:#1b3150;color:#fff}\n.hs-glass-toggle:focus-visible{outline:2px solid #83dcff;outline-offset:3px}\n@media(max-width:600px){.hs-glass-toggle{right:8px;bottom:8px;font-size:10px;padding:6px 9px}}\n";document.head.append(style);}
+if(isRenderArea){const style=document.createElement('style');style.textContent="/* Blue Rose wallpaper, exclusive to the rendering workspace. */\nbody[data-area=\"blender\"].hs-rose-theme{isolation:isolate;background:#081121!important}\n.hs-glass-wallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#173b83,transparent 58%),radial-gradient(ellipse at 12% 18%,#102b66,transparent 65%),linear-gradient(140deg,#060d20,#0c1836 74%,#221535)}\n.hs-glass-wallpaper[hidden]{display:none!important}\n.hs-glass-wallpaper canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.hs-glass-wallpaper.is-rendered canvas{display:block}\nbody.hs-rose-theme[data-area=\"blender\"]:not([data-page=\"blender\"]) .hs-glass-wallpaper{opacity:.55}\n.hs-glass-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;border:1px solid #6b8eb650;border-radius:20px;min-height:32px;padding:7px 12px;background:#0b1528e8;color:#b9c9de;font:500 11px/1.3 system-ui,sans-serif;cursor:pointer}\n.hs-glass-toggle:hover{background:#1b3150;color:#fff}\n.hs-glass-toggle:focus-visible{outline:2px solid #83dcff;outline-offset:3px}\n@media(max-width:600px){.hs-glass-toggle{right:8px;bottom:8px;font-size:10px;padding:6px 9px}}\n";document.head.append(style);}
 if(isRenderArea&&!document.querySelector('.hs-glass-wallpaper')){
   const root=document.createElement('div');
   root.className='hs-glass-wallpaper';
   root.setAttribute('aria-hidden','true');
-  root.innerHTML='<canvas></canvas><div class="hs-glass-wordmark">Haoyistudio</div>';
+  root.innerHTML='<canvas></canvas>';
   const control=document.createElement('button');
   control.type='button';control.className='hs-glass-toggle';control.hidden=true;
   control.title='切换动态背景、静态背景或原主题';
@@ -20,7 +19,7 @@ if(isRenderArea&&!document.querySelector('.hs-glass-wallpaper')){
 function initGlass(hero,toggle) {
   const canvas = hero.querySelector('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let gl, program, mask, rose, frame = 0, last = -Infinity, time = 0;
+  let gl, program, rose, frame = 0, last = -Infinity, time = 0;
   let mode='auto';
   try{const saved=localStorage.getItem(KEY);if(['auto','live','still','off'].includes(saved))mode=saved;}catch{}
   let playing = false, inView = true, failed = false;
@@ -34,7 +33,7 @@ function initGlass(hero,toggle) {
   const vertex = 'attribute vec2 a; varying vec2 uv; void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   const fragment = [
     '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
-    'varying vec2 uv; uniform sampler2D rose,mask; uniform vec2 resolution,pointer; uniform float time;',
+    'varying vec2 uv; uniform sampler2D rose; uniform vec2 resolution,pointer; uniform float time;',
     'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}',
     'float fbm(vec2 p){return .57*noise(p)+.28*noise(p*2.03+13.)+.15*noise(p*4.12-8.);}',
@@ -43,18 +42,7 @@ function initGlass(hero,toggle) {
     'vec2 wave=vec2(fbm(q*5.+vec2(t,0.)),fbm(q*5.+vec2(5.,-t)))-.5;q+=wave*.027;',
     'vec3 c=texture2D(rose,clamp(q,0.,1.)).rgb;float fog=fbm(q*3.5+vec2(-t*.4,t*.25));',
     'c+=vec3(.01,.033,.085)*fog;return c;}',
-    'float glyph(vec2 p){return texture2D(mask,clamp(p,0.,1.)).r;}',
-    'float halo(vec2 p){return texture2D(mask,clamp(p,0.,1.)).g;}',
-    'vec3 glass(vec2 p){float t=time*.20;vec2 n=vec2(fbm(p*8.+vec2(t,0.)),fbm(p*8.+vec2(9.,-t)))-.5;',
-    'vec2 delta=n*vec2(.055,.105)+pointer*.008;vec3 c=field(p+delta);float l=dot(c,vec3(.18,.48,.34));',
-    'vec3 light=vec3(.06,.18,.33)+vec3(.055,.23,.27)*smoothstep(.15,.83,fbm(p*5.+vec2(t,-t*.5)));',
-    'c=light*(.24+1.15*l)+c*vec3(.76,1.06,1.15);c*=vec3(1.+n.x*.38,1.+n.y*.42,1.+n.x*.16);',
-    'return min(c,vec3(.78,1.,1.));}',
-    'void main(){vec2 p=uv;vec3 bg=field(p);vec2 d=p-.5;vec2 pr=.5+d/1.006, pb=.5+d/.994;',
-    'float r=glyph(pr),g=glyph(p),b=glyph(pb);vec3 m=vec3(r,g,b);',
-    'vec3 c=vec3(0.);if(max(r,max(g,b))>.001){c=vec3(glass(pr).r,glass(p).g,glass(pb).b);}',
-    'float fringe=max(0.,r-g);c.r=max(c.r,fringe*.26);',
-    'vec3 outc=mix(bg,c,m*.36)+halo(p)*vec3(.008,.022,.041);',
+    'void main(){vec2 p=uv;vec3 outc=field(p);vec2 d=p-.5;',
     'float vig=1.-.40*smoothstep(.22,.80,length(d*vec2(1.,.75)));',
     'outc*=vig*.80;gl_FragColor=vec4(clamp(outc,0.,1.),1.);}'
   ].join('\n');
@@ -96,21 +84,8 @@ function initGlass(hero,toggle) {
   }
   function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   function texture(unit,source){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
-  function updateMask(w,h){
-    const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
-    const text='Haoyistudio';
-    let size=Math.min(w*.068,h*.105,88*w/Math.max(1,hero.clientWidth));ctx.font='italic 400 '+size+'px Georgia, serif';
-    size*=Math.min(1,w*.60/ctx.measureText(text).width);
-    ctx.font='italic 400 '+size+'px Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle='black';ctx.fillRect(0,0,w,h);
-    if(isRenderHome){
-      ctx.save();ctx.filter='blur('+Math.max(2,Math.round(h*.012))+'px)';ctx.fillStyle='#00ff00';ctx.fillText(text,w*.5,h*.88);ctx.restore();
-      ctx.globalCompositeOperation='lighter';ctx.filter='blur('+Math.max(.5,h*.0012)+'px)';ctx.fillStyle='#ff0000';ctx.fillText(text,w*.5,h*.88);ctx.filter='none';ctx.globalCompositeOperation='source-over';
-    }
-    if(mask)gl.deleteTexture(mask);mask=texture(1,c);
-  }
-  function resize(){if(failed)return;const rect=hero.getBoundingClientRect();if(mode==='off')return;const dpr=Math.min(devicePixelRatio||1,1.25,1440/Math.max(rect.width,1),Math.sqrt(1000000/Math.max(1,rect.width*rect.height)));const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h||!mask){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);updateMask(w,h);}draw();}
-  function draw(){if(failed||!mask)return;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.pointer,current[0],current[1]);gl.uniform1f(uniforms.time,time);gl.drawArrays(gl.TRIANGLES,0,6);}
+  function resize(){if(failed)return;const rect=hero.getBoundingClientRect();if(mode==='off')return;const dpr=Math.min(devicePixelRatio||1,1.25,1440/Math.max(rect.width,1),Math.sqrt(1000000/Math.max(1,rect.width*rect.height)));const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h ){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);draw();}
+  function draw(){if(failed||!rose)return;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.pointer,current[0],current[1]);gl.uniform1f(uniforms.time,time);gl.drawArrays(gl.TRIANGLES,0,6);}
   function tick(now){frame=0;if(!playing||!inView||document.hidden||failed)return;if(now-last>=41){time+=Math.min(.1,Number.isFinite(last)?(now-last)/1000:0);last=now;current[0]+=(pointer[0]-current[0])*.08;current[1]+=(pointer[1]-current[1])*.08;draw();}frame=requestAnimationFrame(tick);}
   function sync(){applyMode();toggle.textContent=mode==='off'?'背景 · 原主题':playing&&!failed?'背景 · 动态':'背景 · 静态';toggle.setAttribute('aria-label',toggle.textContent+'，点击切换背景');if(playing&&inView&&!document.hidden&&!failed&&mode!=='off'){if(!frame){last=-Infinity;frame=requestAnimationFrame(tick);}}else if(frame){cancelAnimationFrame(frame);frame=0;}}
   function fallback(){failed=true;if(frame)cancelAnimationFrame(frame);frame=0;hero.classList.remove('is-rendered');toggle.hidden=false;sync();}
@@ -121,8 +96,8 @@ function initGlass(hero,toggle) {
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
     const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    for(const n of ['resolution','pointer','time','rose','mask'])uniforms[n]=gl.getUniformLocation(program,n);
-    rose=texture(0,roseTexture());gl.uniform1i(uniforms.rose,0);gl.uniform1i(uniforms.mask,1);
+    for(const n of ['resolution','pointer','time','rose'])uniforms[n]=gl.getUniformLocation(program,n);
+    rose=texture(0,roseTexture());gl.uniform1i(uniforms.rose,0);
     resize();hero.classList.add('is-rendered');toggle.hidden=false;sync();
     if('ResizeObserver'in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize);
     
