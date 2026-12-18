@@ -1,39 +1,156 @@
-.rhythm-lab{margin-bottom:24px;padding:clamp(14px,3vw,26px)}
-.rh-top,.rh-actions,.rh-player,.rh-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.rh-top{justify-content:space-between;margin-bottom:20px}
-#rh-state,#rh-count{font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums}
-.rh-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.rh-controls label{background:#11171d;border:1px solid #2a343c;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:9px;color:#b9c5cb;font-size:12px}
-.rh-controls select{width:100%;background:#222a32;color:#eef2ee;border:1px solid #35404a;border-radius:5px;padding:9px 5px}
-.rh-controls output{color:var(--accent);font-size:22px;font-variant-numeric:tabular-nums}
-.rh-controls input[type=range]{margin:4px 0}
-.rh-actions{margin:18px 0 22px}
-.rhythm-lab button:not(.btn):not(.rh-cell){background:#222a32;color:#d9e3df;border:1px solid #35404a;padding:11px 14px;border-radius:6px;font-size:12px}
-.rhythm-lab .btn{border:0;padding:13px 20px}
-.rh-legend{font-size:11px;color:var(--muted);gap:18px;margin-bottom:13px}
-.rh-legend span{display:inline-flex;align-items:center;gap:6px}
-.rh-legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
-.rh-foot-dot{background:#a3a9ad}.rh-hit-dot{background:#c9ef9e}.rh-rest-dot{background:#39434a}
-.rh-bar{border:1px solid #303942;background:#11171d;border-radius:8px;padding:12px 9px;margin:10px 0}
-.rh-bar-title{display:flex;justify-content:space-between;align-items:center;color:#b4c3c6;font-size:11px;padding:0 6px 12px}
-.rh-grid{display:grid;grid-template-columns:42px repeat(4,minmax(0,1fr));gap:3px;align-items:stretch}
-.rh-row-label{display:grid;place-items:center start;color:#aab8bf;font-size:11px}
-.rh-beat{display:grid;grid-template-columns:repeat(var(--sub),minmax(0,1fr));border-left:1px solid #3c474e;border-radius:4px 0 0 4px;gap:1px}
-.rh-slot{display:grid;place-items:center;min-height:27px;font-size:10px;color:#9daab1;min-width:0}
-.rh-slot.rh-down{font-weight:750;color:#eef2ee}
-.rh-foot{display:block;width:4px;height:4px;border-radius:50%;background:#39434a}
-.rh-down .rh-foot{width:9px;height:9px;background:#a3a9ad}
-.rh-cell{display:grid;place-items:center;border:0;border-radius:4px;background:transparent;min-height:39px;padding:0;min-width:0;width:100%}
-.rh-cell::after{content:"";display:block;width:6px;height:6px;background:#39434a;border-radius:50%}
-.rh-cell[aria-pressed=true]::after{width:clamp(8px,2vw,15px);height:clamp(8px,2vw,15px);background:#c9ef9e}
-.rh-cell:hover{background:#263039}
-.rh-slot.rh-now,.rh-cell.rh-now{background:#344334;box-shadow:inset 0 -2px #c9ef9e}
-.rh-player{margin-top:20px;gap:16px}
-.rh-check{font-size:12px;display:flex;align-items:center;gap:6px;color:#c2ced0}
-.rh-check input{accent-color:#c9ef9e}
-#rh-count{margin-left:auto}
-.rh-note,.rh-practice p{font-size:13px;color:#a3aeb5;line-height:1.9}
-.rh-note{margin:16px 0 0}
-.rh-practice{margin:30px 0 55px;max-width:900px}
-.rh-practice h2{font-size:24px;font-weight:650;margin:10px 0}
-@media(max-width:720px){.rh-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.rh-grid{grid-template-columns:26px repeat(4,minmax(0,1fr));gap:1px}.rh-bar{padding:9px 4px}.rh-beat{gap:0}.rh-slot{font-size:9px}.rh-row-label{font-size:10px}.rh-player{gap:10px}.rh-controls label{padding:10px}.rhythm-lab{padding:12px}.rh-cell{min-height:42px}}
+.rhythm-lab {
+  --hit: #d3baff;
+  --mute: #74dfce;
+  --quiet: #b0bfce;
+  --edge: #344053;
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid var(--edge);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #e6ecf6;
+  color-scheme: dark;
+}
+.rhythm-lab [hidden] {display: none}
+.rhythm-lab :is(button,select) {
+  color: inherit;
+  background: #202b3c;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 9px 14px;
+  min-height: 40px;
+  touch-action: manipulation;
+}
+.rhythm-lab select {cursor: pointer; padding: 8px}
+.rhythm-lab button:hover {border-color: var(--hit)}
+.rh-player, .rh-tempo, .rh-checks, .rh-checks label, .rh-status, .rh-pulse,
+.rh-legend, .rh-legend span, .rh-actions, .rh-modes, .rh-presets, #rh-random {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rh-player, .rh-actions, .rh-presets, .rh-legend {flex-wrap: wrap}
+#rh-play {min-width: 128px; height: 46px; background: var(--hit); color: #191128; font-weight: 750; border: 0}
+#rh-play:hover {background: #e1ccff}
+.rh-tempo {gap: 0; background: #0e1621; border-radius: 8px; border: 1px solid var(--edge)}
+.rh-tempo button {background: transparent; padding: 4px; border: 0; font-size: 22px; width: 40px}
+.rh-tempo button:hover {color: var(--hit)}
+.rh-tempo label {font-size: 11px; color: var(--quiet); font-weight: 700}
+#rh-bpm {appearance: textfield; padding: 0; width: 48px; background: transparent; color: #fff; font-size: 22px; font-weight: 700; border: none; text-align: center}
+#rh-bpm::-webkit-inner-spin-button, #rh-bpm::-webkit-outer-spin-button {-webkit-appearance: none; margin: 0}
+.rh-checks {margin-left: auto; gap: 16px}
+.rh-checks label {gap: 6px; cursor: pointer; min-height: 36px}
+.rh-checks input {width: 16px; height: 16px; accent-color: var(--hit); margin: 0}
+.rh-score {margin: 20px 0; padding: 18px 22px; background: #0d1521; border: 1px solid #293549; border-radius: 12px}
+.rh-status {color: var(--quiet); font-size: 13px; margin-bottom: 14px}
+.rh-pulse {gap: 6px; font-weight: 700}
+.rh-pulse span {margin-right: 6px}
+.rh-pulse i {display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #243044; font-style: normal}
+.rh-pulse i.rh-now {background: #fff; color: #131b26}
+#rh-state {margin-left: auto; color: var(--hit)}
+#rh-count:empty {display: none}
+.rh-bar {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 20px)}
+.rh-bar + .rh-bar {margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--edge)}
+.rh-beat {display: grid; grid-template-columns: repeat(var(--sub), minmax(0, 1fr)); gap: 4px}
+.rhythm-lab .rh-cell {
+  display: grid;
+  padding: 0;
+  gap: 6px;
+  min-width: 0;
+  background: none;
+  border: 0;
+  font: 14px/1.2 ui-monospace, Consolas, monospace;
+  text-align: center;
+  color: #9eafc5;
+}
+.rh-cell:first-child span {font-weight: 800; color: #f2f5fc}
+.rh-cell b, .rh-legend b {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #192333;
+  color: var(--quiet);
+  font: 650 clamp(20px, 2.3vw, 30px)/1 ui-monospace, Consolas, monospace;
+  min-height: 62px;
+}
+.rh-cell[data-note="1"] b, .rh-legend [data-note="1"] {background: #392f53; color: var(--hit)}
+.rh-cell[data-note="x"] b, .rh-legend [data-note="x"] {background: #143937; color: var(--mute)}
+.rh-cell:hover:is(button) b {box-shadow: inset 0 0 0 1px currentColor}
+.rh-score .rh-cell.rh-now b {background: #f6f2ff; color: #101520}
+.rh-score .rh-cell.rh-now span {color: white; font-weight: bold}
+#rh-preview {margin-top: 16px; border-top: 1px solid var(--edge); padding-top: 14px}
+.rh-upcoming {font-size: 13px; color: var(--hit); margin-bottom: 10px}
+#rh-when {color: var(--quiet); margin-left: 8px}
+#rh-next .rh-cell {min-height: 0}
+#rh-next .rh-cell span {display: none}
+#rh-next .rh-cell b {min-height: 32px; font-size: 18px}
+#rh-next .rh-bar + .rh-bar {padding: 0; margin-top: 6px; border: none}
+.rh-legend {margin-top: 18px; font-size: 13px; gap: 12px 20px; color: #cedae9}
+.rh-legend span {gap: 6px}
+.rh-legend b {font-size: 16px; min-height: 24px; width: 24px; border-radius: 5px}
+.rh-legend small {margin-left: auto; font-size: 13px; color: var(--quiet)}
+.rh-modes {padding: 4px; gap: 2px; border: 1px solid var(--edge); border-radius: 10px; background: #0d1521}
+.rh-modes button {background: transparent; border: 0; min-height: 34px; padding: 7px 16px; color: var(--quiet); border-radius: 6px}
+.rh-modes button[aria-pressed=true] {color: #ecddff; background: #42355d; font-weight: 700}
+#rh-random {margin-left: auto; color: var(--hit); gap: 8px; border-color: #675880; background: #29263d}
+#rh-random svg {width: 18px; height: 18px}
+.rh-controls {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0}
+.rh-controls label {display: grid; gap: 8px; color: var(--quiet); font-size: 13px}
+.rh-controls select {width: 100%; color: #eef3fc; font-size: 15px}
+.rh-presets {gap: 8px; font-size: 13px; color: var(--quiet)}
+.rh-presets button {padding: 6px 12px; min-height: 34px; color: #e2e8f4; background: transparent}
+.rh-note {margin: 12px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.7}
+.rh-practice {margin: 36px 0 0; max-width: 850px}
+.rh-practice h2 {margin: 0 0 14px; font-size: 23px}
+.rh-practice p {margin: 10px 0; color: #b7c5d5; font-size: 15px; line-height: 1.85}
+.rh-practice strong {color: #e1d1ff}
+@media (max-width: 840px) {
+  .rh-player {gap: 8px}
+  .rh-checks {order: 1; width: 100%; margin: 0}
+  #rh-string {margin-left: auto}
+  .rh-score {padding: 14px; margin: 10px 0 16px}
+  .rh-legend {gap: 8px 14px}
+  .rh-legend small {font-size: 12px}
+  .rh-beat {gap: 2px}
+  .rh-cell b {min-height: 50px}
+}
+@media (max-width: 680px) {
+  .rh-controls {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0}
+  .rh-bar.rh-sixteenths {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px}
+  .rh-beat {gap: 3px}
+  .rh-legend small {margin: 0; width: 100%}
+  .rh-score {padding: 12px 9px}
+  .rh-actions {gap: 8px}
+  .rh-modes button, #rh-random {padding-inline: 9px; font-size: 13px}
+  #rh-repeat {order: 1; width: 100%}
+  .rh-presets span {width: 100%}
+  .rh-presets button {font-size: 12px; padding: 5px 7px; min-height: 38px}
+  .rh-status {font-size: 12px; gap: 6px}
+  .rh-pulse {gap: 4px}
+  .rh-pulse i {width: 21px; height: 21px}
+  .rh-cell b {min-height: 44px}
+  .rhythm-lab .rh-cell {font-size: 12px; gap: 4px}
+  .rh-bar + .rh-bar {margin-top: 10px; padding-top: 10px}
+  #rh-next .rh-cell b {min-height: 26px; font-size: 16px}
+  #rh-next .rh-bar {gap: 4px 12px}
+}
+@media (max-width: 520px) {
+  .rhythm-lab .rh-player {display: grid; grid-template-columns: minmax(0, 1fr) auto}
+  #rh-play {min-width: 0; height: 42px; padding-inline: 4px}
+  .rh-checks {order: 0; gap: 10px; font-size: 12px}
+  .rh-checks label {gap: 4px}
+  .rh-checks input {width: 14px; height: 14px}
+  #rh-string {min-height: 34px; padding: 6px}
+  .rh-tempo {justify-self: end}
+  .rh-tempo button {width: 36px}
+  .rh-checks {grid-column: 1 / -1; grid-row: 2; padding-right: 66px}
+  #rh-string {grid-column: 2; grid-row: 2}
+}
+@media (max-width: 370px) {
+  .page-main .rhythm-lab {padding: 10px}
+  .rh-pulse span, #rh-random svg {display: none}
+  .rh-modes button, #rh-random {padding-inline: 6px}
+  .rh-checks {gap: 6px}
+  .rh-tempo button {width: 30px}
+  #rh-bpm {width: 39px; font-size: 20px}
+  .rh-presets {gap: 4px}
+}

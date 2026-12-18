@@ -4,7 +4,7 @@ export const catalog = [
   {"id":"timer","group":"focus","title":"专注计时与任务","subtitle":"番茄钟 · 任务清单 · 每日记录","tags":"pomodoro timer"},
   {"id":"music","group":"music","title":"音乐练习","subtitle":"Music · 节奏与听力","short":"音乐"},
   {"id":"metronome","group":"music","title":"在线节拍器","subtitle":"速度 · 拍号 · Tap Tempo","tags":"bpm metronome"},
-  {"id":"rhythm","group":"music","title":"随机节奏训练","subtitle":"反拍 · 切分 · 两小节练习","tags":"rhythm 八分 十六分"},
+  {"id":"rhythm","group":"music","title":"节奏型训练","subtitle":"拨弦 · 休止 · 闷音","tags":"rhythm 八分 十六分 反拍 切分 贝斯 随机节奏训练 循环"},
   {"id":"intervals","group":"music","title":"音程听辨训练","subtitle":"听两个音，辨认音程","tags":"ear training 练耳 听音"},
   {"id":"interval-compare","group":"music","title":"音程大小比较","subtitle":"听两组音，比较距离","tags":"练耳 听音 interval comparison"},
   {"id":"bass","group":"music","title":"贝斯指板与乐理","subtitle":"指板认音 · 音程 · 和弦","tags":"bass notes fretboard chords"},
