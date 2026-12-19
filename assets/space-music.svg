@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none" stroke="#13152b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-16 98 76)">
+<circle cx="92" cy="79" r="61" fill="#13152b"/><circle cx="92" cy="74" r="61" fill="#13152b"/>
+<g stroke="#ad83ff" stroke-width="1.25" opacity=".8"><circle cx="92" cy="74" r="54"/><circle cx="92" cy="74" r="49"/><circle cx="92" cy="74" r="43"/><circle cx="92" cy="74" r="32"/></g>
+<path d="M92 74 42 39Q55 21 75 16Zm0 0 50 35q-12 18-33 23Z" fill="#ad83ff" opacity=".33" stroke="none"/>
+<circle cx="92" cy="74" r="22" fill="#fffbec"/><path d="M79 72q3-13 17-11"/><circle cx="92" cy="74" r="5" fill="#ad83ff"/>
+<path d="M34 91q5 15 16 24M138 36l4 6" stroke="#fffbec" stroke-width="4"/>
+</g>
+<path d="M167 29v60l-33 26" stroke-width="9"/><path d="M167 29v60l-33 26" stroke="#fffbec" stroke-width="3"/>
+<circle cx="167" cy="30" r="12" fill="#fffbec"/><circle cx="167" cy="30" r="4" fill="#13152b"/>
+<rect transform="rotate(-38 134 114)" x="117" y="106" width="32" height="15" rx="4" fill="#fffbec"/>
+<path d="M23 23v20m-10-10h20m-17-7 14 14m-14 0 14-14M171 111v16m-8-8h16"/>
+</svg>
