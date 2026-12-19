@@ -69,7 +69,7 @@ body[data-page=index] .quick-row small{color:#485866}
   box-shadow:4px 0 var(--paper),8px 0 var(--trim)
 }
 .hs-space[data-area=physics]::before{height:6%;box-shadow:0 4px var(--paper),0 7px var(--ribbon)}
-.hs-space[data-area=physics]::after{box-shadow:-4px 0 var(--paper),-8px 0 var(--trim)}
+.hs-space[data-area=physics]::after{box-shadow:4px 0 var(--paper),8px 0 var(--trim)}
 .hs-spaces .hs-space[data-area=library]{--cross-x:72%;--cross-y:41%;--band:12%}
 .hs-space[data-area=library]::before{height:9%}
 .hs-space[data-area=language]::before{height:8%}
@@ -77,12 +77,16 @@ body[data-page=index] .quick-row small{color:#485866}
 .hs-space[data-area=blender]::before{background:var(--trim);height:6%;box-shadow:0 4px var(--paper),0 7px var(--trim)}
 .hs-space[data-area=blender]::after{box-shadow:inset 3px 0 var(--trim),inset -3px 0 var(--trim)}
 body[data-hub] .space-cover{--cross-x:84%;--cross-y:50%;--band:clamp(32px,6%,66px)}
-body[data-hub] .space-cover::before{left:70%;height:14%}
+body[data-hub] .space-cover::before{
+  left:70%;height:14%;
+  clip-path:polygon(0 0,100% 0,100% calc(100% + 7px),0 calc(100% + 7px),10px calc(50% + 3px))
+}
 body[data-page=blender] .space-cover{--cross-x:83%}
 body[data-page=blender] .hs-header nav a[aria-current]{background:#e3c79f;color:#003153}
 body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;color:#003153}
 @media(min-width:861px) and (max-width:1050px){
-  .hs-spaces .hs-space[data-area=library]{--cross-x:78%}
+  .hs-spaces .hs-space[data-area=library]{--cross-x:78%;--band:9%}
+  .hs-space[data-area=library] .hs-arrow{right:12px}
 }
 @media(max-width:860px){
   .hs-spaces .hs-space[data-area=library]{--cross-x:76%;--cross-y:48%;--band:9%}
@@ -93,12 +97,12 @@ body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;colo
   body[data-hub] .space-cover::before{left:68%}
 }
 @media(max-width:600px){
-  .hs-spaces .hs-space[data-area]:not([data-area=library]){--cross-y:72px;--cross-x:61%;--band:16%}
+  .hs-spaces .hs-space[data-area]:not([data-area=library]){--cross-y:72px}
   .hs-spaces .hs-space[data-area]:not([data-area=library])::after{
-    top:34px;bottom:auto;height:68px;box-shadow:none
+    content:none
   }
   .hs-spaces .hs-space[data-area=library]{--cross-x:78%}
-  .hs-space[data-area=library]::before{left:57%}
+  .hs-space[data-area=library]::before{left:58%}
 }
 
 /* Keep the tool panels lighter than the covers, with the same section colours. */
