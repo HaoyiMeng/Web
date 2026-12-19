@@ -412,34 +412,15 @@ body[data-hub] main .space-cover p{line-height:1.65;font-size:15px;margin:0;font
  [data-hub] .space-cover{padding-left:15px}
  body[data-hub] main .space-cover h1{font-size:24px}
 }
-/* Leave the right-hand side of the poster visible beside the Japanese exercises. */
-@media screen{
- body.language-hub{isolation:isolate;background:#150f20}
- body.language-hub::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:center 40% / cover no-repeat url("./pareo-poster.webp");opacity:.42}
- body.language-matrix::before{opacity:.21}
- .language-hub .desk-label,.language-picker-head{text-shadow:0 1px 5px #10071f}
-}
-@media screen and (min-width:801px){
- body[data-page=language]::before{left:50%;background-position:49% 40%;mask-image:linear-gradient(to right,transparent,#000 38%);opacity:.79}
- [data-page=language] .workspace-main{width:56%}
-}
-[data-page=language] .language-picker-head,[data-page=language] .desk-label{display:flex;gap:12px;align-items:center;justify-content:flex-start;margin:0 0 13px;color:var(--tone);font:700 11px/1.5 var(--hs-font);letter-spacing:.1em}
-[data-page=language] .language-picker-head span:first-child,[data-page=language] .desk-label strong{color:#fff;font-size:19px;letter-spacing:0}
+/* Language uses the same full-width catalog as the other sections. */
+body.language-hub[data-area=language]{background:color-mix(in srgb,var(--paint) 5%,#0d0e18)}
 [data-page=language] .language-option[aria-pressed=true] .language-symbol{background:var(--paint);color:var(--cover-ink)}
-[data-page=language] .space-grid--submenu .space-card{grid-column:1/-1}
-[data-page=language] .hs-planned{padding:0;color:#d9cada}
-[data-page=language] .workspace-footer{color:#eee0f1}
-@media(max-width:800px){
- [data-page=language] .workspace-main .space-cover{margin-bottom:clamp(65px,12vh,135px)}
- body[data-page=language]::before{background-position:center 36%;opacity:.60}
- [data-page=language] .language-picker-head,[data-page=language] .desk-label{background:#180e24dc;padding:6px 12px;border-radius:10px;width:fit-content}
- [data-page=language] .workspace-main .hs-planned{display:inline-block;background:#180e24dc;padding:5px 10px;border-radius:8px}
-}
+[data-page=language] .hs-planned{padding:0}
 /* Keep the rose visible between the cover, lookup and guides. */
 body[data-page=blender] :is(.hub,.hs-header){width:min(1270px,100%);padding-inline:clamp(18px,4vw,48px)}
 [data-page=blender] .studio-intro{padding:24px 0 0;align-items:stretch;gap:16px;border:0}
 [data-page=blender] .studio-intro .space-cover{margin:0;padding:22px 32% 22px 26px}
-[data-page=blender] .space-cover .cover-art,[data-page=language] .space-cover .cover-art{width:29%;right:2%}
+[data-page=blender] .space-cover .cover-art{width:29%;right:2%}
 [data-page=blender] .studio-intro a{white-space:nowrap}
 [data-page=blender] .quick-find{background:#142445ee;border-color:#354f81;display:flex;flex-direction:column;justify-content:center;min-width:0}
 [data-page=blender] .quick-find button{background:var(--paint);color:var(--cover-ink);font-weight:bold}
