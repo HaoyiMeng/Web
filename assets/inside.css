@@ -1,0 +1,177 @@
+/* Interior pages share typography and navigation. Chart colours stay local. */
+@media screen {
+body[data-area=music]{--tone:#8edbc4;--paint:#66c7a8}
+body[data-area=physics]{--tone:#81d8d0;--paint:#65c7dd}
+body[data-area=library]{--tone:#ffb17a}
+body[data-area=blender]{--tone:#afcfff}
+body[data-area]:not([data-area=blender]){background:#0e141c}
+body[data-area]{--section-ink:var(--tone)}
+body[data-area] .hs-header nav a:is([aria-current],:hover){
+  background:transparent;color:var(--section-ink);text-decoration:underline;
+  text-underline-offset:7px;text-decoration-thickness:2px
+}
+body[data-page] main :is(.page-intro,.workspace-intro,.g-hero,.intro,.hero,.lab-heading,
+  .band-intro,.song-top,.formula-intro,.numbers-intro) h1{
+  font-size:clamp(26px,2.6vw,36px);line-height:1.32;letter-spacing:-.02em;
+  font-weight:700;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere
+}
+body[data-page] .workspace-intro,.page-main .page-intro{padding:16px 0 20px}
+.page-main .page-intro .breadcrumbs{margin-bottom:10px}
+[data-page] .workspace-intro .workspace-back{margin:0 0 4px;line-height:1.8}
+.workspace-intro .workspace-kicker,.g-hero .eyebrow,.g-hero-note .g-eyebrow,
+.numbers-page :is(.numbers-kicker,.formula-kicker){display:none}
+[data-page] main :is(.intro,.lab-heading,.g-hero,.hero) :is(.g-lead,.lead,.subtitle){
+  font-size:15px;line-height:1.8;margin:8px 0 0;max-width:48em
+}
+
+/* Practice and experiments */
+body[data-page] .page-main :is(.lab-surface,.metro-shell),
+body[data-page] .ear-layout .ear-panel,
+body[data-area=physics] :is(.control-panel,.mapping-equation,.panel,.plane,.graph-panel){
+  border-radius:10px;box-shadow:none
+}
+.page-main .metro-shell{padding:clamp(14px,1.6vw,22px)}
+.metro-shell .metro-top{justify-content:flex-end}
+.metro-shell .metro-indicator{border:0;padding:0;line-height:1.5}
+.metro-shell .metro-main{margin-top:10px;gap:clamp(16px,2vw,26px)}
+[data-area=music] .metro-main .metro-center{
+  min-height:0;padding:clamp(14px,2vw,24px);justify-content:center;
+  background:#13262b;border-color:#2d4d4d;border-radius:8px
+}
+[data-area=music] .metro-value small{color:var(--tone)}
+[data-area=music] .ear-panel .ear-listen{padding-block:18px}
+[data-area=music] .ear-layout .ear-panel{padding:clamp(16px,2vw,24px)}
+[data-area=music] .rhythm-lab{padding:clamp(14px,1.7vw,22px)}
+[data-area=music] :is(.band-intro,.song-top){padding-block:16px;margin-block:0}
+[data-area=music] :is(.song-top,.band-intro) nav a,
+.notes-page .hero .meta a{border:0;border-radius:0;background:transparent;
+  color:var(--tone);padding:6px 0;text-decoration:underline;
+  text-underline-offset:5px;text-decoration-color:var(--hs-edge)}
+[data-area=music] :is(.song-top,.band-intro) nav,.notes-page .hero .meta{gap:6px 18px;flex-wrap:wrap}
+[data-area=music] :is(.song-top,.band-intro) nav a:hover,.notes-page .hero .meta a:hover{text-decoration-color:currentColor}
+body[data-area=physics] main>:is(.intro,.lab-heading):first-child{padding-block:0 18px;margin-block:0}
+[data-area=physics] main :is(.lab-heading,.intro) .eyebrow{
+  font-size:11px;letter-spacing:.08em;margin:0 0 4px
+}
+[data-area=physics] main :is(.lab-heading,.intro) h1 em{color:var(--tone);font-style:normal}
+
+/* Keep the question beside the title and leave full frames for equations. */
+.g-page .g-hero{gap:clamp(16px,3vw,42px);padding:0 0 20px}
+.g-page .g-hero h1 em{font-size:.7em;margin-top:4px;line-height:1.4}
+.g-page .g-hero .g-hero-note{
+  border:0;border-left:2px solid var(--tone);border-radius:0;background:transparent;
+  padding:0 0 0 18px;box-shadow:none;min-width:0
+}
+.g-page .g-hero-note strong{font-size:17px}
+.g-page .g-hero-note p{margin:6px 0 0;line-height:1.7}
+.g-page .g-main-grid{margin-top:22px;gap:clamp(18px,3vw,40px)}
+.g-page .g-toc,.notes-page .toc{
+  min-width:0;border:0;border-radius:0;background:transparent;padding:0;
+  box-shadow:none
+}
+.g-page .g-toc strong,.notes-page .toc strong{color:var(--tone);letter-spacing:.06em}
+.g-page .g-toc a,.notes-page .toc a{padding:8px 10px;border-radius:0;border-left:2px solid var(--hs-edge)}
+.g-page .g-toc a:is(:hover,[aria-current]),.notes-page .toc a:is(:hover,[aria-current]){
+  color:var(--tone);background:transparent;border-color:currentColor
+}
+.g-page .g-section{margin-bottom:28px;padding-bottom:24px}
+.g-page .g-section>p{line-height:1.88;max-width:50em}
+.numbers-page :is(.formula-intro,.numbers-intro){padding-block:10px 18px;min-height:0}
+.numbers-page :is(.formula-visual,.numbers-visual) svg{max-height:106px}
+.numbers-page :is(.formula-card,.number-card){border-radius:10px;box-shadow:none}
+.numbers-page .hs-notation{border-top:0;padding-block:6px 12px}
+.notes-page .hero{padding-block:16px 22px;gap:clamp(16px,2.8vw,36px)}
+.notes-page .reading-layout{padding-top:22px}
+.notes-page .chapter{margin-bottom:28px;padding-bottom:24px}
+[data-page=blender-dictionary] .lookup .intro{margin-bottom:14px}
+[data-page=blender-dictionary] .lookup .search{border-radius:8px}
+
+/* Paper indexes and vocabulary */
+body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix])[data-area]{
+  color-scheme:light;--text:#162736;--ink:#162736;--hs-text:#162736;
+  --hs-edge:#dae0e4;--hs-soft:#50606d;--tone:#9b3917;
+  background:white;color:var(--hs-text)
+}
+body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix]){
+  & .hs-logo path{stroke:white}
+  & .hs-header .hs-logo,& main :is(h1,h2,h3),& .workspace-footer a:hover{color:var(--hs-text)}
+  & .hs-header nav a,& .workspace-footer,& .breadcrumbs,& .breadcrumbs a{color:#415160}
+  & .hs-header button.hs-trigger{color:var(--hs-text);background:white;border-color:#cdd5da}
+  & .hs-header nav a:is(:hover,[aria-current]){color:var(--section-ink)}
+  & dialog.hs-finder{color-scheme:dark;--hs-text:#edf1f8;--tone:#ffba86;--hs-edge:#2a3545}
+}
+[data-page=reading-paths] .hs-routes{gap:28px 40px}
+[data-page=reading-paths] .hs-route{
+  padding:18px 0 0;border:0;border-top:1px solid var(--hs-edge);
+  border-radius:0;background:none;min-width:0
+}
+[data-page=reading-paths] .hs-route:target{border-color:var(--tone)}
+[data-page=reading-paths] .hs-route h2{margin:6px 0}
+[data-page=reading-paths] .hs-route p{color:var(--hs-soft);margin-bottom:10px}
+[data-page=reading-paths] .hs-route li a{color:var(--hs-text);border-color:var(--hs-edge)}
+[data-page=reading-paths] .hs-route li a:hover{color:var(--tone)}
+body.study-notes-page .topic-group[aria-labelledby]{--tone:#9b3917}
+.study-notes-page .notes-guide{display:none}
+.study-notes-page .hs-jumps{gap:8px 24px;margin:12px 0 0}
+.study-notes-page .hs-jumps a,.study-notes-page .topic-map a{
+  color:var(--tone);background:none;border:0;padding:6px 0;
+  text-decoration:underline;text-underline-offset:5px
+}
+.study-notes-page .topic-map{background:#fff5ee;border:0;border-radius:8px;padding:18px 22px;margin-bottom:26px}
+.study-notes-page .topic-group-head h2{font-size:23px}
+.study-notes-page .topic-branch{border-color:#f1d4c2}
+.study-notes-page .topic-group .topic-grid{gap:6px 28px}
+.study-notes-page .topic-grid .topic-card{
+  border:0;border-top:1px solid var(--hs-edge);border-radius:0;gap:6px;
+  padding:16px 0;background:none;color:var(--hs-text)
+}
+.study-notes-page .topic-card small{padding-top:2px;border:0}
+.study-notes-page main :is(.topic-card p,.topic-card small,.topic-map p,.topic-group-head p,.topic-branch p){color:var(--hs-soft)}
+.study-notes-page main :is(.topic-kicker,.topic-card:hover h3){color:var(--tone)}
+.study-notes-page main a:focus-visible{outline:2px solid var(--tone)}
+
+body.language-matrix[data-page=language-matrix][data-area]{--tone:#a01450;--language-accent:var(--tone)}
+body.language-matrix .workspace-main{max-width:980px;margin-inline:auto}
+.language-matrix .hs-header nav{margin-block:0}
+.language-matrix #japanese section{margin:0 0 24px}
+.language-matrix #japanese #explorer{border:0;border-top:1px solid var(--hs-edge);
+  border-radius:0;background:none;padding:18px 0 0}
+.language-matrix #japanese #explorer h2{font-size:19px}
+.language-matrix #japanese :is(p,small,th),.language-matrix #detail p{color:var(--hs-soft)}
+.language-matrix #japanese :is(.choice-grid button,td:not(.empty),#crumbs button),
+.language-matrix #detail button{
+  color:var(--hs-text);background:#fff6f5;border:1px solid #efd6d9;border-radius:7px;box-shadow:none
+}
+.language-matrix #japanese .choice-grid button{height:clamp(72px,9vw,92px)}
+.language-matrix #japanese :is(.choice-grid strong,#crumbs span[aria-current],.word span:first-child),
+.language-matrix #detail h3{color:var(--tone)}
+.language-matrix #japanese :is(.choice-grid button:disabled,td:not(:has(button)):not(.empty)){
+  background:#f6f7f8;border-color:#e4e6e9;opacity:.72
+}
+.language-matrix #japanese :is(.choice-grid button:not(:disabled):hover,#crumbs button:hover,td .word:hover),
+.language-matrix #detail button:hover{background:#fae1d9;border-color:var(--tone)}
+.language-matrix #japanese .method{
+  color:var(--hs-text);background:none;border:0;border-radius:0;
+  border-top:1px solid var(--hs-edge);margin:0;padding:14px 0;font-size:15px
+}
+.language-matrix #detail{color:var(--hs-text);background:white;border-color:var(--hs-edge)}
+.language-matrix #detail button{padding:9px 14px}
+@media(max-width:760px){
+  body[data-page] main :is(.hero,.intro,.g-hero,.page-intro,.workspace-intro) h1{font-size:26px}
+  .g-page .g-hero,.notes-page .hero{grid-template-columns:minmax(0,1fr);gap:14px}
+  .g-page .g-hero .g-hero-note{padding-left:12px}
+  .g-page .g-main-grid,.notes-page .reading-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .g-page .g-toc,.notes-page .toc{
+    position:static;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:14px;
+    max-width:100%;padding-block:3px 8px;scrollbar-width:thin
+  }
+  .g-page .g-toc strong,.notes-page .toc strong{display:none}
+  .g-page .g-toc a,.notes-page .toc a{
+    flex:none;white-space:nowrap;min-height:38px;border:0;
+    border-bottom:1px solid var(--hs-edge);padding:7px 2px
+  }
+  .g-page .g-section>p{font-size:15px}
+  .study-notes-page .topic-map{padding:14px}
+  .language-matrix #japanese .choice-grid{gap:6px}
+}
+}

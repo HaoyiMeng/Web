@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./assets/studio.css?v=3">
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
+<link rel="stylesheet" href="./assets/inside.css?v=1">
 </head>
 <body data-area="music" data-page="metronome">
 <div class="site-shell">
@@ -28,13 +29,13 @@
 </header>
   <main class="page-main" id="main-content">
     <section class="page-intro section" aria-labelledby="page-title">
-      <nav class="breadcrumbs" aria-label="页面位置"><a href="./index.html">首页</a><span aria-hidden="true">/</span><a href="./music.html">Music Lab</a><span aria-hidden="true">/</span><span aria-current="page">在线节拍器 · Metronome</span></nav>
+      <nav class="breadcrumbs" aria-label="页面位置"><a href="./index.html">首页</a><span aria-hidden="true">/</span><a href="./music.html">Music Lab</a><span aria-hidden="true">/</span><span aria-current="page">Metronome</span></nav>
       <div class="overline">MUSIC LAB / PRACTICE TOOL</div>
       <h1 id="page-title">在线节拍器</h1>
-      <p>练节奏时，不需要切换 App。调节速度、拍号与细分，或跟着歌曲轻点 Tap Tempo。</p>
+      <p>调节速度、拍号和细分，或跟着音乐轻点 Tap Tempo 测速。</p>
     </section>
     <section class="metro-shell" aria-label="交互式节拍器">
-      <div class="metro-top"><span class="overline">RHYTHM ENGINE / WEB AUDIO</span><span class="metro-indicator" id="metro-state" role="status">READY</span></div>
+      <div class="metro-top"><span class="metro-indicator" id="metro-state" role="status">READY</span></div>
       <div class="metro-main">
         <div class="metro-center">
           <div class="metro-bpm"><button type="button" id="metro-minus" class="metro-nudge" aria-label="节拍速度减一">−</button><div class="metro-value"><output id="metro-bpm" for="metro-speed">100</output><small>BPM</small></div><button type="button" id="metro-plus" class="metro-nudge" aria-label="节拍速度加一">+</button></div>

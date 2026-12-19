@@ -1,18 +1,18 @@
 /* The same inks are used for each section's tile, masthead and shortcuts. */
 [data-area=music],[data-category=music]{
-  --paper:#153d45; --print:#fff6dc; --ribbon:#259c71; --trim:#e3c79f; --mark:#12634e;
+  --paper:#153d45; --print:#fff6dc; --mark:#12634e;
 }
 [data-area=physics],[data-category=physics]{
-  --paper:#81d8d0; --print:#102f40; --ribbon:#feffef; --trim:#006a80; --mark:#005c71;
+  --paper:#81d8d0; --print:#102f40; --mark:#005c71;
 }
 [data-area=library],[data-category=library]{
-  --paper:#ea642d; --print:#261814; --ribbon:#f1daa4; --trim:#167c66; --mark:#973511;
+  --paper:#ea642d; --print:#261814; --mark:#973511;
 }
 [data-area=language],[data-category=language]{
-  --paper:#fae1d9; --print:#003d50; --ribbon:#ef0056; --trim:#006a80; --mark:#aa114d;
+  --paper:#fae1d9; --print:#003d50; --mark:#aa114d;
 }
 [data-area=blender],[data-category=blender]{
-  --paper:#003153; --print:#fff4d9; --ribbon:#951f1c; --trim:#e3c79f; --mark:#003153;
+  --paper:#003153; --print:#fff4d9; --mark:#003153;
 }
 body[data-hub].workspace-page{
   color-scheme:light; --ink-dark:#162736; --faint:#dce1e4;
@@ -23,7 +23,8 @@ body[data-hub].workspace-page .hs-logo svg{color:var(--mark,#003153)}
 body[data-hub].workspace-page .hs-logo path{stroke:#fff}
 [data-hub].workspace-page .hs-header nav a{color:#39495a}
 [data-hub].workspace-page .hs-header nav a:is(:hover,[aria-current]){
-  color:var(--print); background:var(--paper)
+  color:var(--mark,#003153); background:transparent;
+  text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px
 }
 [data-hub].workspace-page .hs-header button.hs-trigger{
   background:white; color:var(--ink-dark); border-color:#cdd5da
@@ -51,14 +52,13 @@ body[data-page=index] .quick-row strong{color:var(--ink-dark)}
 body[data-page=index] .quick-row small{color:#485866}
 .workspace-page[data-hub] dialog.hs-finder{color-scheme:dark;--hs-edge:#2a3545}
 
-/* Keep the colour samples local to the section label. */
+/* A single rule under the section name. */
 .hs-spaces .hs-space[data-area],body[data-hub] .space-cover{
   color:var(--print); background:var(--paper)
 }
 .hs-spaces .hs-space:is(:hover,:focus-visible){box-shadow:0 6px 12px #16345317}
 .hs-number::after,.space-cover .workspace-kicker::after{
-  content:""; display:inline-block; width:45px; height:6px; border-radius:1px;
-  background:linear-gradient(to right,var(--ribbon) 0 64%,var(--trim) 64% 100%);
+  content:""; display:inline-block; width:36px; height:2px; background:currentColor; opacity:.72;
 }
 .hs-number::after{display:block;margin-top:10px}
 .space-cover .workspace-kicker::after{margin-left:12px;vertical-align:middle}
@@ -66,7 +66,7 @@ body[data-page=index] .quick-row small{color:#485866}
   .hs-space:not([data-area=library]) .hs-number::after{display:none}
   .space-cover .workspace-kicker::after{display:none}
 }
-body[data-page=blender] .hs-header nav a[aria-current]{background:#e3c79f;color:#003153}
+body[data-page=blender] .hs-header nav a[aria-current]{background:transparent;color:#b8d5ff;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;color:#003153}
 
 /* Keep the tool panels lighter than the covers, with the same section colours. */
@@ -77,7 +77,7 @@ body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;colo
 [data-hub].workspace-page .space-grid--submenu .space-card .tile-arrow,
 [data-hub].workspace-page .hs-related strong{color:var(--mark)}
 body[data-hub].workspace-page .space-grid--submenu .space-card{
-  --tile-accent:var(--mark);
+  --tile-accent:var(--mark); min-height:138px; border-radius:10px;
   background:color-mix(in srgb,var(--paper) 7%,white);
   border:1px solid color-mix(in srgb,var(--mark) 17%,white);
   box-shadow:none
@@ -105,3 +105,11 @@ body[data-page=language] .language-option[aria-pressed=true] .language-symbol{
 body[data-page=language] .language-option[aria-pressed=true] .language-state{color:var(--mark)}
 body[data-page=language] .language-option .language-copy small,
 body[data-page=language] .language-option:disabled .language-state{color:#59626d}
+
+/* The description already lists the tools on each link. */
+body[data-hub] .space-grid--submenu .tile-tags{display:none}
+body[data-hub] .space-grid--submenu .tile-main{align-self:center}
+body[data-hub] .space-grid--submenu .tile-top{align-self:center}
+@media(max-width:700px){
+  body[data-hub].workspace-page .space-grid--submenu .space-card{min-height:0}
+}
