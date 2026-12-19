@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none" stroke="#13152b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none" stroke="#003153" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 <g transform="rotate(-10 100 77)">
 <g stroke-width="2"><path d="M9 49Q41 13 111 42T187 59M10 60Q40 24 106 52T189 69M9 100Q28 114 100 99T188 89M9 111Q35 123 98 110T188 99"/><path d="m148 51 9 6-10 2m4 47 10-5-11-3"/></g>
-<path d="M19 85Q25 51 81 62L181 82Q120 78 59 94Q15 104 19 85Z" fill="#13152b"/>
+<path d="M19 85Q25 51 81 62L181 82Q120 78 59 94Q15 104 19 85Z" fill="#003153"/>
 <path d="M19 80Q24 47 81 57Q115 64 181 82Q115 74 56 88Q15 99 19 80Z" fill="#fffbec"/>
 <path d="M23 81H180" stroke-dasharray="6 6" stroke-width="1.6"/>
 <path d="M64 76 85 12m-13 9 13-9 5 15" stroke-width="4"/>
-</g><circle cx="58" cy="81" r="5" fill="#48bbff"/><path d="M161 13v20m-10-10h20m-17-7 14 14m-14 0 14-14"/>
+</g><circle cx="58" cy="81" r="5" fill="#e9582c"/><path d="M161 13v20m-10-10h20m-17-7 14 14m-14 0 14-14"/>
 </svg>
