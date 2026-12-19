@@ -51,59 +51,23 @@ body[data-page=index] .quick-row strong{color:var(--ink-dark)}
 body[data-page=index] .quick-row small{color:#485866}
 .workspace-page[data-hub] dialog.hs-finder{color-scheme:dark;--hs-edge:#2a3545}
 
-/* Two woven strips. Keep labels in the open part of the design. */
+/* Keep the colour samples local to the section label. */
 .hs-spaces .hs-space[data-area],body[data-hub] .space-cover{
-  --cross-x:74%; --cross-y:38%; --band:clamp(23px,9%,42px);
-  color:var(--print); background:var(--paper); isolation:isolate
+  color:var(--print); background:var(--paper)
 }
 .hs-spaces .hs-space:is(:hover,:focus-visible){box-shadow:0 6px 12px #16345317}
-:is(.hs-space,.space-cover)::before,:is(.hs-space,.space-cover)::after{
-  content:""; position:absolute; pointer-events:none; z-index:-1; background:var(--ribbon)
+.hs-number::after,.space-cover .workspace-kicker::after{
+  content:""; display:inline-block; width:45px; height:6px; border-radius:1px;
+  background:linear-gradient(to right,var(--ribbon) 0 64%,var(--trim) 64% 100%);
 }
-:is(.hs-space,.space-cover)::before{
-  inset-inline:0; height:10%; top:var(--cross-y);
-  transform:translateY(-50%); box-shadow:0 4px var(--paper),0 7px var(--trim)
+.hs-number::after{display:block;margin-top:10px}
+.space-cover .workspace-kicker::after{margin-left:12px;vertical-align:middle}
+@media(max-width:600px){
+  .hs-space:not([data-area=library]) .hs-number::after{display:none}
+  .space-cover .workspace-kicker::after{display:none}
 }
-:is(.hs-space,.space-cover)::after{
-  inset-block:0; width:var(--band); left:var(--cross-x); transform:translateX(-50%);
-  box-shadow:4px 0 var(--paper),8px 0 var(--trim)
-}
-.hs-space[data-area=physics]::before{height:6%;box-shadow:0 4px var(--paper),0 7px var(--ribbon)}
-.hs-space[data-area=physics]::after{box-shadow:4px 0 var(--paper),8px 0 var(--trim)}
-.hs-spaces .hs-space[data-area=library]{--cross-x:72%;--cross-y:41%;--band:12%}
-.hs-space[data-area=library]::before{height:9%}
-.hs-space[data-area=language]::before{height:8%}
-.hs-space[data-area=language]::after{width:7%}
-.hs-space[data-area=blender]::before{background:var(--trim);height:6%;box-shadow:0 4px var(--paper),0 7px var(--trim)}
-.hs-space[data-area=blender]::after{box-shadow:inset 3px 0 var(--trim),inset -3px 0 var(--trim)}
-body[data-hub] .space-cover{--cross-x:84%;--cross-y:50%;--band:clamp(32px,6%,66px)}
-body[data-hub] .space-cover::before{
-  left:70%;height:14%;
-  clip-path:polygon(0 0,100% 0,100% calc(100% + 7px),0 calc(100% + 7px),10px calc(50% + 3px))
-}
-body[data-page=blender] .space-cover{--cross-x:83%}
 body[data-page=blender] .hs-header nav a[aria-current]{background:#e3c79f;color:#003153}
 body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;color:#003153}
-@media(min-width:861px) and (max-width:1050px){
-  .hs-spaces .hs-space[data-area=library]{--cross-x:78%;--band:9%}
-  .hs-space[data-area=library] .hs-arrow{right:12px}
-}
-@media(max-width:860px){
-  .hs-spaces .hs-space[data-area=library]{--cross-x:76%;--cross-y:48%;--band:9%}
-  .hs-space[data-area=library]::before{left:54%;height:12%}
-}
-@media(max-width:700px){
-  body[data-hub] .space-cover{--cross-x:82%;--band:8%}
-  body[data-hub] .space-cover::before{left:68%}
-}
-@media(max-width:600px){
-  .hs-spaces .hs-space[data-area]:not([data-area=library]){--cross-y:72px}
-  .hs-spaces .hs-space[data-area]:not([data-area=library])::after{
-    content:none
-  }
-  .hs-spaces .hs-space[data-area=library]{--cross-x:78%}
-  .hs-space[data-area=library]::before{left:58%}
-}
 
 /* Keep the tool panels lighter than the covers, with the same section colours. */
 [data-hub].workspace-page .hs-group h2,
