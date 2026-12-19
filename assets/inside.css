@@ -90,24 +90,18 @@ body[data-area=physics] main>:is(.intro,.lab-heading):first-child{padding-block:
 [data-page=blender-dictionary] .lookup .intro{margin-bottom:14px}
 [data-page=blender-dictionary] .lookup .search{border-radius:8px}
 
-/* Paper indexes and vocabulary */
+/* Indexes and vocabulary use the same dark surface and light ink as the tools. */
 body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix])[data-area]{
-  color-scheme:light;--text:#162736;--ink:#162736;--hs-text:#162736;
-  --hs-edge:#dae0e4;--hs-soft:#50606d;--tone:#9b3917;
-  background:white;color:var(--hs-text)
+  color-scheme:dark;--text:var(--hs-text);--ink:var(--hs-text);
+  background:#0e141c;color:var(--hs-text)
 }
-body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix]){
-  & .hs-logo path{stroke:white}
-  & .hs-header .hs-logo,&[data-area] main :is(h1,h2,h3),& .workspace-footer a:hover{color:var(--hs-text)}
-  & .hs-header nav a,& .workspace-footer,& .breadcrumbs,& .breadcrumbs a{color:#415160}
-  & .hs-header button.hs-trigger{color:var(--hs-text);background:white;border-color:#cdd5da}
-  & .hs-header nav a:is(:hover,[aria-current]){color:var(--section-ink)}
-  & dialog.hs-finder{color-scheme:dark;--hs-text:#edf1f8;--tone:#ffba86;--hs-edge:#2a3545}
+body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix])[data-area] main :is(h1,h2,h3){
+  color:var(--hs-text)
 }
-[data-page=reading-paths] .hs-route[data-area=physics]{--tone:#006379}
-[data-page=reading-paths] .hs-route[data-area=music]{--tone:#12634e}
+[data-page=reading-paths] .hs-route[data-area=physics]{--tone:#92ccff}
+[data-page=reading-paths] .hs-route[data-area=music]{--tone:#8edbc4}
 [data-page=reading-paths] .hs-route[data-area=blender],
-.study-notes-page .hs-jumps a[data-area=blender]{--tone:#003d67}
+.study-notes-page .hs-jumps a[data-area=blender]{--tone:#afcfff}
 [data-page=reading-paths] .hs-routes{gap:28px 40px}
 [data-page=reading-paths] .hs-route{
   padding:18px 0 0;border:0;border-top:1px solid var(--hs-edge);
@@ -118,16 +112,16 @@ body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-ma
 [data-page=reading-paths] .hs-route p{color:var(--hs-soft);margin-bottom:10px}
 [data-page=reading-paths] .hs-route li a{color:var(--hs-text);border-color:var(--hs-edge)}
 [data-page=reading-paths] .hs-route li a:hover{color:var(--tone)}
-body.study-notes-page .topic-group[aria-labelledby]{--tone:#9b3917}
+body.study-notes-page .topic-group[aria-labelledby]{--tone:#ffb17a}
 .study-notes-page .notes-guide{display:none}
 .study-notes-page .hs-jumps{gap:8px 24px;margin:12px 0 0}
 .study-notes-page .hs-jumps a,.study-notes-page .topic-map a{
   color:var(--tone);background:none;border:0;padding:6px 0;
   text-decoration:underline;text-underline-offset:5px
 }
-.study-notes-page .topic-map{background:#fff5ee;border:0;border-radius:8px;padding:18px 22px;margin-bottom:26px}
+.study-notes-page .topic-map{background:#33251f;border:0;border-radius:8px;padding:18px 22px;margin-bottom:26px}
 .study-notes-page .topic-group-head h2{font-size:23px}
-.study-notes-page .topic-branch{border-color:#f1d4c2}
+.study-notes-page .topic-branch{border-color:#744933}
 .study-notes-page .topic-group .topic-grid{gap:6px 28px}
 .study-notes-page .topic-grid .topic-card{
   border:0;border-top:1px solid var(--hs-edge);border-radius:0;gap:6px;
@@ -138,7 +132,7 @@ body.study-notes-page .topic-group[aria-labelledby]{--tone:#9b3917}
 .study-notes-page main :is(.topic-kicker,.topic-card:hover h3){color:var(--tone)}
 .study-notes-page main a:focus-visible{outline:2px solid var(--tone)}
 
-body.language-matrix[data-page=language-matrix][data-area]{--tone:#a01450;--language-accent:var(--tone)}
+body.language-matrix[data-page=language-matrix][data-area]{--tone:#ffadcb;--language-accent:var(--tone)}
 body.language-matrix .workspace-main{max-width:980px;margin-inline:auto}
 .language-matrix .hs-header nav{margin-block:0}
 body[data-page=language-matrix] .workspace-intro h1 em{color:var(--tone)}
@@ -150,21 +144,21 @@ body[data-page=language-matrix] .workspace-intro h1 em{color:var(--tone)}
 .language-matrix #japanese :is(p,small,th),.language-matrix #detail p{color:var(--hs-soft)}
 .language-matrix #japanese :is(.choice-grid button,td:not(.empty),#crumbs button),
 .language-matrix #detail button{
-  color:var(--hs-text);background:#fff6f5;border:1px solid #efd6d9;border-radius:7px;box-shadow:none
+  color:var(--hs-text);background:#30232e;border:1px solid #624355;border-radius:7px;box-shadow:none
 }
 .language-matrix #japanese .choice-grid button{height:clamp(72px,9vw,92px)}
 .language-matrix #japanese :is(.choice-grid strong,#crumbs span[aria-current],.word span:first-child),
 .language-matrix #detail h3{color:var(--tone)}
 .language-matrix #japanese :is(.choice-grid button:disabled,td:not(:has(button)):not(.empty)){
-  background:#f6f7f8;border-color:#e4e6e9;opacity:.72
+  background:#181e29;border-color:#354052;opacity:.72
 }
 .language-matrix #japanese :is(.choice-grid button:not(:disabled):hover,#crumbs button:hover,td .word:hover),
-.language-matrix #detail button:hover{background:#fae1d9;border-color:var(--tone)}
+.language-matrix #detail button:hover{background:#503044;border-color:var(--tone)}
 .language-matrix #japanese .method{
   color:var(--hs-text);background:none;border:0;border-radius:0;
   border-top:1px solid var(--hs-edge);margin:0;padding:14px 0;font-size:15px
 }
-.language-matrix #detail{color:var(--hs-text);background:white;border-color:var(--hs-edge)}
+.language-matrix #detail{color:var(--hs-text);background:#1d1b26;border-color:var(--hs-edge)}
 .language-matrix #detail button{padding:9px 14px}
 @media(max-width:760px){
   body[data-page][data-area] main :is(.hero,.intro,.g-hero,.page-intro,.workspace-intro) h1{font-size:26px}

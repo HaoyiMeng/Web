@@ -1,62 +1,49 @@
-/* The same inks are used for each section's tile, masthead and shortcuts. */
-[data-area=music],[data-category=music]{
-  --paper:#153d45; --print:#fff6dc; --mark:#12634e;
-}
-[data-area=physics],[data-category=physics]{
-  --paper:#81d8d0; --print:#102f40; --mark:#005c71;
-}
-[data-area=library],[data-category=library]{
-  --paper:#ea642d; --print:#261814; --mark:#973511;
-}
-[data-area=language],[data-category=language]{
-  --paper:#fae1d9; --print:#003d50; --mark:#aa114d;
-}
-[data-area=blender],[data-category=blender]{
-  --paper:#003153; --print:#fff4d9; --mark:#003153;
-}
+/* Section colours on the same charcoal canvas as the practice pages. */
+[data-area=music],[data-category=music]{--paper:#15383d;--mark:#8edbc4}
+[data-area=physics],[data-category=physics]{--paper:#173452;--mark:#92ccff}
+[data-area=library],[data-category=library]{--paper:#482c20;--mark:#ffb17a}
+[data-area=language],[data-category=language]{--paper:#402535;--mark:#ffadcb}
+[data-area=blender],[data-category=blender]{--paper:#132c4a;--mark:#afcfff}
 body[data-hub].workspace-page{
-  color-scheme:light; --ink-dark:#162736; --faint:#dce1e4;
-  color:var(--ink-dark); background:white; --hs-edge:var(--faint);
+  color-scheme:dark; color:var(--hs-text); background:#0e141c;
 }
-body[data-hub].workspace-page .hs-header .hs-logo{color:var(--ink-dark)}
-body[data-hub].workspace-page .hs-logo svg{color:var(--mark,#003153)}
-body[data-hub].workspace-page .hs-logo path{stroke:#fff}
-[data-hub].workspace-page .hs-header nav a{color:#39495a}
+body[data-hub].workspace-page .hs-logo svg{color:var(--mark,#dce9f5)}
+body[data-hub].workspace-page .hs-logo path{stroke:#0e141c}
 [data-hub].workspace-page .hs-header nav a:is(:hover,[aria-current]){
-  color:var(--mark,#003153); background:transparent;
-  text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px
+  color:var(--mark);background:transparent;
+  text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px
 }
-[data-hub].workspace-page .hs-header button.hs-trigger{
-  background:white; color:var(--ink-dark); border-color:#cdd5da
-}
-[data-hub].workspace-page .hs-header button.hs-trigger:hover{border-color:var(--ink-dark)}
-[data-hub].workspace-page .workspace-footer,
-[data-hub].workspace-page .workspace-footer a:hover{color:#4d5c6a}
+[data-hub].workspace-page .hs-header button.hs-trigger:hover{border-color:var(--mark,#dce9f5)}
 [data-hub].workspace-page :is(.hs-header,main,.workspace-footer) :focus-visible{
-  outline:3px solid #006a80;outline-offset:3px
+  outline:3px solid var(--mark,#dce9f5);outline-offset:3px
 }
-body[data-page=index] .hs-home-intro h1{color:var(--ink-dark)}
-body[data-page=index] .hs-home-intro .workspace-kicker{color:#556777}
-body[data-page=index] .quick-head h2{color:var(--ink-dark)}
-body[data-page=index] .quick-head span{color:#5d6871}
-body[data-page=index] .quick-grid .quick-row{
-  color:var(--ink-dark); background:color-mix(in srgb,var(--paper) 6%,white);
-  border:1px solid color-mix(in srgb,var(--mark) 15%,white)
+body[data-page=index] .quick-grid .quick-row,
+body[data-hub].workspace-page .space-grid--submenu .space-card{
+  color:var(--hs-text);background:color-mix(in srgb,var(--paper) 22%,#131c28);
+  border:1px solid color-mix(in srgb,var(--mark) 15%,#182230);
+  box-shadow:none
 }
-body[data-page=index] .quick-grid .quick-row:hover{border-color:var(--mark)}
-body[data-page=index] .quick-grid .quick-row .quick-icon{
-  color:var(--print); background:var(--paper)
+body[data-page=index] .quick-grid .quick-row:is(:hover,:focus-visible),
+body[data-hub].workspace-page .space-grid--submenu .space-card:is(:hover,:focus-visible){
+  border-color:var(--mark);background:color-mix(in srgb,var(--paper) 54%,#131c28)
+}
+body[data-page=index] .quick-grid .quick-row .quick-icon,
+[data-hub].workspace-page .space-grid--submenu .tile-icon{
+  color:var(--mark);background:var(--paper)
 }
 body[data-page=index] .quick-row .quick-arrow{color:var(--mark)}
-body[data-page=index] .quick-row strong{color:var(--ink-dark)}
-body[data-page=index] .quick-row small{color:#485866}
-.workspace-page[data-hub] dialog.hs-finder{color-scheme:dark;--hs-edge:#2a3545}
+body[data-page=index] .quick-row strong{color:var(--hs-text)}
 
-/* A single rule under the section name. */
 .hs-spaces .hs-space[data-area],body[data-hub] .space-cover{
-  color:var(--print); background:var(--paper)
+  color:#f5f6fa;background:var(--paper);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mark) 18%,transparent)
 }
-.hs-spaces .hs-space:is(:hover,:focus-visible){box-shadow:0 6px 12px #16345317}
+.hs-spaces .hs-space :is(.hs-number,.hs-arrow),
+body[data-hub] .space-cover .workspace-kicker{color:var(--mark)}
+.hs-spaces .hs-space .hs-desc,body[data-hub] main .space-cover p{color:#d5dce7}
+.hs-spaces .hs-space:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--mark)}
+/* Reverse the navy linework on the wing without changing the drawing. */
+[data-area=physics] :is(.hs-art,.cover-art){filter:invert(1) hue-rotate(180deg)}
 .hs-number::after,.space-cover .workspace-kicker::after{
   content:""; display:inline-block; width:36px; height:2px; background:currentColor; opacity:.72;
 }
@@ -69,42 +56,32 @@ body[data-page=index] .quick-row small{color:#485866}
 body[data-page=blender] .hs-header nav a[aria-current]{background:transparent;color:#b8d5ff;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 body[data-page=blender] .studio-intro .quick-find button{background:#e3c79f;color:#003153}
 
-/* Keep the tool panels lighter than the covers, with the same section colours. */
+
 [data-hub].workspace-page .hs-group h2,
-[data-hub].workspace-page .space-grid--submenu .space-card .space-title{color:var(--ink-dark)}
+[data-hub].workspace-page .space-grid--submenu .space-card .space-title{color:var(--hs-text)}
 [data-hub].workspace-page .hs-group h2 small,
 [data-hub].workspace-page .space-card .tile-overline,
 [data-hub].workspace-page .space-grid--submenu .space-card .tile-arrow,
-[data-hub].workspace-page .hs-related strong{color:var(--mark)}
+[data-hub].workspace-page .hs-related strong,
+[data-hub].workspace-page .desk-subnote strong{color:var(--mark)}
 body[data-hub].workspace-page .space-grid--submenu .space-card{
-  --tile-accent:var(--mark); min-height:138px; border-radius:10px;
-  background:color-mix(in srgb,var(--paper) 7%,white);
-  border:1px solid color-mix(in srgb,var(--mark) 17%,white);
-  box-shadow:none
-}
-body[data-hub].workspace-page .space-grid--submenu .space-card:is(:hover,:focus-visible){
-  border-color:var(--mark);background:color-mix(in srgb,var(--paper) 13%,white)
-}
-[data-hub].workspace-page .space-grid--submenu .tile-icon{
-  color:var(--print);background:var(--paper)
+  --tile-accent:var(--mark);min-height:138px;border-radius:10px
 }
 [data-hub].workspace-page .space-grid--submenu .space-description,
-[data-hub].workspace-page .space-grid--submenu .tile-tags span,
-[data-hub].workspace-page :is(.hs-related,.desk-subnote,.hs-planned){color:#465865}
-[data-hub].workspace-page .desk-subnote strong{color:var(--mark)}
+[data-hub].workspace-page :is(.hs-related,.desk-subnote,.hs-planned){color:#b9c6d6}
 body[data-page=language] .language-options button.language-option{
-  background:#f7f7f6;color:#525c64;border:1px solid var(--faint);box-shadow:none
+  background:#161e29;color:#b9c6d6;border:1px solid var(--hs-edge);box-shadow:none
 }
 body[data-page=language] .language-options button.language-option[aria-pressed=true]{
-  background:#fff3ef;color:var(--print);border-color:#ce7393
+  background:#322230;color:var(--hs-text);border-color:#a35b7a
 }
-body[data-page=language] .language-option .language-symbol{background:#e8ebee;color:#526170}
+body[data-page=language] .language-option .language-symbol{background:#242e3c;color:#b9c6d6}
 body[data-page=language] .language-option[aria-pressed=true] .language-symbol{
-  background:#fae1d9;color:var(--mark)
+  background:#502d41;color:var(--mark)
 }
 body[data-page=language] .language-option[aria-pressed=true] .language-state{color:var(--mark)}
 body[data-page=language] .language-option .language-copy small,
-body[data-page=language] .language-option:disabled .language-state{color:#59626d}
+body[data-page=language] .language-option:disabled .language-state{color:#b6c1d0}
 
 /* The description already lists the tools on each link. */
 body[data-hub] .space-grid--submenu .tile-tags{display:none}
