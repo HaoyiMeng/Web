@@ -10,7 +10,7 @@ body[data-area] .hs-header nav a:is([aria-current],:hover){
   background:transparent;color:var(--section-ink);text-decoration:underline;
   text-underline-offset:7px;text-decoration-thickness:2px
 }
-body[data-page] main :is(.page-intro,.workspace-intro,.g-hero,.intro,.hero,.lab-heading,
+body[data-page][data-area] main :is(.page-intro,.workspace-intro,.g-hero,.intro,.hero,.lab-heading,
   .band-intro,.song-top,.formula-intro,.numbers-intro) h1{
   font-size:clamp(26px,2.6vw,36px);line-height:1.32;letter-spacing:-.02em;
   font-weight:700;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere
@@ -18,7 +18,7 @@ body[data-page] main :is(.page-intro,.workspace-intro,.g-hero,.intro,.hero,.lab-
 body[data-page] .workspace-intro,.page-main .page-intro{padding:16px 0 20px}
 .page-main .page-intro .breadcrumbs{margin-bottom:10px}
 [data-page] .workspace-intro .workspace-back{margin:0 0 4px;line-height:1.8}
-.workspace-intro .workspace-kicker,.g-hero .eyebrow,.g-hero-note .g-eyebrow,
+body[data-page] main .workspace-intro .workspace-kicker,.g-hero .eyebrow,.g-hero-note .g-eyebrow,
 .numbers-page :is(.numbers-kicker,.formula-kicker){display:none}
 [data-page] main :is(.intro,.lab-heading,.g-hero,.hero) :is(.g-lead,.lead,.subtitle){
   font-size:15px;line-height:1.8;margin:8px 0 0;max-width:48em
@@ -94,12 +94,16 @@ body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-ma
 }
 body:is([data-page=reading-paths],[data-page=study-notes],[data-page=language-matrix]){
   & .hs-logo path{stroke:white}
-  & .hs-header .hs-logo,& main :is(h1,h2,h3),& .workspace-footer a:hover{color:var(--hs-text)}
+  & .hs-header .hs-logo,&[data-area] main :is(h1,h2,h3),& .workspace-footer a:hover{color:var(--hs-text)}
   & .hs-header nav a,& .workspace-footer,& .breadcrumbs,& .breadcrumbs a{color:#415160}
   & .hs-header button.hs-trigger{color:var(--hs-text);background:white;border-color:#cdd5da}
   & .hs-header nav a:is(:hover,[aria-current]){color:var(--section-ink)}
   & dialog.hs-finder{color-scheme:dark;--hs-text:#edf1f8;--tone:#ffba86;--hs-edge:#2a3545}
 }
+[data-page=reading-paths] .hs-route[data-area=physics]{--tone:#006379}
+[data-page=reading-paths] .hs-route[data-area=music]{--tone:#12634e}
+[data-page=reading-paths] .hs-route[data-area=blender],
+.study-notes-page .hs-jumps a[data-area=blender]{--tone:#003d67}
 [data-page=reading-paths] .hs-routes{gap:28px 40px}
 [data-page=reading-paths] .hs-route{
   padding:18px 0 0;border:0;border-top:1px solid var(--hs-edge);
@@ -133,6 +137,8 @@ body.study-notes-page .topic-group[aria-labelledby]{--tone:#9b3917}
 body.language-matrix[data-page=language-matrix][data-area]{--tone:#a01450;--language-accent:var(--tone)}
 body.language-matrix .workspace-main{max-width:980px;margin-inline:auto}
 .language-matrix .hs-header nav{margin-block:0}
+body[data-page=language-matrix] .workspace-intro h1 em{color:var(--tone)}
+.language-matrix #japanese #crumbs span{color:var(--hs-soft)}
 .language-matrix #japanese section{margin:0 0 24px}
 .language-matrix #japanese #explorer{border:0;border-top:1px solid var(--hs-edge);
   border-radius:0;background:none;padding:18px 0 0}
@@ -157,7 +163,7 @@ body.language-matrix .workspace-main{max-width:980px;margin-inline:auto}
 .language-matrix #detail{color:var(--hs-text);background:white;border-color:var(--hs-edge)}
 .language-matrix #detail button{padding:9px 14px}
 @media(max-width:760px){
-  body[data-page] main :is(.hero,.intro,.g-hero,.page-intro,.workspace-intro) h1{font-size:26px}
+  body[data-page][data-area] main :is(.hero,.intro,.g-hero,.page-intro,.workspace-intro) h1{font-size:26px}
   .g-page .g-hero,.notes-page .hero{grid-template-columns:minmax(0,1fr);gap:14px}
   .g-page .g-hero .g-hero-note{padding-left:12px}
   .g-page .g-main-grid,.notes-page .reading-layout{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -173,5 +179,6 @@ body.language-matrix .workspace-main{max-width:980px;margin-inline:auto}
   .g-page .g-section>p{font-size:15px}
   .study-notes-page .topic-map{padding:14px}
   .language-matrix #japanese .choice-grid{gap:6px}
+  .language-matrix #japanese .choice-grid button small{font-size:11px;text-wrap:balance;line-height:1.35}
 }
 }
