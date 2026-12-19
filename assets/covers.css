@@ -35,7 +35,8 @@ body[data-page=index] .quick-row .quick-arrow{color:var(--mark)}
 body[data-page=index] .quick-row strong{color:var(--hs-text)}
 
 .hs-spaces .hs-space[data-area],body[data-hub] .space-cover{
-  color:#f5f6fa;background:var(--paper);
+  color:#f5f6fa;background:#1b222d;
+  background:color-mix(in srgb,var(--paper) 25%,#1b222d);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mark) 18%,transparent)
 }
 .hs-spaces .hs-space :is(.hs-number,.hs-arrow),
