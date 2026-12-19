@@ -74,6 +74,10 @@ body[data-area=physics] main>:is(.intro,.lab-heading):first-child{padding-block:
 .g-page .g-toc a:is(:hover,[aria-current]),.notes-page .toc a:is(:hover,[aria-current]){
   color:var(--tone);background:transparent;border-color:currentColor
 }
+.g-page .g-section h2,.notes-page .chapter h2{
+  font-size:clamp(21px,2vw,27px);line-height:1.45;margin:6px 0 14px;letter-spacing:-.012em
+}
+.g-page .g-section-head .g-eyebrow{font-size:11px;line-height:1.6;letter-spacing:.09em;margin:0 0 6px}
 .g-page .g-section{margin-bottom:28px;padding-bottom:24px}
 .g-page .g-section>p{line-height:1.88;max-width:50em}
 .numbers-page :is(.formula-intro,.numbers-intro){padding-block:10px 18px;min-height:0}
