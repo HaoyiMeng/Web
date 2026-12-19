@@ -12,9 +12,9 @@
 .ink-page .chapter .eyebrow{color:var(--accent)}
 .equation{display:block;font:1.62rem/1.6 Cambria,Georgia,serif;color:var(--gold);margin-top:10px}
 .ink-page .callout p{margin:5px 0 0}
-.swatch{display:inline-block;background:#48283c;border:1px solid #e6bace;width:1em;height:1em;vertical-align:middle;border-radius:50%}
+.swatch{display:inline-block;background:#192f54;border:1px solid #bfdbff;width:1em;height:1em;vertical-align:middle;border-radius:50%}
 .node-view{overflow:hidden;border:1px solid #39515f;border-radius:12px;margin:24px 0 18px;background:#101b25}
-.pan{max-width:100%;overflow-x:auto;background:radial-gradient(#294051 1px,transparent 1px) 0 0/16px 16px,#101923;scrollbar-color:#466472 #11202a}
+.pan{max-width:100%;overflow-x:auto;background:radial-gradient(#294051 1px,transparent 1px) 0 0/16px 16px,#101923;scrollbar-color:#466472 #101e37}
 .pan:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .pan svg{display:block;max-width:100%;min-width:850px;height:auto;margin:auto}
 [data-network="1"] svg{min-width:610px}

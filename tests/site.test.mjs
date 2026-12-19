@@ -27,7 +27,7 @@ for(const file of files) {
   count++;
  }
 }
-for(const file of ['index.html','timer.html','metronome.html','music.html','js/focus.mjs','js/metronome.mjs']) {
+for(const file of ['index.html','metronome.html','music.html','js/metronome.mjs']) {
  assert.ok(existsSync(join(root,file)),file+' must exist');
 }
 console.log('✓ '+files.length+' pages; '+count+' relative links resolved; no duplicate IDs.');

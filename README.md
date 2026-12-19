@@ -4,7 +4,7 @@ A personal interactive study space focused on physics, aerospace and music.
 
 ## Workspace layout
 
-The six sections share `assets/studio.css` for responsive layouts and `js/studio.mjs` for page search and the active table of contents. The global navigation and return links work without JavaScript. For a new public page, reuse the header, set the section in `data-area`, register the page in `js/studio-catalog.mjs` and add it to `sitemap.xml`. Run `node --test tests/studio-directory.test.mjs` to check the directory.
+The five sections share `assets/studio.css` for responsive layouts and `js/studio.mjs` for page search and the active table of contents. The global navigation and return links work without JavaScript. For a new public page, reuse the header, set the section in `data-area`, register the page in `js/studio-catalog.mjs` and add it to `sitemap.xml`. Run `node --test tests/studio-directory.test.mjs` to check the directory.
 
 ## Features
 
@@ -26,22 +26,21 @@ The six sections share `assets/studio.css` for responsive layouts and `js/studio
 - Potential Flow Lab (`potential-flow.html`): freely place, drag, duplicate, enable/disable and tune up to 16 sources, sinks, vortices, ideal doublets and finite source/sink pairs. Includes uniform flow, streamlines, equipotentials, velocity directions, advected particles, scalar backgrounds, point probes and circular flux/circulation measurements. Finite pairs support fixed dipole moment while changing separation. Uses the supplied course convention: positive circulation is counterclockwise, and doublet orientation points from sink to source. No network dependencies or backend.
 - De Laval nozzle explorer: configurable back-pressure ratio, inlet/exit/throat area ratios, throat position, nozzle length, reservoir total pressure/temperature, heat-capacity ratio and gas constant; responsive geometry, moving tracers, live cross-section probe, normalized static-pressure and selected-property axial plots. Predicts choking, normal-shock position, exit conditions and dimensional mass flow.
 - Interactive four-string E1–A1–D2–G2 bass fretboard with three modes: single-note names and frequencies (default), accurately spelled two-note intervals, and 17 chord types with degree-labelled tones across the fretboard. Optional louder synthesized bass audio has a 0–100% volume control and simultaneous chord playback; off by default, with no samples required.
-- An icon-based workspace dashboard leading to separate Physics Lab, Music Lab, Library and Focus Mode menus. Each topic or tool opens on its own page.
+- An icon-based workspace dashboard leading to separate Physics Lab, Music Lab, Library, Language and Blender menus. Each topic or tool opens on its own page.
 - Quick links to live tools, with the two most recently visited topic pages remembered in the browser.
-- Library reading paths include a published Glauert airfoil theory article; focus timer supports 15/25/50 minute sessions, local daily statistics and study tasks.
+- Library reading paths include a published Glauert airfoil theory article.
 - Library “数字” reference: 13 dimensionless numbers with Chinese explanations, native MathML formulas, symbols, worked examples, engineering applications and primary-source references. Search by Chinese/Italian/English name or symbol, filter by topic, and link directly to entries (e.g. `numbers.html#reynolds`).
 - Library “公式”: 12 cards grouped by color and text labels into operator rules, integral/transport theorems, balance equations and closure models. Nabla rules are organized by gradient, divergence, curl, directional derivative and Laplacian, with expandable product identities and explicit tensor conventions. Includes Gauss, Stokes and Reynolds transport, step-by-step derivations, physical meanings and conditions. Deep links use `formulas.html#momentum` etc. Formulas use self-contained native MathML.
 - Browser-based metronome with tempo, time signature, subdivisions, and Tap Tempo; synthesized audio with Web Audio API.
-- Homepage daily focus summary from browser-local data.
 - Responsive static website; no backend or paid service is required.
 
 ## Files
 
 - `index.html`: homepage with the top-level space menu
-- `physics.html`, `music.html`, `library.html`, `focus.html`: separate space menus
-- `nozzle.html`, `bass.html`, `reading-paths.html`, `timer.html`, `metronome.html`: topic and tool pages
+- `physics.html`, `music.html`, `library.html`, `language.html`, `blender.html`: separate space menus
+- `nozzle.html`, `bass.html`, `reading-paths.html`, `metronome.html`: topic and tool pages
 - `assets/styles.css`: original responsive styling
-- `assets/sections.css`: navigation, new sections and timer styling
+- `assets/sections.css`: navigation and section styling
 - `assets/favicon.svg`: icon
 - `js/nozzle.mjs`: nozzle solver
 - `js/nozzle-ui.mjs`, `js/bass-ui.mjs`: controls and visualizations for their respective pages
@@ -49,9 +48,7 @@ The six sections share `assets/studio.css` for responsive layouts and `js/studio
 - `js/bass-chords.mjs`: triad, suspended, sixth, seventh and ninth formulas, correctly spelled chord tones and octave projection
 - `js/navigation.mjs`: menu interactions
 - `js/site.mjs`: shared footer year
-- `js/focus.mjs`: persistent focus timer and task list
 - `js/metronome.mjs`: Web Audio-based practice metronome
-- `js/dashboard.mjs`: homepage focus summaries
 - `numbers.html`, `assets/numbers.css`, `js/numbers-data.mjs`, `js/numbers-ui.mjs`: dimensionless-number catalog and linked details
 - `formulas.html`, `assets/formulas.css`, `js/formulas-*.mjs`, `js/formula-math.mjs`: balance-equation reference and derivations
 - `tests/nozzle.test.mjs`: basic numerical checks
@@ -106,7 +103,7 @@ In **chord mode**, click any note as the root, select a chord type and optionall
 
 Bass sound starts only after enabling its switch. The volume slider defaults to 80%; richer harmonics and a stronger pluck improve low-note audibility, with conservative polyphonic mixing and compression for headroom. Volume 0 immediately silences the output. It is synthesized, not a sampled instrument. Muting cancels both ringing notes and queued playback; leaving the page or hiding the tab stops active notes. Unsupported audio or browser restrictions leave all visual exploration available.
 
-Focus history and tasks, as well as metronome preferences, are saved in the browser's localStorage. They are **not synced across devices**, and clearing browser/site data may delete them. Completed focus sessions are counted once; partial sessions are not. Web Audio typically cannot stay active on iOS when the page is backgrounded or locked. No account, recording or microphone permission is needed.
+Metronome preferences are saved in the browser's localStorage. They are **not synced across devices**, and clearing browser/site data may delete them. Web Audio typically cannot stay active on iOS when the page is backgrounded or locked. No account, recording or microphone permission is needed.
 
 ## Maintenance
 

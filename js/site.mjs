@@ -1,4 +1,4 @@
-import {catalog} from './studio-catalog.mjs';
+import {catalog} from './studio-catalog.mjs?v=3';
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 
@@ -20,7 +20,7 @@ const icons = {
   "metronome": "M12 3a9 9 0 1 0 9 9M12 12l4-4M12 3v4",
   "bass": "M4 4v16m5-16v16m5-16v16m5-16v16M2 8h20M2 15h20",
   "reading-paths": "M12 20c-2.5-2-5.5-3-9-3V4c3.5 0 6.5 1 9 3 2.5-2 5.5-3 9-3v13c-3.5 0-6.5 1-9 3Zm0-13v13",
-  "timer": "M9 2h6m-3 4v2m0 13a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-13v5l3 2"
+
 };
 const pages = Object.fromEntries(catalog.filter(p=>!p.short).map(({id,group,title,subtitle})=>[
   id+'.html',{kind:group,title,subtitle,icon:icons[id]||icons[({music:'intervals',language:'reading-paths',library:'study-notes',physics:'nozzle'})[group]]||icons['reading-paths']}
@@ -49,13 +49,8 @@ if (isPage(currentPage)) {
 
 const panel = document.querySelector('[data-quick-panel]');
 if (panel && recent.length) {
-  const resume = document.querySelector('.hs-resume');
-  if (resume) {
-    resume.href='./'+recent[0];
-    resume.querySelector('span').textContent='继续 · '+pages[recent[0]].title;
-  }
   const rows = [...panel.querySelectorAll('[data-quick-row]')];
-  const destinations = [...new Set([...recent, 'nozzle.html', 'metronome.html', 'timer.html', 'bass.html', 'reading-paths.html'])].slice(0, rows.length);
+  const destinations = [...new Set([...recent, 'nozzle.html', 'metronome.html', 'formulas.html', 'bass.html', 'reading-paths.html'])].slice(0, rows.length);
   const heading = panel.querySelector('[data-quick-heading]');
   if (heading) heading.textContent = '继续学习';
 

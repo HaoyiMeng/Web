@@ -9,7 +9,7 @@ test('All public pages have one directory entry, one active section and a way ho
   const publicPages=readdirSync(root).filter(file=>file.endsWith('.html') && file!=='index.html').sort();
   assert.deepEqual(catalog.map(p=>p.id+'.html').sort(),publicPages);
   const hubs=catalog.filter(p=>p.short);
-  assert.equal(hubs.length,6);
+  assert.equal(hubs.length,5);
   for (const {id,group} of [...catalog,{id:'index',group:'index'}]){
     const html=read(id+'.html');
     const bar=html.match(/<header class="hs-header"[\s\S]*?<\/header>/)?.[0];

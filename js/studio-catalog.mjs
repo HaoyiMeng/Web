@@ -1,7 +1,7 @@
 // Pages in directory order. A section links to its own landing page.
 export const catalog = [
-  {"id":"focus","group":"focus","title":"专注与任务","subtitle":"Focus · 计时与任务","short":"专注"},
-  {"id":"timer","group":"focus","title":"专注计时与任务","subtitle":"番茄钟 · 任务清单 · 每日记录","tags":"pomodoro timer"},
+
+
   {"id":"music","group":"music","title":"音乐练习","subtitle":"Music · 节奏与听力","short":"音乐"},
   {"id":"metronome","group":"music","title":"在线节拍器","subtitle":"速度 · 拍号 · Tap Tempo","tags":"bpm metronome"},
   {"id":"rhythm","group":"music","title":"节奏型训练","subtitle":"拨弦 · 休止 · 闷音","tags":"rhythm 八分 十六分 反拍 切分 贝斯 随机节奏训练 循环"},

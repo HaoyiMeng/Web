@@ -5,8 +5,8 @@
 .studio-intro h1{font-size:clamp(2.6rem,5vw,4rem);line-height:1.2;letter-spacing:-.04em;margin:0}
 .studio-intro h1 span{color:#597581;font-weight:400}
 .studio-intro p:last-child{margin:18px 0 0;color:var(--muted);font-size:.94rem}
-.quick-find,.guide{background:#121f2b;border:1px solid #354c5a;border-radius:16px;overflow:hidden}
-.quick-find{padding:20px 24px;background:linear-gradient(115deg,#182731,#1e2534)}
+.quick-find,.guide{background:#101e37;border:1px solid #354c5a;border-radius:16px;overflow:hidden}
+.quick-find{padding:20px 24px;background:#142745}
 .quick-find>a{display:flex;align-items:center;justify-content:space-between;color:var(--gold);gap:10px}
 .quick-find strong{font-size:1.18rem;color:var(--ink)}
 .quick-find form{display:flex;gap:8px;margin:12px 0}
@@ -17,9 +17,9 @@
 .quick-find div a{color:#d6e0e9}
 .hub h2{margin:24px 0 16px;display:flex;align-items:center;gap:15px;font-size:1.4rem}
 .hub h2 span{font-size:.75rem;letter-spacing:.16em;color:var(--muted)}
-.guide{--tone:var(--accent);--wash:#18353a}
-.ink-guide{--tone:#f2b9cf;--wash:#35283c}
-.guide-main{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:16px;align-items:center;background:linear-gradient(115deg,var(--wash),#152331);border-bottom:1px solid var(--line)}
+.guide{--tone:var(--accent);--wash:#192f54}
+.ink-guide{--tone:#91baff;--wash:#192f54}
+.guide-main{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:16px;align-items:center;background:var(--wash);border-bottom:1px solid var(--line)}
 .guide-main svg{width:100%;height:auto}
 .guide h3{margin:0;color:var(--ink);font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.4}
 .guide-main p:last-child{margin:9px 0 0;color:#bdcdd6;font-size:.95rem}
@@ -39,7 +39,7 @@
 .hero-note a:hover strong{color:var(--accent)}
 .hero-note a small{display:block}
 .hero-note a strong:after{content:" ↗";color:var(--accent)}
-.chapter:target h2{color:#acf3e8}
+.chapter:target h2{color:#bfdbff}
 @media(max-width:900px){
  .guide-main{grid-template-columns:1fr 22%;gap:8px;padding:18px}
  .guide nav{padding:4px 18px}

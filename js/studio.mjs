@@ -1,4 +1,4 @@
-import {catalog} from './studio-catalog.mjs';
+import {catalog} from './studio-catalog.mjs?v=3';
 // Load the decorative theme independently so it cannot block the directory.
 if(document.body.dataset.area==='blender')import('./glass-hero.mjs?v=rose4').catch(error=>console.warn('Wallpaper unavailable:',error));
 
