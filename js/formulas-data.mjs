@@ -142,7 +142,7 @@ export const formulaGroups = [
 ];
 
 export const formulas = [
-  ...kinematicFormulas,
+  { ...kinematicFormulas[0], id:'fluid-kinematics', name:'流体微元运动、变形与应力', italian:'Cinematica e dinamica del continuo', summary:'九分量速度梯度、变形、旋转、膨胀、应力与净力的完整专题。', question:'如何从局部速度场推导流体微元的变形与受力？', chapters:kinematicFormulas },
   ...coreFormulas.slice(0,3),
   ...energyFormulas.filter(item=>item.id!=='entropy'),
   {...navierStokesFormula,related:[...navierStokesFormula.related,'parallel-flow']},
