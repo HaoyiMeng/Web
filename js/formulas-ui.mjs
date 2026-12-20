@@ -1,4 +1,4 @@
-import {mountFluidLab, mountStressLab} from './formulas-fluid-lab.mjs?v=7f5dd46';
+import {mountFluidLab, mountStressLab} from './formulas-fluid-lab.mjs?v=3ee2060';
 import { formulas, formulaGroups } from './formulas-data.mjs';
 import { mathSymbol } from './math-notation.mjs';
 import { renderSequence } from './formulas-sequence.mjs';

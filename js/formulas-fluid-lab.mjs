@@ -1,7 +1,9 @@
 import {axes,derivative,split,pair,flow,trace,column,angle,norm} from './formulas-fluid-pairs.mjs?v=7f5dd46';
 import {cubeView} from './fluid-cube.mjs?v=7f5dd46';
 
-const fmt = x => (Math.abs(x)<.00001?0:x).toFixed(2).replace('-','−');
+// A 0.05 slider step can produce 0.025 in S and Ω. Keep that half-step visible.
+const fmt = (x, digits = Math.abs(x*100-Math.round(x*100))>1e-7 ? 3 : 2) =>
+  (Math.abs(x)<.00001?0:x).toFixed(digits).replace('-','−');
 const signed = x => (x>1e-6?'+':'')+fmt(x);
 const sym = n => '<i>'+ 'uvw'[Math.floor(n/3)] +'<sub>'+axes[n%3]+'</sub></i>';
 const planes = [pair(0,1),pair(0,2),pair(1,2)];
@@ -93,7 +95,7 @@ export function mountFluidLab(host) {
     const edges=[0,1,2].map(i=>column(F,i));
     const theta=angle(edges[p.i],edges[p.j])*180/Math.PI;
     q('.fc-read small').textContent=names[mode]+'  /  '+p.plane.toUpperCase()+' 边夹角';
-    q('.fc-read strong').textContent='θ = '+fmt(theta)+'°';
+    q('.fc-read strong').textContent='θ = '+fmt(theta,2)+'°';
     q('.fc-read span').textContent='V / V₀ = '+Math.exp(trace(M)*time).toFixed(3);
     q('[data-length]').textContent='当前 x、y、z 三条边的长度依次为初始值的 '+edges.map(e=>norm(e).toFixed(3)).join('、')+' 倍。';
     q('[data-clock]').textContent=time.toFixed(3)+' s';
@@ -139,7 +141,7 @@ export function mountFluidLab(host) {
     const live=q('.fc-live'),reason=q('.fc-reason'),meaning=q('.fc-meaning');
     const rate=(name,value,unit)=>`<div><span>${name}</span><b>${fmt(value)} ${unit}</b></div>`;
     const step=(title,text,formula)=>`<div><h3>${title}</h3><p>${text}</p><strong>${formula}</strong></div>`;
-    const col=i=>'('+column(A,i).map(fmt).join(', ')+')ᵀ';
+    const col=i=>'('+column(A,i).map(value=>fmt(value)).join(', ')+')ᵀ';
     const sub=(m,key)=>m+'<sub>'+key+'</sub>';
     const S=sub('S',plane),omega=sub('Ω',y+x);
     q('[data-question]').textContent=diagonal?'边长的变化怎样合成体积变化？':'为什么 '+derivative(a)+' 和 '+derivative(b)+' 要配成一组？';
