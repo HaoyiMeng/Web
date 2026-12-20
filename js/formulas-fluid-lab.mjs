@@ -1,5 +1,5 @@
-import {axes,derivative,split,pair,flow,trace,column,angle,norm} from './formulas-fluid-pairs.mjs';
-import {cubeView} from './fluid-cube.mjs';
+import {axes,derivative,split,pair,flow,trace,column,angle,norm} from './formulas-fluid-pairs.mjs?v=7f5dd46';
+import {cubeView} from './fluid-cube.mjs?v=7f5dd46';
 
 const fmt = x => (Math.abs(x)<.00001?0:x).toFixed(2).replace('-','−');
 const signed = x => (x>1e-6?'+':'')+fmt(x);

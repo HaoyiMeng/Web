@@ -1,4 +1,4 @@
-import {axes,unit,add,scale,dot,cross,norm,normal,column,transform,angle} from './formulas-fluid-pairs.mjs';
+import {axes,unit,add,scale,dot,cross,norm,normal,column,transform,angle} from './formulas-fluid-pairs.mjs?v=7f5dd46';
 
 const blue='#58dbff', amber='#ffbb72', green='#a1f2c9';
 const mix=(a,b,t)=>add(scale(a,1-t),scale(b,t));
