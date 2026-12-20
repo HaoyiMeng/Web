@@ -85,12 +85,12 @@ if (panel && recent.length) {
 // critical path on pages that don't normally use them.
 const bookStyle=document.createElement('link');
 bookStyle.rel='stylesheet';
-bookStyle.href=new URL('../assets/equation-book.css?v=1',import.meta.url).href;
+bookStyle.href=new URL('../assets/equation-book.css?v=2',import.meta.url).href;
 document.head.append(bookStyle);
 const bookTab=document.createElement('button');
 bookTab.id='hs-book-tab';
 bookTab.type='button';
-bookTab.title='公式速查 · Alt + Q';
+bookTab.title='公式速查 · Alt + Q · 可上下拖动';
 bookTab.setAttribute('aria-label','打开公式速查');
 bookTab.setAttribute('aria-keyshortcuts','Alt+Q');
 bookTab.setAttribute('aria-expanded','false');
@@ -117,7 +117,27 @@ async function toggleBook(){
   }
   book.toggle();
 }
-bookTab.addEventListener('click',toggleBook);
+// The tab can be parked clear of page-specific controls without moving the page.
+let drag=null,moved=false;
+bookTab.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  moved=false;
+  drag={id:event.pointerId,y:event.clientY,top:bookTab.getBoundingClientRect().top};
+  bookTab.setPointerCapture(event.pointerId);
+});
+bookTab.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  const dy=event.clientY-drag.y;
+  if(!moved&&Math.abs(dy)<6)return;
+  moved=true;
+  const pct=100*(drag.top+dy)/window.innerHeight;
+  bookTab.style.setProperty('--dock-y',Math.max(0,Math.min(100,pct))+'%');
+});
+bookTab.addEventListener('lostpointercapture',()=>{drag=null;});
+bookTab.addEventListener('click',event=>{
+  if(!moved||event.detail===0)toggleBook();
+  moved=false;
+});
 window.addEventListener('keydown',event=>{
   if(event.isComposing||event.repeat||event.ctrlKey||event.metaKey||event.shiftKey)return;
   if(event.altKey&&event.code==='KeyQ'){
