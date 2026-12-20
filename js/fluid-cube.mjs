@@ -25,15 +25,28 @@ export function cubeView(canvas) {
   function orient(i,j,tilt=false) {
     right=unit(i); up=unit(j); eye=cross(right,up);
     if(tilt) turn(-.56,-.39);
-    pan=[0,0];zoom=1;
     draw();
   }
-  function home(flat=false) { orient(model.p.i,model.p.j,!flat); }
+  function home(flat=false) {
+    zoom=1;pan=[0,0];
+    orient(model.p.i,model.p.j,!flat);
+  }
+  // An orthographic unit is independent of the object, viewing direction and time.
+  const unitSize=(w,h)=>Math.min(w,h)*.402;
+  function fit() {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const limits=vertices.flatMap(v=>{
+      const point=transform(model.F,add(v,[-.5,-.5,-.5]));
+      return [(w/2-29)/Math.abs(dot(point,right)),(h/2-39)/Math.abs(dot(point,up))];
+    });
+    zoom=Math.max(.04,Math.min(5,Math.min(...limits)/unitSize(w,h)));
+    pan=[0,0];draw();
+  }
   function snap(k) {
     orient(k===0?1:0,k===2?1:2);
   }
   function magnify(ratio,at) {
-    const next=Math.max(.4,Math.min(5,zoom*ratio));
+    const next=Math.max(.04,Math.min(5,zoom*ratio));
     const delta=add(at,[-canvas.clientWidth/2,9-canvas.clientHeight/2]);
     pan=mix(delta,pan,next/zoom);
     zoom=next;
@@ -72,12 +85,7 @@ export function cubeView(canvas) {
     const proj=v=>[dot(v,right),-dot(v,up)];
     const original=vertices.map(v=>add(v,[-.5,-.5,-.5]));
     const moved=original.map(v=>transform(F,v));
-    // Frame the whole time interval so an expanding cube grows against a fixed grid.
-    const envelope=original.concat(...model.extent.map(B=>original.map(v=>transform(B,v))));
-    const length=zoom*Math.min(Math.min(w,h)*.56,...envelope.flatMap(v=>{
-      const [x,y]=proj(v);
-      return [(w/2-29)/Math.abs(x),(h/2-37)/Math.abs(y)];
-    }));
+    const length=zoom*unitSize(w,h);
     const screen=v=>add([w/2+pan[0],h/2-9+pan[1]],scale(proj(v),length));
     const before=original.map(screen),after=moved.map(screen);
     const side=+(p.k!==1), n=side<<p.k, O=after[n];
@@ -189,8 +197,8 @@ export function cubeView(canvas) {
   };
   const observer=new ResizeObserver(draw);
   observer.observe(canvas);
-  return {home,dispose:()=>observer.disconnect(),render(data,reset=false){
+  return {home,fit,dispose:()=>observer.disconnect(),render(data,reset=false){
     model=data;
-    if(!right||reset)home();else draw();
+    if(!right)home();else if(reset)orient(model.p.i,model.p.j,true);else draw();
   }};
 }

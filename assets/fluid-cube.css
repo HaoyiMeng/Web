@@ -179,3 +179,14 @@
 }
 .fc-live .fc-axis b{position:absolute;left:50%;top:-11px;color:var(--dim);font-size:10px;font-weight:400;transform:translateX(-50%)}
 .fc-live .fc-axis{margin-top:7px}
+
+/* Keep the viewport still when switching between two and three sliders. */
+@media(min-width:861px){
+  .fc-stage{flex:none;height:clamp(390px,48svh,510px)}
+  .fc-tools{gap:5px;padding-inline:10px}
+  .fc-tools button{padding-inline:7px}
+}
+@media(min-width:861px) and (max-width:1070px){
+  .fc-tools{padding-inline:6px;gap:3px}
+  .fc-tools button{font-size:12px;padding-inline:4px}
+}

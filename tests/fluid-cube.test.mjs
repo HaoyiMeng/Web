@@ -35,3 +35,40 @@ test('volume ratio, reconstruction and edge lengths',()=>{
     }
   }
 });
+
+import {cubeView} from '../js/fluid-cube.mjs';
+test('reference cube keeps its pixel scale through rotation, edits, playback and mode changes',t=>{
+  const paths=[];
+  const ctx=new Proxy({
+    clearRect(){paths.length=0;},
+    moveTo(x,y){paths.push([[x,y]]);},
+    lineTo(x,y){paths.at(-1).push([x,y]);}
+  },{get:(obj,key)=>obj[key]||(()=>{})});
+  const canvas={clientWidth:660,clientHeight:405,getContext:()=>ctx,addEventListener(){}};
+  globalThis.devicePixelRatio=1;
+  globalThis.ResizeObserver=class {observe(){} disconnect(){}};
+  t.after(()=>{delete globalThis.ResizeObserver;delete globalThis.devicePixelRatio;});
+  const view=cubeView(canvas);
+  // Orthographic projection of three unit vectors has squared lengths summing to 2.
+  function size(){
+    return Math.sqrt(paths.slice(0,3).reduce((sum,[[x,y],[a,b]])=>sum+(x-a)**2+(y-b)**2,0)/2);
+  }
+  const render=(M,time)=>view.render({M,F:flow(M,time),p:pair(0,1),ghost:true,grid:true,arcs:true});
+  render(Array(9).fill(0),0);
+  const base=size();
+  assert.ok(base>120);
+  for(const M of split([2,1.9,-1.7,.1,2,-1,.4,.6,1.8])){
+    for(const time of [0,.12,.4]){
+      render(M,time);
+      close(size(),base);
+      canvas.onkeydown({key:'ArrowRight',preventDefault(){}});
+      close(size(),base);
+    }
+  }
+  render(Array(9).fill(2),.4);
+  view.fit();assert.ok(size()<base);
+  const manual=size();
+  render(Array(9).fill(0),0);close(size(),manual);
+  view.home();close(size(),base);
+  view.dispose();
+});

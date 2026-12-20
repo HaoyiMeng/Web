@@ -1,5 +1,5 @@
 import {axes,derivative,split,pair,flow,trace,column,angle,norm} from './formulas-fluid-pairs.mjs?v=7f5dd46';
-import {cubeView} from './fluid-cube.mjs?v=7f5dd46';
+import {cubeView} from './fluid-cube.mjs?v=fixed1';
 
 // A 0.05 slider step can produce 0.025 in S and Ω. Keep that half-step visible.
 const fmt = (x, digits = Math.abs(x*100-Math.round(x*100))>1e-7 ? 3 : 2) =>
@@ -20,7 +20,7 @@ const markup = `
   <div class="fc-left">
     <div class="fc-tools">
       <div class="fc-seg">${buttons('mode',modes.map((m,i)=>names[i]+' '+m))}</div>
-      <button type="button" data-flat>正视</button><button type="button" data-home>复位视角</button>
+      <button type="button" data-fit title="将当前形状完整放入视窗，随后保持此比例">适应画面</button><button type="button" data-flat>正视</button><button type="button" data-home>复位</button>
     </div>
     <div class="fc-stage">
       <canvas tabindex="0" aria-label="三维流体微元。拖动或按方向键旋转，滚轮缩放，Shift 拖动平移。按 Home 复位。"></canvas>
@@ -50,7 +50,7 @@ const markup = `
     <div class="fc-live"></div>
   </div>
 </div>
-<div class="fc-hint"><span>拖动旋转 · 滚轮缩放 · Shift 拖动平移 · 双击复位</span><span>单指旋转 · 双指缩放或平移</span><span>点右上角坐标轴切换视图</span></div>
+<div class="fc-hint"><span>拖动旋转 · 滚轮缩放 · Shift 拖动平移 · 双击复位</span><span>单指旋转 · 双指缩放或平移</span><span>正交投影 · 固定比例</span></div>
 <section class="fc-explain">
   <div class="fc-caption"><h2 data-question></h2><span>完整运动 A · t = 0</span></div>
   <div class="fc-reason"></div>
@@ -73,7 +73,7 @@ export function mountFluidLab(host) {
   const toggles=Object.fromEntries(all('[data-show]').map(el=>[el.dataset.show,el.checked]));
   const clock=q('[data-time]'),select=q('[data-example]'),play=q('[data-play]');
   const sliders=all('[data-slider]'), edit=all('[data-cell]');
-  let A,parts,M,extent,mode=0,p=planes[0],diagonal=false,frame=0;
+  let A,parts,M,mode=0,p=planes[0],diagonal=false,frame=0;
   let time=+clock.value;
   const selected=()=>diagonal?[0,4,8]:[p.a,p.b];
 
@@ -91,7 +91,7 @@ export function mountFluidLab(host) {
 
   function draw(reset=false) {
     const F=flow(M,time);
-    view.render({F,p,M,extent,...toggles},reset);
+    view.render({F,p,M,...toggles},reset);
     const edges=[0,1,2].map(i=>column(F,i));
     const theta=angle(edges[p.i],edges[p.j])*180/Math.PI;
     q('.fc-read small').textContent=names[mode]+'  /  '+p.plane.toUpperCase()+' 边夹角';
@@ -105,7 +105,6 @@ export function mountFluidLab(host) {
 
   function update(reset=false) {
     parts=split(A); M=parts[mode];
-    extent=[.1,.2,.3,.4].map(t=>flow(M,t));
     const indices=selected();
     all('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.mode===mode));
     all('[data-plane]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.plane===(diagonal?3:planes.indexOf(p))));
@@ -208,6 +207,7 @@ export function mountFluidLab(host) {
     update();
   });
   select.onchange=()=>setExample(+select.value);
+  q('[data-fit]').onclick=view.fit;
   q('[data-flat]').onclick=()=>view.home(true);
   q('[data-home]').onclick=()=>view.home();
   all('[data-show]').forEach(el=>el.onchange=()=>{toggles[el.dataset.show]=el.checked;draw();});
