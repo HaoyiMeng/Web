@@ -85,7 +85,7 @@ if (panel && recent.length) {
 // critical path on pages that don't normally use them.
 const bookStyle=document.createElement('link');
 bookStyle.rel='stylesheet';
-bookStyle.href=new URL('../assets/equation-book.css?v=2',import.meta.url).href;
+bookStyle.href=new URL('../assets/equation-book.css?v=float1',import.meta.url).href;
 document.head.append(bookStyle);
 const bookTab=document.createElement('button');
 bookTab.id='hs-book-tab';
@@ -103,7 +103,7 @@ async function toggleBook(){
     loading=true;
     bookTab.setAttribute('aria-busy','true');
     try{
-      const {createBook}=await import('./equation-book.mjs?v=1');
+      const {createBook}=await import('./equation-book.mjs?v=float1');
       book=createBook(bookTab);
     }catch(error){
       console.warn('Equation book unavailable',error);

@@ -1,3 +1,4 @@
+import {attachWindow} from './equation-window.mjs?v=1';
 import {entries,groups,lookup,orderedEquations} from './equation-index.mjs?v=1';
 
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,7 +23,7 @@ function typeset(container){
   document.dispatchEvent(new CustomEvent('haoyi:math-update',{detail:{root:container}}));
 }
 const icon=(name)=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{
-  side:'M4 4h16v16H4z M11 4v16 M7 9v6',close:'M6 6l12 12M6 18L18 6',
+  reset:'M4 10a8 8 0 1 1 2 7M4 4v6h6',side:'M4 4h16v16H4z M11 4v16 M7 9v6',close:'M6 6l12 12M6 18L18 6',
   search:'M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15.5 15.5L21 21',
   back:'M20 12H4m7-7-7 7 7 7',star:'M12 2.5l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7-5.9-3.2-5.9 3.2 1.2-6.7-4.9-4.7 6.7-.9Z'
 }[name]}"/></svg>`;
@@ -34,12 +35,13 @@ export function createBook(tab){
   root.hidden=true;
   tab.setAttribute('aria-controls',root.id);
   root.innerHTML=`
-    <div class="eb-top">
+    <div class="eb-top" tabindex="0" role="group" aria-label="拖动或按方向键移动公式窗" title="拖动移动 · 双击恢复默认布局">
       <strong><i>∑</i> 公式速查</strong>
+      <button type="button" data-default-size title="恢复默认大小和位置" aria-label="恢复默认大小和位置">${icon('reset')}</button>
       <button type="button" data-side title="切换到左侧" aria-label="切换到左侧">${icon('side')}</button>
       <button type="button" data-close title="关闭 · Esc" aria-label="关闭公式速查">${icon('close')}</button>
     </div>
-    <div class="eb-search">${icon('search')}<input type="search" aria-label="查找公式" placeholder="名称或符号，如 剪切、∇·τ、Re" autocomplete="off" spellcheck="false"></div>
+    <div class="eb-search">${icon('search')}<input type="search" aria-label="查找公式" placeholder="搜索公式，如 剪切、∇·τ、Re" autocomplete="off" spellcheck="false"></div>
     <div class="eb-filters">
       <button type="button" data-filter="all">全部</button>
       <button type="button" data-filter="stars">收藏</button>
@@ -60,7 +62,8 @@ export function createBook(tab){
   const list=q('.eb-list'),results=q('.eb-results'),detail=q('.eb-detail'),article=q('article');
   const tabs=[...root.querySelectorAll('[data-filter]')];
   let stars=read('stars'),recent=read('recent'),mode='all',current=null,origin;
-  let left=false,listY=0;
+  let listY=0;
+  const refreshWindow=attachWindow(root);
   function starLabel(item){
     return (stars.includes(item.id)?'取消收藏':'收藏')+item.name;
   }
@@ -68,6 +71,7 @@ export function createBook(tab){
     const was=current;
     current=null;
     detail.hidden=true;
+    q('.eb-search').hidden=false;
     q('.eb-filters').hidden=false;
     list.hidden=false;
     const source=mode==='all'?entries:(mode==='stars'?stars:recent).map(id=>ids.get(id));
@@ -102,6 +106,7 @@ export function createBook(tab){
     save('recent',recent);
     list.hidden=true;
     q('.eb-filters').hidden=true;
+    q('.eb-search').hidden=true;
     detail.hidden=false;
     refreshStar();
     window.MathJax?.typesetClear?.([article]);
@@ -111,13 +116,13 @@ export function createBook(tab){
       <small>${escape(item.label)}</small>
       <h2>${escape(item.name)}</h2>
       <div class="eb-subtitle">${escape(item.subtitle)}</div>
-      ${description?'<p>'+escape(description)+'</p>':''}
       ${ordered.map((eq,k)=>`
         <section>
           <h3>${escape(eq.label)}</h3>
           <div class="eb-formula" tabindex="0" role="group" aria-label="${escape(eq.label)}"><div>${eq.math}</div></div>
           ${eq.context&&eq.context!==ordered[k-1]?.context?'<p>'+escape(eq.context)+'</p>':''}
         </section>`).join('')}
+      ${description?'<p>'+escape(description)+'</p>':''}
       ${item.terms.length?`<details><summary>符号与单位</summary><dl>${item.terms.map(([name,value])=>'<dt>'+escape(name)+'</dt><dd>'+escape(value)+'</dd>').join('')}</dl></details>`:''}
       ${item.note?'<p>'+escape(item.note)+'</p>':''}
       <a target="_blank" rel="noopener" href="${item.url}">在新标签页查看完整笔记 ↗</a>`;
@@ -152,6 +157,7 @@ export function createBook(tab){
     tab.hidden=true;
     tab.setAttribute('aria-expanded','true');
     root.hidden=false;
+    refreshWindow();
     if(!current&&!results.children.length)showList();
     if(current)q('[data-back]').focus({preventScroll:true});
     else if(!matchMedia('(pointer:coarse)').matches){input.focus({preventScroll:true});input.select();}
@@ -167,12 +173,7 @@ export function createBook(tab){
     const d=button.dataset;
     if('close' in d)close();
     else if('back' in d)showList(true);
-    else if('side' in d){
-      left=!left;
-      root.classList.toggle('eb-left',left);
-      button.title=left?'切换到右侧':'切换到左侧';
-      button.setAttribute('aria-label',button.title);
-    }else if(d.filter){mode=d.filter;showList();}
+    else if(d.filter){mode=d.filter;showList();}
     else if('reset' in d)reset();
     else if(d.star)changeStar(ids.get(d.star));
     else if('save' in d)changeStar(current);
