@@ -91,12 +91,42 @@ function renderArticle(item) {
   detail.setAttribute('aria-labelledby','formula-title');
 }
 
+function kinematicsLab(item) {
+  if(item.group!=='kinematics') return;
+  const section=document.createElement('section');
+  section.className='formula-section';
+  section.innerHTML='<h2>微元交互实验</h2><p>调整局部速度梯度（s⁻¹），比较原始运动、纯变形与纯旋转。图为 Δt=0.15 s 的瞬时一阶近似。</p><div data-controls style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px"></div><div data-plot></div><p data-result aria-live="polite"></p>';
+  detail.querySelector('.formula-meaning').before(section);
+  const stress=item.id==='stress-divergence'||item.id==='stress-symmetry';
+  const names=stress?['上面 τxy','下面 τxy','右面 τyx','左面 τyx']:['uₓ','uᵧ','vₓ','vᵧ','w_z'];
+  const values=stress?[2,2,2,2]:item.id==='spin-tensor'?[0,-1,1,0,0]:item.id==='dilatation'||item.id==='normal-strain'?[1,0,0,-1,0]:[0,1,1,0,0];
+  const controls=section.querySelector('[data-controls]');
+  names.forEach((name,i)=>{const label=document.createElement('label');label.textContent=name+' ';const out=document.createElement('output');out.textContent=values[i];label.append(out);const input=document.createElement('input');input.type='range';input.min=stress?'0':'-2';input.max=stress?'5':'2';input.step='0.1';input.value=values[i];input.style.width='100%';input.addEventListener('input',()=>{values[i]=Number(input.value);out.textContent=input.value;draw();});label.append(input);controls.append(label);});
+  function draw(){
+    const [a,b,c,d,e=0]=values;
+    const plot=section.querySelector('[data-plot]');
+    const result=section.querySelector('[data-result]');
+    if(stress){
+      const arrow=(x,y,dx,dy)=>'<path d="M'+x+' '+y+' l'+dx+' '+dy+'" stroke="#63c7c2" stroke-width="2" marker-end="url(#kin-arrow)"/>';
+      plot.innerHTML='<svg viewBox="0 0 320 210" width="100%" role="img" aria-label="四面剪应力"><defs><marker id="kin-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#63c7c2"/></marker></defs><rect x="110" y="55" width="100" height="100" fill="none" stroke="currentColor"/>'+arrow(160,55,a*12,0)+arrow(160,155,-b*12,0)+arrow(210,105,0,-c*12)+arrow(110,105,0,d*12)+'</svg>';
+      result.textContent='取单位边长 1 m：净力密度 x='+ (a-b).toFixed(2)+' N/m³，y='+ (c-d).toFixed(2)+' N/m³；绕中心净力矩 '+((c+d-a-b)/2).toFixed(2)+' N·m。均匀对称应力时两者均为零。';
+      return;
+    }
+    const s=(b+c)/2,w=(c-b)/2;
+    const panel=(cx,m,label)=>{const pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>[cx+27*(x+.15*(m[0]*x+m[1]*y)),70-27*(y+.15*(m[2]*x+m[3]*y))].join(',')).join(' ');return '<rect x="'+(cx-27)+'" y="43" width="54" height="54" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".45"/><polygon points="'+pts+'" fill="#63c7c2" fill-opacity=".15" stroke="#63c7c2" stroke-width="1.5"/><text x="'+cx+'" y="132" text-anchor="middle" fill="currentColor" font-size="11">'+label+'</text>';};
+    plot.innerHTML='<svg viewBox="0 0 330 150" width="100%" role="img" aria-label="原始运动、纯变形和纯旋转">'+panel(55,[a,b,c,d],'A 原始运动')+panel(165,[a,s,s,d],'S 纯变形')+panel(275,[0,-w,w,0],'Ω 纯旋转')+'</svg>';
+    result.textContent='Sxy = '+s.toFixed(2)+' s⁻¹；绕 z 自旋 = '+w.toFixed(2)+' rad/s；体积相对变化率 = '+(a+d+e).toFixed(2)+' s⁻¹（w_z 仅计入体积，图为 xy 截面）。';
+  }
+  draw();
+}
+
 function route(initial = false) {
   const id = location.hash.slice(1);
   const item = formulas.find((entry)=>entry.id===id);
   if (item) {
     if (!catalog.hidden) { catalogOrigin=item.id; catalogScroll=window.scrollY; }
     renderArticle(item);
+    kinematicsLab(item);
     catalog.hidden=true;
     detail.hidden=false;
     breadcrumbs.innerHTML=`<a href="./library.html">Library</a><span aria-hidden="true">/</span><a href="#">公式</a><span aria-hidden="true">/</span><span aria-current="page">${escape(item.name)}</span>`;
