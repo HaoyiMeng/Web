@@ -10,6 +10,8 @@ const R=String.raw;
 import {glauertFormula} from './formulas-glauert.mjs';
 import {thinAirfoilFormula} from './formulas-thin-airfoil.mjs';
 
+import {kinematicFormulas} from './formulas-kinematics.mjs';
+
 const rho=v('ρ'), vel=b('v'), sigma=b('σ'), tau=b('τ'), force=b('b');
 const vol=(s)=>integral(v('Ω'),s);
 const time=(s)=>row(frac(v('d'),row(v('d'),v('t'))),s);
@@ -132,6 +134,7 @@ const glauertIntegralFormula = {
 };
 
 export const formulaGroups = [
+  {id:'kinematics',label:'流体微元与应力',description:'从局部速度梯度、变形与旋转到应力散度。'},
   {id:'operations',label:'基础运算规则',description:'按 nabla 算子整理定义、输入输出和乘积规则。'},
   {id:'theorems',label:'积分与输运定理',description:'连接局部与整体，以及物质系统与控制体。'},
   {id:'balance',label:'平衡方程',description:'对质量、动量、能量和熵逐项记账。'},
@@ -139,6 +142,7 @@ export const formulaGroups = [
 ];
 
 export const formulas = [
+  ...kinematicFormulas,
   ...coreFormulas.slice(0,3),
   ...energyFormulas.filter(item=>item.id!=='entropy'),
   {...navierStokesFormula,related:[...navierStokesFormula.related,'parallel-flow']},
