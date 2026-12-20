@@ -50,7 +50,7 @@ const markup = `
 </div>
 <div class="fc-hint"><span>拖动旋转 · 滚轮缩放 · Shift 拖动平移 · 双击复位</span><span>单指旋转 · 双指缩放或平移</span><span>点右上角坐标轴切换视图</span></div>
 <section class="fc-explain">
-  <div class="fc-caption"><h2 data-question></h2><span>初始瞬间 · t = 0</span></div>
+  <div class="fc-caption"><h2 data-question></h2><span>完整运动 A · t = 0</span></div>
   <div class="fc-reason"></div>
   <div class="fc-decomp">${['速度梯度','对称部分','反对称部分'].map((m,i)=>`
     ${i?'<b>'+(i===1?'=':'+')+'</b>':''}
@@ -71,7 +71,7 @@ export function mountFluidLab(host) {
   const toggles=Object.fromEntries(all('[data-show]').map(el=>[el.dataset.show,el.checked]));
   const clock=q('[data-time]'),select=q('[data-example]'),play=q('[data-play]');
   const sliders=all('[data-slider]'), edit=all('[data-cell]');
-  let A,parts,M,mode=0,p=planes[0],diagonal=false,frame=0;
+  let A,parts,M,extent,mode=0,p=planes[0],diagonal=false,frame=0;
   let time=+clock.value;
   const selected=()=>diagonal?[0,4,8]:[p.a,p.b];
 
@@ -89,7 +89,7 @@ export function mountFluidLab(host) {
 
   function draw(reset=false) {
     const F=flow(M,time);
-    view.render({F,p,M,...toggles},reset);
+    view.render({F,p,M,extent,...toggles},reset);
     const edges=[0,1,2].map(i=>column(F,i));
     const theta=angle(edges[p.i],edges[p.j])*180/Math.PI;
     q('.fc-read small').textContent=names[mode]+'  /  '+p.plane.toUpperCase()+' 边夹角';
@@ -103,6 +103,7 @@ export function mountFluidLab(host) {
 
   function update(reset=false) {
     parts=split(A); M=parts[mode];
+    extent=[.1,.2,.3,.4].map(t=>flow(M,t));
     const indices=selected();
     all('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.mode===mode));
     all('[data-plane]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.plane===(diagonal?3:planes.indexOf(p))));
@@ -127,6 +128,7 @@ export function mountFluidLab(host) {
     }));
     q('.fc-legend .fc-blue').textContent=p.x+' 边 '+signed(M[p.b]);
     q('.fc-legend .fc-amber').textContent=p.y+' 边 '+signed(-M[p.a]);
+    q('.fc-explain .fc-caption span').textContent=mode?'以下拆解完整运动 A · t = 0':'完整运动 A · t = 0';
     q('[data-flat]').textContent=p.plane+' 正视';
     explain();
     draw(reset);
@@ -142,7 +144,9 @@ export function mountFluidLab(host) {
     const S=sub('S',plane),omega=sub('Ω',y+x);
     q('[data-question]').textContent=diagonal?'边长的变化怎样合成体积变化？':'为什么 '+derivative(a)+' 和 '+derivative(b)+' 要配成一组？';
     if(diagonal){
-      live.innerHTML=rate('膨胀率 · tr A',trace(A),'s⁻¹')+rate('当前模式 · tr '+names[mode],trace(M),'s⁻¹');
+      live.innerHTML='<small>'+names[mode]+' · 三条单位边的初始伸长率</small>'+
+        '<div class="fc-axial">'+[0,4,8].map(n=>axes[n/4]+' '+signed(M[n])).join('　')+'</div>'+
+        rate('膨胀率 · tr '+names[mode],trace(M),'s⁻¹');
       reason.innerHTML=[0,1,2].map(i=>{
         const v=A[i*4];
         return step(axes[i]+' 边 · '+(v>0?'拉长':v<0?'缩短':'瞬时等长'),
@@ -154,11 +158,20 @@ export function mountFluidLab(host) {
     const shear=M[a]+M[b],spin=(M[b]-M[a])/2;
     const direction=Math.abs(shear)<1e-8?'直角瞬时不变':shear>0?'直角收窄':'直角张开';
     const rotation=Math.abs(spin)<1e-8?'无自旋':spin>0?'正向自旋':'反向自旋';
-    live.innerHTML=`<small>${names[mode]} · 初始瞬间 · ${direction}，${rotation}</small>`+
-      rate('剪切率　'+symShort(mode,a)+' + '+symShort(mode,b),shear,'s⁻¹')+
-      rate('自旋　('+symShort(mode,b)+' − '+symShort(mode,a)+') / 2',spin,'rad/s');
+    // Blue and orange track the signed angular speeds about the same oriented axis.
+    const pos=v=>50+v*23;
+    const left=pos(Math.min(M[b],-M[a])), width=Math.abs(shear)*23;
+    live.innerHTML=`<small>${names[mode]} · 绕 ${axis} · ${direction}，${rotation}</small>
+      <div class="fc-axis" aria-label="两边的初始转速。蓝点减橙点为剪切率，紫色中点为自旋。">
+        <b aria-hidden="true">0</b><span style="left:${left}%;width:${width}%"></span>
+        <i style="left:${pos(M[b])}%" class="fc-blue"></i>
+        <i style="left:${pos(-M[a])}%" class="fc-amber"></i>
+        <em style="left:${pos(spin)}%"></em>
+      </div>`+
+      rate('<span class="fc-op">蓝减橙</span>剪切率　'+symShort(mode,a)+' + '+symShort(mode,b),shear,'s⁻¹')+
+      rate('<span class="fc-op">中点</span>自旋　('+symShort(mode,b)+' − '+symShort(mode,a)+') / 2',spin,'rad/s');
     reason.innerHTML=step('01　读两列，找两条边',
-      `沿 <span class="fc-blue">${x} 边</span>走 ℓ，端点沿 ${y} 的速度差为 ${Aji}ℓ。经过 dt，横向位移除以边长就是小转角 ${Aji} dt。`+
+      `沿 <span class="fc-blue">${x} 边</span>走 ℓ，端点沿 ${y} 的速度差为 ${Aji}ℓ。经过 dt，这个方向的位移除以边长给出平面内的小转角 ${Aji} dt。`+
       `<br>沿 <span class="fc-amber">${y} 边</span>同理，但正的 ${Aij} 让它往 ${x} 偏，转向相反。`,
       `<span class="fc-blue">${x} 边 ${signed(A[b])}</span>　<span class="fc-amber">${y} 边 ${signed(-A[a])}</span> rad/s`)+
       step('02　看夹角，为什么相加？',

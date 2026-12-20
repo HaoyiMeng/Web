@@ -34,7 +34,7 @@ export function cubeView(canvas) {
   }
   function magnify(ratio,at) {
     const next=Math.max(.4,Math.min(5,zoom*ratio));
-    const delta=add(at,[-canvas.clientWidth/2,-canvas.clientHeight/2]);
+    const delta=add(at,[-canvas.clientWidth/2,9-canvas.clientHeight/2]);
     pan=mix(delta,pan,next/zoom);
     zoom=next;
   }
@@ -72,11 +72,13 @@ export function cubeView(canvas) {
     const proj=v=>[dot(v,right),-dot(v,up)];
     const original=vertices.map(v=>add(v,[-.5,-.5,-.5]));
     const moved=original.map(v=>transform(F,v));
-    const length=zoom*Math.min(Math.min(w,h)*.54,...moved.flatMap(v=>{
+    // Frame the whole time interval so an expanding cube grows against a fixed grid.
+    const envelope=original.concat(...model.extent.map(B=>original.map(v=>transform(B,v))));
+    const length=zoom*Math.min(Math.min(w,h)*.56,...envelope.flatMap(v=>{
       const [x,y]=proj(v);
-      return [(w/2-29)/Math.abs(x),(h/2-30)/Math.abs(y)];
+      return [(w/2-29)/Math.abs(x),(h/2-37)/Math.abs(y)];
     }));
-    const screen=v=>add([w/2+pan[0],h/2+pan[1]],scale(proj(v),length));
+    const screen=v=>add([w/2+pan[0],h/2-9+pan[1]],scale(proj(v),length));
     const before=original.map(screen),after=moved.map(screen);
     const side=+(p.k!==1), n=side<<p.k, O=after[n];
     const faceOrder=faces.map(f=>{

@@ -143,3 +143,39 @@
   .fc-matrix button{gap:3px}
   .fc-live>div{font-size:13px}
 }
+
+.fc-head .formula-title:focus{outline:none}
+.fc-live .fc-axis{
+  position:relative;height:23px;margin:2px 0 3px;
+  background:linear-gradient(#62778c,#62778c) center / 100% 1px no-repeat,
+             repeating-linear-gradient(to right,#62778c 0 1px,transparent 1px 25%) center / 92% 6px no-repeat
+}
+.fc-axis:before,.fc-axis:after{position:absolute;color:var(--dim);font-size:10px;top:-6px}
+.fc-axis:before{content:'−2';left:0}
+.fc-axis:after{content:'+2';right:0}
+.fc-axis span,.fc-axis i,.fc-axis em{position:absolute}
+.fc-axis span{background:var(--green);height:3px;top:10px}
+.fc-axis i{width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.fc-axis .fc-blue{top:0}
+.fc-axis .fc-amber{bottom:0}
+.fc-axis em{height:9px;width:9px;top:7px;transform:translateX(-50%) rotate(45deg);background:#d5b9ff;outline:1px solid #16212f}
+.fc-axis i:after{content:'';position:absolute;left:4px;width:1px;background:var(--ink);height:6px;top:7px}
+.fc-axis .fc-amber:after{top:-4px}
+.fc-live .fc-op{display:inline-block;width:42px;font-size:12px;color:var(--green)}
+.fc-live div:last-child .fc-op{color:#d5b9ff}
+.fc-axial{color:var(--green)}
+@media(max-width:1100px){
+  .fc-live>div{font-size:13px}
+  .fc-live .fc-op{width:40px}
+}
+@media(max-width:680px){
+  .fc-panel .fc-sliders{order:-2}
+  .fc-panel .fc-control,.fc-panel .fc-planes{order:-3}
+  .fc-panel .fc-live{order:-1}
+}
+@media(max-width:370px){
+  .fc-live .fc-op{display:none}
+  .fc-legend [data-dashed]{display:none}
+}
+.fc-live .fc-axis b{position:absolute;left:50%;top:-11px;color:var(--dim);font-size:10px;font-weight:400;transform:translateX(-50%)}
+.fc-live .fc-axis{margin-top:7px}
