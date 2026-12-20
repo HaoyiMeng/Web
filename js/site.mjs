@@ -81,4 +81,50 @@ if (panel && recent.length) {
   });
 }
 
-
+// A non-modal reference panel. Keep study data and math rendering off the
+// critical path on pages that don't normally use them.
+const bookStyle=document.createElement('link');
+bookStyle.rel='stylesheet';
+bookStyle.href=new URL('../assets/equation-book.css?v=1',import.meta.url).href;
+document.head.append(bookStyle);
+const bookTab=document.createElement('button');
+bookTab.id='hs-book-tab';
+bookTab.type='button';
+bookTab.title='公式速查 · Alt + Q';
+bookTab.setAttribute('aria-label','打开公式速查');
+bookTab.setAttribute('aria-keyshortcuts','Alt+Q');
+bookTab.setAttribute('aria-expanded','false');
+bookTab.innerHTML='<span aria-hidden="true">∑</span>公式';
+document.body.append(bookTab);
+let book, loading=false;
+async function toggleBook(){
+  if(loading || document.querySelector('dialog:modal'))return;
+  if(!book){
+    loading=true;
+    bookTab.setAttribute('aria-busy','true');
+    try{
+      const {createBook}=await import('./equation-book.mjs?v=1');
+      book=createBook(bookTab);
+    }catch(error){
+      console.warn('Equation book unavailable',error);
+      bookTab.textContent='重试';
+      bookTab.title='公式加载失败，点击重试';
+      return;
+    }finally{
+      loading=false;
+      bookTab.removeAttribute('aria-busy');
+    }
+  }
+  book.toggle();
+}
+bookTab.addEventListener('click',toggleBook);
+window.addEventListener('keydown',event=>{
+  if(event.isComposing||event.repeat||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.altKey&&event.code==='KeyQ'){
+    event.preventDefault();
+    toggleBook();
+  }else if(event.key==='Escape'&&book?.isOpen()&&!document.querySelector('dialog:modal')){
+    event.preventDefault();
+    book.close();
+  }
+},true);
