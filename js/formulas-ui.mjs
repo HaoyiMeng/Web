@@ -1,5 +1,4 @@
-import {mountPairLesson} from './formulas-fluid-pairs.mjs';
-import {mountFluidLab} from './formulas-fluid-lab.mjs';
+import {mountFluidLab, mountStressLab} from './formulas-fluid-lab.mjs';
 import { formulas, formulaGroups } from './formulas-data.mjs';
 import { mathSymbol } from './math-notation.mjs';
 import { renderSequence } from './formulas-sequence.mjs';
@@ -93,15 +92,34 @@ function renderArticle(item) {
   detail.setAttribute('aria-labelledby','formula-title');
 }
 
+let disposeLab;
 function kinematicsLab(item) {
-  if(!item.chapters) return;
-  detail.innerHTML='<a class="formula-back" href="#">返回公式目录</a><header class="formula-detail-head"><h1 id="formula-title" class="formula-title" tabindex="-1">'+escape(item.name)+'</h1><p>'+escape(item.italian)+'</p></header><div class="formula-subcards">'+item.chapters.map((chapter,i)=>'<details class="formula-subcard" '+(i===0?'open':'')+'><summary><span class="formula-subcard-order">'+String(i+1).padStart(2,'0')+'</span><strong>'+escape(chapter.name)+'</strong></summary><div class="formula-subcard-body"><p>'+escape(chapter.question)+'</p>'+equations(chapter.equations)+chapter.steps.map(s=>'<h3>'+escape(s.title)+'</h3><p>'+escape(s.text)+'</p>'+equations(s.equations)).join('')+paragraphs(chapter.meaning)+(chapter.id==='shear-strain'?'<div data-pair="xy"></div><div data-pair="xz"></div><div data-pair="yz"></div>':'')+'<h3>'+escape(chapter.example.title)+'</h3><p>'+escape(chapter.example.text)+'</p>'+paragraphs(chapter.conditions)+'</div></details>').join('')+'</div><details class="formula-subcard"><summary>综合实验：完整九分量与六面应力</summary><section class="formula-section" data-fluid-lab></section></details><nav class="formula-related"><a href="#navier-stokes">继续：Navier–Stokes 方程</a><a href="#momentum">动量守恒</a></nav>';
-  mountPairLesson(detail.querySelector('[data-pair="xy"]'),0,1);
-  mountPairLesson(detail.querySelector('[data-pair="xz"]'),0,2);
-  mountPairLesson(detail.querySelector('[data-pair="yz"]'),1,2);
-  mountFluidLab(detail.querySelector('[data-fluid-lab]'));
+  detail.dataset.formulaGroup=item.group;
+  detail.innerHTML=`
+    <header class="fc-head">
+      <h1 id="formula-title" class="formula-title" tabindex="-1">${escape(item.name)}</h1>
+      <a class="formula-back" href="#">返回公式目录</a>
+    </header>
+    <section class="fc-lab" data-fluid-lab aria-label="三维流体微元实验"></section>
+    <div class="formula-subcards">${item.chapters.map((chapter,i)=>`
+      <details class="formula-subcard" ${location.hash==='#'+chapter.id?'open':''}>
+        <summary><span class="formula-subcard-order">${String(i+1).padStart(2,'0')}</span><strong>${escape(chapter.name)}</strong></summary>
+        <div class="formula-subcard-body">
+          <p>${escape(chapter.question)}</p>${equations(chapter.equations)}
+          ${chapter.steps.map(s=>'<h3>'+escape(s.title)+'</h3><p>'+escape(s.text)+'</p>'+equations(s.equations)).join('')}
+          ${paragraphs(chapter.meaning)}
+          <h3>${escape(chapter.example.title)}</h3><p>${escape(chapter.example.text)}</p>
+          ${paragraphs(chapter.conditions)}
+          ${chapter.id==='stress-divergence'?'<section data-traction></section>':''}
+        </div>
+      </details>`).join('')}</div>
+    <nav class="formula-related"><a href="#navier-stokes">继续：Navier–Stokes 方程</a><a href="#momentum">动量守恒</a></nav>`;
+  disposeLab=mountFluidLab(detail.querySelector('[data-fluid-lab]'));
+  mountStressLab(detail.querySelector('[data-traction]'));
 }
 function route(initial = false) {
+  disposeLab?.();
+  disposeLab=null;
   const id = location.hash.slice(1);
   const item = formulas.find((entry)=>entry.id===id || entry.chapters?.some(chapter=>chapter.id===id));
   if (item) {
