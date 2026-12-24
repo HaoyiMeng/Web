@@ -13,55 +13,115 @@
 <div><p class="eyebrow">AERODYNAMICS / 04 · 不可压缩黏性流动</p>
 <h1>平行板间的 Couette–Poiseuille 流<em lang="it">Corrente tra due piani paralleli</em></h1>
 <nav class="g-route" aria-label="本章路线"><a href="./incompressible-flow.html">4.1 控制方程</a><a href="./couette-poiseuille.html" aria-current="page">4.2 平行板流</a><a href="./hagen-poiseuille.html">4.3 圆管流</a></nav></div>
-<aside class="g-hero-note"><p class="g-eyebrow">4.2 / 平行板精确解</p><strong>两块板反向运动，流量会抵消吗？</strong><p>把壁面拖动和压差驱动分开看。调节压强梯度，观察速度剖面如何从直线弯成抛物线。</p></aside>
+<aside class="g-hero-note"><p class="g-eyebrow">4.2 / 平行板流</p><strong>两块板反向运动，中间那层流体会往哪边走？</strong><p>先算正中间的速度，再看整个截面每秒能送走多少流体。两个问题都要从速度分布 u(y) 入手。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#plates">01 · 先写速度和壁面条件</a><a href="#reduction">02 · 为什么压强梯度是常数</a><a href="#solution">03 · 两次积分与两个边界条件</a><a href="#profile">04 · 看压力怎样改变剖面</a><a href="#flux">05 · 积分求流量与平均速度</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#plates">01 · 已知什么，要求什么</a><a href="#reduction">02 · 从力平衡到压降与 G</a><a href="#solution">03 · 从二阶导数求回速度</a><a href="#profile">04 · 读懂速度剖面</a><a href="#flux">05 · 从各层速度算净流量</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="plates">
-<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>先写速度和壁面条件</h2></div>
-<p>两块无限宽的平板位于 y = ±h，间隙总高为 2h。取 x 向右，y 向上。上板以 +U 向右运动，下板以 −U 向左运动，U ≥ 0。考察恒物性、定常、充分发展的二维层流，忽略体力。</p>
-<div class="g-math"><small>无滑移 · 流体贴着壁面一起运动</small><span class="math-display" data-tex="\boldsymbol V=(u(y),0,0),\qquad u(h)=U,\quad u(-h)=-U">V = (u(y), 0, 0)，u(h) = U，u(−h) = −U</span></div>
-<p>充分发展意味着沿 x 走，速度剖面保持不变。沿 y 穿过间隙，速度却可以变化。<a href="./incompressible-flow.html#components">回看四行分量方程 ↗</a></p>
+<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>板的速度已知，中间各层有多快？</h2></div>
+<p>想象两块很宽的平板，中间充满黏性流体。上板向右，下板向左，速率同为 U。现在再让左端的压力高于右端。从下板往上看，要走到多高，流体才会从向左流变成向右流？</p>
+<svg viewBox="0 0 360 174" role="img" aria-label="上板在 y=h 向右运动，下板在 y=−h 向左运动。原点在左端中线，x 向右，y 向上。示例中左端压力比右端高。" style="display:block;width:100%;max-width:640px;margin:1.2em auto;background:#111e2a;border-radius:12px;font:11px system-ui">
+<path fill="#163340" d="M56 39H321V135H56Z"/>
+<path stroke="#aac1ce" stroke-width="4" d="M56 37H321M56 137H321"/>
+<path stroke="#7296ac" stroke-dasharray="4 4" d="M56 87H321M321 39V135"/>
+<path fill="none" stroke="#bfd3df" d="M56 136V13m-4 6 4-6 4 6M321 87h23l-6-4m6 4-6 4"/>
+<path fill="none" stroke="#78e1cc" stroke-width="2" d="M140 22H221l-7-4m7 4-7 4"/>
+<path fill="none" stroke="#ffcf88" stroke-width="2" d="M221 152H140l7-4m-7 4 7 4"/>
+<g fill="#e1edf4"><text x="66" y="17">y</text><text x="346" y="91">x</text><text x="16" y="41">+h</text><text x="22" y="91">0</text><text x="16" y="141">−h</text><text x="67" y="60">p(0)</text><text x="289" y="60">p(L)</text><text x="139" y="80">中心层  u(0) = ?</text><text x="124" y="116">两板间距  2h</text><text x="231" y="26" fill="#78e1cc">+U</text><text x="107" y="156" fill="#ffcf88">−U</text></g></svg>
+<p>取中线为 y = 0，向上为正。沿 x 走是顺着板面，沿 y 走才会从一层换到另一层。大写 U 是已知的板速大小，小写 u 是待求的流体速度分量，正负表示左右方向。</p>
+<h3>先确定速度剖面的两个端点</h3>
+<p>无滑移意味着紧贴板面的流体和板一起运动。因此即使有向右的压力驱动，紧贴下板的流体仍然向左。这给了我们两个边界条件。</p>
+<div class="g-math"><small>无滑移条件</small><span class="math-display" data-tex="u(h)=+U,\qquad u(-h)=-U">u(h) = U，u(−h) = −U</span></div>
+<h3>为什么只需要求 u(y)？</h3>
+<p>考虑远离入口和侧边的定常、充分发展的二维层流。定常意味着固定在一点观察，速度不随时间变。充分发展意味着沿 x 换一个截面，速度剖面不变，即 ∂u/∂x = 0。沿板宽方向也没有变化。</p>
+<p>再用 <a href="./incompressible-flow.html#mass">4.1 的不可压缩连续性方程</a>。既然 ∂u/∂x = 0，横向速度 v 就满足 ∂v/∂y = 0。它在同一截面上处处相同，而板面不允许流体穿透，所以 v 处处为零。所以速度场可写成 V = (u(y), 0, 0)。每个微团始终留在同一高度。</p>
+<div class="g-hint"><strong>问题缩小了。</strong> 给定半间距 h、板速 U、动力黏度 μ，以及相距 L 的两截面的压力 p(0) 和 p(L)，求各层速度 u(y)。本节取常密度、恒黏度的牛顿流体，忽略体力。</div>
 </section>
 <section class="g-section" id="reduction">
-<div class="g-section-head"><p class="g-eyebrow">02 / REDUCTION</p><h2>为什么压强梯度是常数</h2></div>
-<ol><li><strong>连续性</strong>　uₓ = 0，v = w = 0，无散条件自动满足。</li><li><strong>横向动量</strong>　y、z 方向速度处处为零，又没有体力，因此 pᵧ = p_z = 0，只剩 p(x)。</li><li><strong>流向动量</strong>　定常消去 uₜ。充分发展使 u uₓ = 0，无横向速度使 v uᵧ = w u_z = 0。黏性项只剩 μuᵧᵧ。</li></ol>
-<div class="g-math"><small>沿 x 的压力驱动与黏性扩散平衡</small><span class="math-display" data-tex="0=-\frac{\mathrm dp}{\mathrm dx}+\mu\frac{\mathrm d^2u}{\mathrm dy^2}">0 = −dp/dx + μ d²u/dy²</span></div>
-<p>左边的压力导数只随 x 变，右边的速度曲率只随 y 变。固定 y 改变 x，等式仍须成立，故两者只能等于同一个常数。</p>
-<div class="g-math"><small>定义 G · 正值表示顺流向降压</small><span class="math-display" data-tex="\mu u&#x27;&#x27;(y)=\frac{\mathrm dp}{\mathrm dx}=-G,\qquad p(x)=p_0-Gx">μu″ = dp/dx = −G，p(x) = p₀ − Gx</span></div>
-<p>这一步没有假设雷诺数很小。非线性项在所选速度场中恰好为零。</p>
+<div class="g-section-head"><p class="g-eyebrow">02 / MOMENTUM</p><h2>两端的压力怎么决定速度剖面的形状？</h2></div>
+<h3>从 4.1 的动量平衡出发</h3>
+<p>同一个微团一直留在同一高度，沿 x 也遇不到速度变化，因此它的加速度为零。不同高度的微团仍然可以有不同速度。这里对流项恰好为零，无须假设雷诺数很小。</p>
+<p>横向没有运动，也没有体力，横向动量方程给出 ∂p/∂y = ∂p/∂z = 0。因此整个截面共用一个压力 p(x)。沿 x 方向，牛顿第二定律要求每一层的压力作用和净黏性力抵消。</p>
+<div class="g-math"><small>每单位体积的合力为零</small><span class="math-display" data-tex="0=-\frac{dp}{dx}+\frac{d\tau_{xy}}{dy}">0 = −dp/dx + dτₓᵧ/dy</span></div>
+<p>为什么要对剪应力求导？作用在薄层上表面的剪应力要减去下表面的剪应力，差值除以厚度再取极限，就是单位体积的净黏性力。用 <a href="./incompressible-flow.html#lesson-summary">4.1 的本构关系</a> τₓᵧ = μ du/dy，再对 y 求一次导数，便得到净黏性力密度。下文的撇号都表示对 y 求导。</p>
+<div class="g-math"><small>代入剪应力，再把压力项移到左边</small><span class="math-display" data-tex="\frac{dp}{dx}=\mu\frac{d^2u}{dy^2}=\mu u''(y)">dp/dx = μ d²u/dy² = μu″(y)</span></div>
+<h3>为什么这两边一定是常数？</h3>
+<p>先固定在中心层 y = 0。右边是一个确定的数 μu″(0)。无论走到哪个 x，左边的 dp/dx 都得等于这个数，所以沿整段流道压力梯度不变。再固定一个截面看所有高度，每一层的 μu″ 也都得等于这个数。</p>
+<h3>现在定义 G，方便用两端压力算出这个常数</h3>
+<p>左端压力高时，沿 x 向右走，压力在下降，dp/dx 是负数。我们希望把向右的压力驱动写成正数，所以<strong>人为定义 G 为压力梯度的相反数</strong>。它表示每单位长度的压降，单位是 Pa/m。</p>
+<div class="g-math"><small>定义 G，再代回动量方程</small><span class="math-display" data-tex="G\equiv-\frac{dp}{dx},\qquad \mu u''(y)=-G">G ≡ −dp/dx，μu″(y) = −G</span></div>
+<p>要从两端压力求 G，就把 dp/dx = −G 从左端 x = 0 积分到位置 x。因为 G 是常数，压力每走一米都改变相同的量。记 p₀ = p(0)，积分中的 ξ 表示从 0 走到 x 途中经过的位置。</p>
+<div class="g-math"><small>沿 x 积分，得到压力分布</small><span class="math-display" data-tex="\begin{aligned}p(x)-p_0&amp;=\int_0^x(-G)\,d\xi=-Gx\\p(x)&amp;=p_0-Gx\end{aligned}">p(x) − p₀ = −Gx，所以 p(x) = p₀ − Gx</span></div>
+<p>把 x 换成两截面的距离 L，移项就能用已知数据算出 G。若 G = 0，两端等压。若 G &lt; 0，压力沿 x 升高，压力作用向左。</p>
+<div class="g-math"><small>由两端压力确定驱动力</small><span class="math-display" data-tex="\boxed{G=\frac{p(0)-p(L)}{L}}">G = [p(0) − p(L)]/L</span></div>
+<div class="g-card"><h3>算例 ①　先求 G</h3><p>两截面相距 2 m，压力从 100 Pa 降到 80 Pa。总压降是 20 Pa，平均每米降 10 Pa。因此 G = +10 Pa/m，而 dp/dx = −10 Pa/m。接下来取 μ = 0.1 Pa·s，h = 0.01 m，U = 0.005 m/s。</p></div>
 </section>
 <section class="g-section" id="solution">
-<div class="g-section-head"><p class="g-eyebrow">03 / INTEGRATION</p><h2>两次积分与两个边界条件</h2></div>
-<div class="g-math"><small>先除以 μ，再沿 y 积分两次</small><span class="math-display" data-tex="\begin{aligned}u&#x27;(y)&amp;=-Gy/\mu+C_1\\u(y)&amp;=-Gy^2/(2\mu)+C_1y+C_2\end{aligned}">u′ = −Gy/μ + C₁，u = −Gy²/(2μ) + C₁y + C₂</span></div>
-<div class="g-math"><small>代入上下板 · 相减求斜率，相加求截距</small><span class="math-display" data-tex="\begin{aligned}U&amp;=-Gh^2/(2\mu)+C_1h+C_2\\-U&amp;=-Gh^2/(2\mu)-C_1h+C_2\\C_1&amp;=U/h,\quad C_2=Gh^2/(2\mu)\end{aligned}">±U = −Gh²/(2μ) ± C₁h + C₂，C₁ = U/h，C₂ = Gh²/(2μ)</span></div>
-<div class="g-math"><small>Couette–Poiseuille · 线性项加抛物线项</small><span class="math-display" data-tex="\boxed{u(y)=\frac{U}{h}y+\frac{G}{2\mu}(h^2-y^2)}">u(y) = Uy/h + G(h² − y²)/(2μ)</span></div>
-<div class="g-two"><div class="g-card"><h3>G = 0 · 纯 Couette 流</h3><p>两板反向拖动流体，速度线性变化。中心速度为零，剪应力 μU/h 处处相同。</p></div><div class="g-card"><h3>U = 0 · 平面 Poiseuille 流</h3><p>两板静止，压力驱动流体。若 G &gt; 0，速度在中心达到最大值 Gh²/(2μ)，两壁为零。</p></div></div>
-<p>这两项能叠加，原因是简化后的常微分方程和边界条件都是线性的。一般的 Navier–Stokes 解不能随意叠加。</p>
+<div class="g-section-head"><p class="g-eyebrow">03 / INTEGRATION</p><h2>知道了 u″，怎样求回每层的速度？</h2></div>
+<p>刚才沿 x 积分求的是压力。现在转过来，沿 y 从下板看向上板。已知 μu″ = −G，除以 μ 就得到 u″ = −G/μ。它告诉我们速度剖面的斜率变化得多快，离速度本身还差两次积分。</p>
+<h3>第一次积分，得到斜率 u′</h3>
+<p>对 y 而言，−G/μ 是常数。常数积分后乘一个 y。由于任何常数求导都为零，单凭 u″ 无法知道原来的斜率在 y = 0 是多少，先把它记作 C₁。</p>
+<div class="g-math"><small>C₁ 是中心处的速度梯度</small><span class="math-display" data-tex="u'(y)=\int\left(-\frac G\mu\right)dy=-\frac G\mu y+C_1">u′(y) = −Gy/μ + C₁</span></div>
+<h3>第二次积分，得到速度 u</h3>
+<p>这一回有两项。第一项里的 y 积分变成 y²/2，第二项 C₁ 积分变成 C₁y。再加一个新的常数 C₂。令 y = 0 就能看到，C₂ 正是开头要找的中心速度。</p>
+<div class="g-math"><small>C₂ 是中心处的速度</small><span class="math-display" data-tex="\begin{aligned}u(y)&amp;=\int\left(-\frac G\mu y+C_1\right)dy\\&amp;=-\frac{G}{2\mu}y^2+C_1y+C_2\end{aligned}">u(y) = −Gy²/(2μ) + C₁y + C₂</span></div>
+<h3>两个常数，恰好有两个已知的壁面速度</h3>
+<p>把 y = h 和 y = −h 分别代进去。注意 (−h)² = h²，所以两行里的二次项完全相同，只有一次项 C₁y 变号。</p>
+<div class="g-math"><small>第一行对应上板，第二行对应下板</small><span class="math-display" data-tex="\begin{aligned}U&amp;=-\frac{Gh^2}{2\mu}+C_1h+C_2\\-U&amp;=-\frac{Gh^2}{2\mu}-C_1h+C_2\end{aligned}">U = −Gh²/(2μ) + C₁h + C₂；−U = −Gh²/(2μ) − C₁h + C₂</span></div>
+<p><strong>上式减下式。</strong> 两行相同的二次项和 C₂ 抵消。左边是 U − (−U)，右边只剩 C₁h − (−C₁h)。</p>
+<div class="g-math"><small>两板的速度差确定 C₁</small><span class="math-display" data-tex="2U=2C_1h\quad\Rightarrow\quad C_1=\frac Uh">2U = 2C₁h，所以 C₁ = U/h</span></div>
+<p><strong>两式相加。</strong> 这次 C₁h 和 −C₁h 抵消，左边 U + (−U) = 0。二次项出现两次，C₂ 也出现两次。</p>
+<div class="g-math"><small>解出中心速度 C₂</small><span class="math-display" data-tex="0=-\frac{Gh^2}{\mu}+2C_2\quad\Rightarrow\quad C_2=\frac{Gh^2}{2\mu}">0 = −Gh²/μ + 2C₂，所以 C₂ = Gh²/(2μ)</span></div>
+<p>把两个常数放回 u(y)，再把含 G 的两项合并。现在就能分清板和压差各自贡献了多少速度。</p>
+<div class="g-math"><small>平行板间的速度分布</small><span class="math-display" data-tex="\begin{aligned}u(y)&amp;=-\frac{Gy^2}{2\mu}+\frac Uh y+\frac{Gh^2}{2\mu}\\&amp;=\underbrace{\frac Uh y}_{\text{Couette}}+\underbrace{\frac{G}{2\mu}(h^2-y^2)}_{\text{Poiseuille}}\end{aligned}">u(y) = Uy/h + G(h² − y²)/(2μ)</span></div>
+<div class="g-two"><div class="g-card"><h3>只让板动，令 G = 0</h3><p>第一项是一条连接两块板壁速的直线。板等速反向，中心速度为零。速度梯度处处等于 U/h，所以剪应力处处等于 μU/h。</p></div><div class="g-card"><h3>只施加压差，令 U = 0</h3><p>第二项在两壁都为零。若 G &gt; 0，它在中间最大，两板之间每一层都向右流动，速度剖面是一条抛物线。</p></div></div>
+<p>可以把这两个解相加，因为这里的方程和边界条件都是线性的。直线项的二阶导数为零，不改变压力所要求的 u″。抛物线项在两端为零，不改变壁速。这也给了我们一个验算办法。一般的 Navier–Stokes 方程含有非线性对流项，不能照搬这种叠加。</p>
+<div class="g-card"><h3>算例 ②　中间那层向哪边走？</h3><p>在 y = 0，板速贡献恰好为零。代入前面的数据，u(0) = 10 × 0.01² ÷ (2 × 0.1) = 0.005 m/s。中心层向右，速度刚好等于上板速度 U。紧贴下板的流体却向左，所以两者之间必定有一层速度为零。下一张图就能找到它。</p></div>
 </section>
 <section class="g-section" id="profile">
-<div class="g-section-head"><p class="g-eyebrow">04 / INTERACTIVE</p><h2>看压力怎样改变剖面</h2></div>
-<p>当 U &gt; 0 时，用 η = y/h 表示位置。课件中的无量纲压力参数 P 等于压力驱动的中心速度除以壁速。P 为正时压强沿 x 下降，P 为负时则相反。</p>
-<div class="g-math"><small>无量纲形式 · 静止壁面改用有量纲解</small><span class="math-display" data-tex="P=-\frac{h^2}{2\mu U}\frac{\mathrm dp}{\mathrm dx},\qquad\frac uU=\eta+P(1-\eta^2)">P = Gh²/(2μU)，u/U = η + P(1 − η²)</span></div>
+<div class="g-section-head"><p class="g-eyebrow">04 / INTERACTIVE</p><h2>哪一层在往回流，哪一层最快？</h2></div>
+<p>为了让不同间距、不同板速的流动能画在同一张图上，取 U &gt; 0，用 h 作长度单位、U 作速度单位。我们把相对高度记为 η = y/h，下板、中心、上板就分别在 −1、0、1。</p>
+<p>把 y = hη 代入速度公式，再把每一项除以 U。括号前的系数恰好等于中心速度与板速之比。为方便调节，定义这个比值为大写 P。</p>
+<div class="g-math"><small>先换单位，再给系数命名</small><span class="math-display" data-tex="\begin{aligned}\frac{u}{U}&amp;=\eta+\frac{Gh^2}{2\mu U}(1-\eta^2)\\P&amp;\equiv\frac{Gh^2}{2\mu U}=\frac{u(0)}{U}\\\frac{u}{U}&amp;=\eta+P(1-\eta^2)\end{aligned}">P = Gh²/(2μU) = u(0)/U，u/U = η + P(1 − η²)</span></div>
+<p><strong>别把 P 和 p 混淆。</strong> 小写 p 是压力，单位 Pa。大写 P 是两个速度的比值，没有单位。上面的算例中，中心速度等于 U，所以图中选择 P = 1。</p>
+<p>读图时先选一个高度，再沿水平方向看曲线。横轴表示速度，不是流道长度。曲线在零速竖线右边表示向右流，左边表示向左流。两线相交的位置就是静止层。</p>
 <div class="vf-lab" data-flow="plates" hidden>
 <div class="vf-switch"><button type="button" data-preset="0">纯剪切</button><button type="button" data-preset="1">顺压梯度</button><button type="button" data-preset="-1">逆压梯度</button><button type="button" data-preset="fixed">静止双壁</button></div>
 <label>压力参数 P <output for="drive"></output><input type="range" min="-2" max="2" step=".05" value="1" id="drive"></label>
 <svg viewBox="0 0 360 236" role="img" aria-label="纵坐标为板间位置，横坐标为速度。箭头表示流动方向和大小。"></svg>
 <div class="vf-result" aria-live="polite"></div></div>
-<p>试把 P 由 0 调到 1。两端速度锁在壁速上，中心速度从 0 变成 U。对剖面求导可得斜率 1 − 2Pη，因此只有 |P| &gt; 1/2 时，极值点才移入两板之间。P = 1 时峰值在 y = h/2，达到 1.25U。</p>
+<ol><li><strong>先选纯剪切。</strong> P = 0，静止层在中心。上下两半的流体等量反向流动。</li><li><strong>再选顺压梯度。</strong> P = 1，两个端点没有移动，中心向右移到 u/U = 1。要找静止层，令 u/U = 0，得到 η + 1 − η² = 0。两个根中只有 η = (1 − √5)/2 ≈ −0.618 落在板间。算例中，这一层距下板约 3.82 mm。它下方的流体向左，上方的流体向右。</li><li><strong>换成逆压梯度。</strong> P = −1，压力推动流体向左。上板附近仍然向右，截面的净流向却已经向左。</li></ol>
+<p>选“静止双壁”时，U = 0，不能再除以 U。图中取 G &gt; 0，改用中心最大速度作单位，此时 u/uₘₐₓ = 1 − η²，压力参数滑块会停用。</p>
+<details><summary>为什么算例中最快的一层比上板还快？</summary><p>上板规定了端点速度，压差还能推动内部流体。要找内部峰值，对无量纲速度关于 η 求导，令斜率为零。</p>
+<div class="g-math"><small>寻找剖面内部的极值点</small><span class="math-display" data-tex="\frac{d(u/U)}{d\eta}=1-2P\eta=0\quad\Rightarrow\quad\eta_*=\frac{1}{2P}">1 − 2Pη = 0，所以 η* = 1/(2P)</span></div>
+<p>只有 |P| &gt; 1/2，极值点才在两板之间。P = 1 时，η = 1/2，代入得到 u/U = 1/2 + 1 − 1/4 = 1.25。最快的一层在中心和上板的正中间。若 P &lt; −1/2，内部极值则是速度的最小值。</p></details>
 </section>
 <section class="g-section" id="flux">
-<div class="g-section-head"><p class="g-eyebrow">05 / FLOW RATE</p><h2>积分求流量与平均速度</h2></div>
-<p>沿板宽取一米，流量按单位宽度记为 q（课件记 Q）。线性项是奇函数，上下半区积分抵消。压力项是偶函数，两边贡献相同。</p>
-<div class="g-math"><small>单位宽度体积流量 · m²/s</small><span class="math-display" data-tex="\begin{aligned}q&amp;=\int_{-h}^h u(y)\,\mathrm dy\\&amp;=\frac{G}{2\mu}\left[h^2y-\frac{y^3}{3}\right]_{-h}^{h}=\frac{2Gh^3}{3\mu}\end{aligned}">q = ∫₋ₕʰ u dy = G[h²y − y³/3]₋ₕʰ/(2μ) = 2Gh³/(3μ)</span></div>
-<div class="g-math"><small>截面平均速度与反算压降</small><span class="math-display" data-tex="\bar u=\frac q{2h}=\frac{Gh^2}{3\mu},\qquad\frac{\mathrm dp}{\mathrm dx}=-\frac{3\mu q}{2h^3}">ū = q/(2h) = Gh²/(3μ)，dp/dx = −3μq/(2h³)</span></div>
-<p>若宽度为 b 且忽略侧壁效应，实际体积流量为 Q = bq。对静止双壁、G &gt; 0 的平面 Poiseuille 流，平均速度为中心最大速度的 2/3。</p>
+<div class="g-section-head"><p class="g-eyebrow">05 / FLOW RATE</p><h2>一部分向左，一部分向右，净流量怎么算？</h2></div>
+<p>想象在流道中切一个垂直于 x 的截面。在高度 y 取一条宽 b、厚 dy 的窄条，面积是 b dy。单位时间穿过窄条的体积流量是 dQ = u(y) b dy。向右算正，向左算负。</p>
+<p>把所有窄条相加就得到体积流量 Q。为了让结果与取多宽无关，先除以 b，记单位宽度的净流量为 q（课件中记作 Q）。</p>
+<div class="g-math"><small>先求单位宽度流量，单位 m²/s</small><span class="math-display" data-tex="q=\frac Qb=\int_{-h}^{h}u(y)\,dy">q = Q/b = ∫₋ₕʰ u(y) dy</span></div>
+<h3>为什么最后的流量公式里没有 U？</h3>
+<p>把速度拆成刚才的两项。在 +y 和 −y 取两条同样厚的窄条。板拖动产生的速度恰好一正一负，压差产生的速度却完全相同。因此第一项相互抵消，第二项只需算上半区再乘 2。</p>
+<div class="g-math"><small>板的贡献为零，压差的贡献上下相等</small><span class="math-display" data-tex="\begin{aligned}q_{\rm wall}&amp;=\frac Uh\left[\frac{y^2}{2}\right]_{-h}^{h}=0\\q_{\rm pressure}&amp;=2\int_0^h\frac G{2\mu}(h^2-y^2)\,dy\\&amp;=\frac G\mu\left[h^2y-\frac{y^3}{3}\right]_0^h\\&amp;=\frac G\mu\left(h^3-\frac{h^3}{3}\right)\end{aligned}">q 壁面 = 0，q 压差 = G(h³ − h³/3)/μ</span></div>
+<p>两项相加得到 q。再想象把截面内所有速度换成同一个速度，同时保持流量不变。这个速度就是平均速度，所以用 q 除以整个间隙 2h。</p>
+<div class="g-math"><small>净流量与截面平均速度</small><span class="math-display" data-tex="q=\frac{2Gh^3}{3\mu},\qquad\bar u=\frac{q}{2h}=\frac{Gh^2}{3\mu}">q = 2Gh³/(3μ)，平均速度 = Gh²/(3μ)</span></div>
+<div class="g-card"><h3>算例 ③　每秒实际送走多少流体？</h3><p>代入 G = 10 Pa/m、h = 0.01 m、μ = 0.1 Pa·s，得到 q ≈ 6.67 × 10⁻⁵ m²/s。若取 1 m 宽且忽略侧壁效应，Q = bq ≈ 66.7 mL/s，净流向向右。平均速度约为 0.00333 m/s，除以 U 正好是图里的 0.667。</p></div>
+<details><summary>反过来，给定目标流量，需要多大压降？</summary><p>从 q 的公式解出 G，再乘流道长度 L。记 Δp = p(0) − p(L)。</p>
+<div class="g-math"><small>保持板速等大反向</small><span class="math-display" data-tex="\frac{dp}{dx}=-\frac{3\mu q}{2h^3},\qquad\Delta p=\frac{3\mu Lq}{2h^3}">dp/dx = −3μq/(2h³)，Δp = 3μLq/(2h³)</span></div>
+<p>在相同黏度和长度下，保持 q 不变，若把间隙缩小到一半，所需压降就变成原来的 8 倍。</p></details>
 </section>
 <section class="g-section" id="lesson-summary">
-<div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>结论与自检</h2></div>
-<div class="g-hint">壁面速度决定线性部分，压强梯度决定曲率。只有在这里等速反向的条件下，两块板对净流量的贡献才恰好抵消。净流量为零时仍然可以有剪切和耗散。</div>
-<details><summary>若只有上板以 U 运动，下板静止，还能用 q = 2Gh³/(3μ) 吗？</summary><p>需要加上壁面拖动的流量。线性项变为 U(y + h)/(2h)，跨越间隙积分得到 Uh。此时即使没有压差，仍有流体向右输送。</p></details>
+<div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>做题时先看两块板怎么动</h2></div>
+<p>以下结果适用于本节的定常、充分发展、恒黏度不可压缩牛顿流体平行板层流。忽略体力，两板位于 ±h，速度分别为 +U 和 −U。</p>
+<div class="g-math"><small>已知压降和板速，求任意高度的速度</small><span class="math-display" data-tex="\boxed{u(y)=\frac Uh y+\frac{G}{2\mu}(h^2-y^2)}">u(y) = Uy/h + G(h² − y²)/(2μ)</span></div>
+<p>先算 G = [p(0) − p(L)]/L。检查 y = ±h 时压差项是否消失，再看 y = 0 时板速项是否消失。两项分别控制端点速度和中心速度。</p>
+<div class="g-math"><small>求剪应力就求导，求净流量就积分</small><span class="math-display" data-tex="\begin{aligned}\tau_{xy}&amp;=\mu u'(y)=\frac{\mu U}{h}-Gy\\q&amp;=\int_{-h}^h u(y)\,dy=\frac{2Gh^3}{3\mu}\end{aligned}">τₓᵧ = μU/h − Gy，q = 2Gh³/(3μ)</span></div>
+<p><strong>板速会改变剪应力，等速反向的两板却不会改变净流量。</strong> 令 G = 0 就能看到，q = 0，但只要板在运动，剪应力 μU/h 仍然存在，流体仍有黏性耗散。</p>
+<details><summary>自检一　如果下板停住，上板仍向右，净流量公式还能直接用吗？</summary><p>不能。现在两端速度从 0 变到 U，线性项改为 U(y + h)/(2h)，平均值为 U/2。乘以间隙 2h 得到额外流量 Uh。因此 q = Uh + 2Gh³/(3μ)。</p></details>
+<details><summary>自检二　双壁静止、G &gt; 0 时，平均速度是最大速度的几倍？</summary><p>令 U = 0，中心最大速度为 Gh²/(2μ)，平均速度为 Gh²/(3μ)。两式相除得到 2/3。这个比例取决于截面几何，下一节会看到圆管的结果不同。</p></details>
+<div class="g-hint"><strong>带到 4.3 的方法</strong>　先由轴向动量平衡求速度，再按截面面积积分求流量。平板间取宽 b 的窄条，面积为 b dy。圆管里，离轴线同样远的流体围成一圈，薄环面积变为 2πr dr。换成圆管后，黏性力项也要按圆柱坐标重新写。</div>
 </section>
 <nav class="g-link-row" aria-label="继续阅读"><a href="./incompressible-flow.html">← 控制方程</a><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./hagen-poiseuille.html">下一节 · 圆管流 →</a></nav></div></div>
 <footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>
