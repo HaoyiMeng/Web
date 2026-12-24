@@ -13,54 +13,148 @@
 <div><p class="eyebrow">AERODYNAMICS / 04 · 不可压缩黏性流动</p>
 <h1>圆管层流与沿程压降<em lang="it">Flusso di Hagen–Poiseuille</em></h1>
 <nav class="g-route" aria-label="本章路线"><a href="./incompressible-flow.html">4.1 控制方程</a><a href="./couette-poiseuille.html">4.2 平行板流</a><a href="./hagen-poiseuille.html" aria-current="page">4.3 圆管流</a></nav></div>
-<aside class="g-hero-note"><p class="g-eyebrow">4.3 / 圆管精确解</p><strong>同样是抛物线，平均速度为什么变了？</strong><p>沿半径取一圈流体，算出它对流量的贡献，再由流量反推压降和 Darcy 摩阻系数。</p></aside>
+<aside class="g-hero-note"><p class="g-eyebrow">4.3 / 圆管流</p><strong>同样是抛物线，为什么平板间的平均速度是峰值的 2/3，圆管里却只有 1/2？</strong><p>先算每一层流体走多快，再算这一层占了多少截面积。两次计算都要用到圆的几何关系。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#pipe">01 · 从平板换到圆管</a><a href="#axis">02 · 为什么对数项必须消失</a><a href="#rings">03 · 平均速度为何只有一半</a><a href="#darcy">04 · 从压降推出 64/Re</a><a href="#lesson-summary">05 · 算例与结论</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#pipe">01 · 已知压降，要求什么</a><a href="#stress">02 · 画出圆柱的受力</a><a href="#axis">03 · 从剪应力求速度</a><a href="#rings">04 · 从薄环算流量</a><a href="#darcy">05 · 反求压降与 64/Re</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="pipe">
-<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>从平板换到圆管</h2></div>
-<p>半径 R、直径 D = 2R 的直圆管内，取 z 沿管轴，r 从中心向外。考虑定常、不可压缩、恒物性、充分发展的轴对称层流，无旋流，忽略体力。以下取顺流压降 G &gt; 0。</p>
-<div class="g-math"><small>轴向速度简记为 u · 管壁静止</small><span class="math-display" data-tex="(v_r,v_\theta,v_z)=(0,0,u(r)),\quad u(R)=0,\quad |u(0)|&lt;\infty">(vᵣ, vθ, v_z) = (0, 0, u(r))，u(R) = 0，中心速度有限</span></div>
-<p>连续性自动满足，径向和周向动量方程给出 p = p(z)。流体沿 z 运动，速度只随 r 变化，因此对流加速度仍为零。与<a href="./couette-poiseuille.html#reduction">平行板流</a>相比，变化的是黏性扩散项。</p>
-<div class="g-math"><small>圆柱坐标 · 只保留径向导数</small><span class="math-display" data-tex="\nabla^2u=\frac1r\frac{\mathrm d}{\mathrm dr}\left(r\frac{\mathrm du}{\mathrm dr}\right)=u&#x27;&#x27;+\frac{u&#x27;}r">∇²u = (1/r) d(ru′)/dr = u″ + u′/r</span></div>
-<p>一段圆柱面的面积随 r 增大。即使内外表面上的剪应力相近，作用的面积也不同。这就是求径向净作用时，导数里面要乘 r 的几何原因。</p>
-<div class="g-math"><small>轴向动量平衡 · G = Δp/L</small><span class="math-display" data-tex="\frac{\mu}{r}\frac{\mathrm d}{\mathrm dr}(ru&#x27;)=\frac{\mathrm dp}{\mathrm dz}=-G,\quad p(z)=p_0-Gz">μ(ru′)′/r = dp/dz = −G，p(z) = p₀ − Gz</span></div>
+<div class="g-section-head"><p class="g-eyebrow">01 / GEOMETRY</p><h2>在一根静止的直管里，什么推动流体向前？</h2></div>
+<p>回到<a href="./couette-poiseuille.html#solution">上一节的平板流</a>，让两块板都停下来，只保留左高右低的压力差。现在把流道换成一根圆管，管壁仍然静止。给定两端的压力，能算出每秒有多少流体通过管道吗？</p>
+<p>要算流量，得先知道截面上各处的速度。平板间用高度 y 区分流层，圆管里用每个点到轴线的距离 r。同一半径上的点围成一个圆，轴对称意味着这一圈的轴向速度相同。</p>
+<svg viewBox="0 0 360 152" role="img" aria-label="左图为纵剖面，流体沿 z 从高压端流向低压端。右图为横截面，管轴为 r 等于零，管壁为 r 等于 R。虚线表示同一个半径上的流体。" style="display:block;width:100%;max-width:680px;margin:1.2em auto;background:#111e2a;border-radius:12px;font:11px system-ui">
+<rect x="16" y="34" width="181" height="84" fill="#163340"/><circle cx="293" cy="76" r="42" fill="#163340" stroke="#bfd3df" stroke-width="2.5"/>
+<path stroke="#bfd3df" stroke-width="3" d="M16 33H197M16 119H197"/>
+<g fill="none" stroke="#78e1cc" stroke-dasharray="4 3"><path d="M16 52H197M16 100H197"/><circle cx="293" cy="76" r="24"/></g>
+<path stroke="#a9becb" stroke-dasharray="3 3" d="M16 76H197"/><g stroke="#ffcf88" stroke-width="1.7" fill="none"><path d="M70 76H145l-6-4m6 4-6 4M293 76h24M293 76V34"/><circle cx="293" cy="76" r="2" fill="#ffcf88"/></g>
+<g fill="#e1edf4"><text x="16" y="21">p(0) 高</text><text x="152" y="21">p(L) 低</text><text x="276" y="21">横截面</text><text x="100" y="69" fill="#ffcf88">+z</text><text x="300" y="49">R</text><text x="305" y="71">r</text><text x="266" y="89">轴心</text><text x="61" y="140">两截面相距 L</text><text x="256" y="140">直径 D = 2R</text></g></svg>
+<p><strong>先分清 R 和 r。</strong> 大写 R 是给定的管内半径，小写 r 是你选的位置，取值从轴心的 0 到管壁的 R。取 z 沿管轴向右，轴向速度记作 u，正值表示向右。</p>
+<h3>为什么速度只写成 u(r)，压力却写成 p(z)？</h3>
+<p>取一段远离入口的等直径直管。流体是不可压缩牛顿流体，密度 ρ、动力黏度 μ 恒定。考虑定常、充分发展的轴对称层流，忽略体力，流体不绕管轴转动。</p>
+<ul><li><strong>看速度。</strong> 充分发展意味着沿 z 换一个截面，速度剖面不变。取一段半径为 r 的同轴流体柱，两端流进、流出的量相等。按质量守恒，侧面净流量只能为零。轴对称且充分发展，整个侧面的径向速度都一样，所以径向速度处处为零。流体只沿轴向走，每个微团保持自己的半径，轴向加速度为零。</li><li><strong>看压力。</strong> 径向和周向都没有加速度，也没有相应的黏性力和体力，动量平衡给出这两个方向的压力梯度为零。同一截面上压力相同，沿 z 却可以下降。</li></ul>
+<p>沿用 4.2 的符号。先把两截面的压力差记作 Δp，再把<strong>这段管道每单位长度的压降</strong>记作 G。以下取左端压力较高，即 G &gt; 0。</p>
+<div class="g-math"><small>定义压降（Pa）与单位长度压降（Pa/m）</small><span class="math-display" data-tex="\Delta p=p(0)-p(L),\qquad G=\frac{\Delta p}{L}">Δp = p(0) − p(L)，G = Δp/L</span></div>
+<div class="g-card"><h3>贯穿本节的例题</h3><p>一根内径 10 mm 的管子，取充分发展区内长 2 m 的一段。两端压降为 64 Pa，流体的 μ = 0.001 Pa·s，ρ = 1000 kg/m³。先换算出 R = 0.005 m、G = 32 Pa/m。接下来求中心速度、流量，最后用平均速度把这 64 Pa 反算回来。</p></div>
+</section>
+<section class="g-section" id="stress">
+<div class="g-section-head"><p class="g-eyebrow">02 / MOMENTUM</p><h2>先不求速度，看看压力被什么力抵消了</h2></div>
+<p>在流体里想象一个半径为 r、长为 L 的同轴圆柱。它包住从轴心到 r 的所有流体。你可以自由选择 r，只有取 r = R 时，它的侧面才恰好贴着管壁。</p>
+<svg viewBox="0 0 360 172" role="img" aria-label="取出半径 r、长度 L 的流体圆柱。左端压力向右，右端压力向左，外层流体在整个圆柱侧面向左拖拽。" style="display:block;width:100%;max-width:640px;margin:1.2em auto;background:#111e2a;border-radius:12px;font:11px system-ui">
+<defs><marker id="force-p" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#78e1cc" d="M0 0L5 2.5 0 5Z"/></marker><marker id="force-s" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#ffcf88" d="M0 0L5 2.5 0 5Z"/></marker></defs>
+<g stroke="#8ab7ce"><path fill="#1e4151" d="M84 44H273a16 40 0 0 1 0 80H84Z"/><ellipse cx="84" cy="84" rx="16" ry="40" fill="#275f6d"/><path stroke-dasharray="3 3" fill="none" d="M273 44a16 40 0 0 0 0 80M84 84H273"/></g>
+<path d="M84 84V44" stroke="#fff"/><g stroke="#78e1cc" stroke-width="2.5" marker-end="url(#force-p)"><path d="M10 84H65"/><path d="M332 84H293"/></g><g stroke="#ffcf88" stroke-width="2" marker-end="url(#force-s)"><path d="M215 38H148"/><path d="M215 130H148"/></g>
+<g fill="#e1edf4" text-anchor="middle"><text x="180" y="22" fill="#ffcf88">外层对侧面的剪切力</text><text x="34" y="72">p(0)</text><text x="318" y="72">p(L)</text><text x="91" y="66">r</text><text x="181" y="73">侧面积 2πrL</text><text x="181" y="104">端面积 πr²</text><text x="180" y="156">流体圆柱长度 L</text></g></svg>
+<h3>两端的压力推力有多大？</h3>
+<p>压力乘面积才是力。左端向右推，右端向左推，两个圆形端面的面积都是 πr²。取向右为正，两端作用相减。</p>
+<div class="g-math"><small>端面合力，单位 N</small><span class="math-display" data-tex="F_p=\big[p(0)-p(L)\big]\pi r^2=\Delta p\,\pi r^2">Fₚ = [p(0) − p(L)]πr² = Δp·πr²</span></div>
+<h3>侧面的剪切力有多大？</h3>
+<p>把圆柱的侧面沿轴向剪开、摊平，得到一个长 L、宽 2πr 的长方形。把外层流体施加在这个面上的轴向剪应力记为 τ<sub>zr</sub>，下标 z 指力的方向，r 指面的外法线方向。它是带符号的量，向左时为负。</p>
+<div class="g-math"><small>侧面合力，单位 N</small><span class="math-display" data-tex="F_\tau=\tau_{zr}(r)\,2\pi rL">Fτ = τ_zr(r)·2πrL</span></div>
+<p>圆柱里的流体都没有轴向加速度。用牛顿第二定律把两个力相加，令合力为零。先取 r &gt; 0，把剪切力移到一边，再除以侧面积。</p>
+<div class="g-math"><small>端面负责推，侧面负责拖</small><span class="math-display" data-tex="\begin{aligned}0&amp;=\Delta p\,\pi r^2+\tau_{zr}\,2\pi rL\\\tau_{zr}&amp;=-\frac{\Delta p\,\pi r^2}{2\pi rL}\\&amp;=-\frac{\Delta p}{L}\frac r2=-\frac{Gr}{2}\end{aligned}">0 = Δp·πr² + τ_zr·2πrL，所以 τ_zr = −Gr/2</span></div>
+<p><strong>这里的 1/2 来自几何。</strong> 端面积除以圆周长，πr² ÷ (2πr) = r/2。越往外取，端面推力按 r² 增长，侧面积只按 r 增长，平衡所需的剪应力大小就随 r 线性增加。</p>
+<p>同一个 r 上的剪应力沿 z 不变。把圆柱截短或挪到别处，力平衡仍给出相同的 Δp/L。因此压降与长度成正比，任意位置都有 dp/dz = −G，积分得到 p(z) = p(0) − Gz。</p>
+<div class="g-card"><h3>算例 ①　管壁对流体施加多大的剪应力？</h3><p>在轴心取极限，剪应力为零。在管壁代入 r = R，得到 τ<sub>zr</sub>(R) = −32 × 0.005 ÷ 2 = −0.08 Pa。负号表示管壁把流体向左拖。反过来，流体对管壁的剪应力向右，大小也是 0.08 Pa。</p></div>
 </section>
 <section class="g-section" id="axis">
-<div class="g-section-head"><p class="g-eyebrow">02 / INTEGRATION</p><h2>为什么对数项必须消失</h2></div>
-<p>先在 r &gt; 0 处乘以 r/μ，积分后再除以 r。第二次积分时，C₁/r 产生对数项。</p>
-<div class="g-math"><small>保留积分常数 · 用 R 使对数的自变量无量纲</small><span class="math-display" data-tex="\begin{aligned}(ru&#x27;)&#x27;&amp;=-Gr/\mu\\ru&#x27;&amp;=-Gr^2/(2\mu)+C_1\\u&#x27;&amp;=-Gr/(2\mu)+C_1/r\\u&amp;=-Gr^2/(4\mu)+C_1\ln(r/R)+C_2\end{aligned}">(ru′)′ = −Gr/μ → ru′ = −Gr²/(2μ) + C₁ → u = −Gr²/(4μ) + C₁ ln(r/R) + C₂</span></div>
-<p>管轴包含在流体内。r 趋近 0 时对数发散，要让速度有限就必须令 C₁ = 0。此时 u′(0) = 0 也满足轴对称性。再用无滑移 u(R) = 0，得到 C₂ = GR²/(4μ)。</p>
-<div class="g-math"><small>Hagen–Poiseuille 速度剖面</small><span class="math-display" data-tex="\boxed{u(r)=\frac{G}{4\mu}(R^2-r^2)},\qquad u_{\max}=\frac{GR^2}{4\mu}">u(r) = G(R² − r²)/(4μ)，uₘₐₓ = GR²/(4μ)</span></div>
-<details><summary>平板解分母是 2μ，这里为何是 4μ？</summary><p>将二次项代回算子。平板上 (y²)″ = 2，圆管里 (r²)″ + (r²)′/r = 2 + 2 = 4。若换成环形管道，流体不经过 r = 0，也就不能再用中心有限来去掉对数项。</p></details>
+<div class="g-section-head"><p class="g-eyebrow">03 / VELOCITY</p><h2>从剪应力求回速度，为什么分母变成 4μ？</h2></div>
+<p>刚才用动量平衡算出了各个半径处的剪应力。要把它换成速度梯度，用 <a href="./incompressible-flow.html#lesson-summary">4.1 的牛顿流体本构关系</a>。平板间沿 y 换层，圆管里沿 r 换层。这里仅有轴向速度 u(r)，所以剪应力就是 μ 乘以 du/dr。</p>
+<div class="g-math"><small>先求斜率，负号说明向外走时速度降低</small><span class="math-display" data-tex="\mu\frac{du}{dr}=-\frac{Gr}{2}\quad\Rightarrow\quad\frac{du}{dr}=-\frac{G}{2\mu}r">μ du/dr = −Gr/2，所以 du/dr = −Gr/(2μ)</span></div>
+<p>对 r 积分。G 和 μ 都是常数，r 积分后变成 r²/2。这一步又产生了一个 1/2。</p>
+<div class="g-math"><small>积分得到速度，暂时保留常数 C</small><span class="math-display" data-tex="\begin{aligned}u(r)&amp;=-\frac{G}{2\mu}\int r\,dr\\&amp;=-\frac{G}{2\mu}\frac{r^2}{2}+C\\&amp;=-\frac{Gr^2}{4\mu}+C\end{aligned}">u(r) = −G r²/(4μ) + C</span></div>
+<p>令 r = 0 就能看到，C 是未知的中心速度。我们手里有一个已知速度，静止管壁上的流体满足无滑移条件 u(R) = 0。把它代进去求 C。</p>
+<div class="g-math"><small>管壁速度为零，确定整条曲线的位置</small><span class="math-display" data-tex="0=-\frac{GR^2}{4\mu}+C\quad\Rightarrow\quad C=\frac{GR^2}{4\mu}">0 = −GR²/(4μ) + C，所以 C = GR²/(4μ)</span></div>
+<p>把 C 代回去，提取公因子 G/(4μ)，就得到 Hagen–Poiseuille 速度分布。</p>
+<div class="g-math"><small>给定压降，求离管轴 r 处的速度</small><span class="math-display" data-tex="\boxed{u(r)=\frac{G}{4\mu}(R^2-r^2)}">u(r) = G(R² − r²)/(4μ)</span></div>
+<div class="g-hint"><strong>回头看两个 2。</strong> 第一个来自圆形端面积与圆周长的比值，第二个来自对 r 积分。静止平板间，取从 −y 到 +y、宽 b 的一层流体，端面积是 2yb，两面剪切面积共 2bL，它们的比值是 y/L。圆管里这个比值是 r/(2L)。这就是平板解分母为 2μ、圆管解为 4μ 的原因。</div>
+<h3>速度最大的位置，剪应力为什么恰好为零？</h3>
+<p>在中心，r² 最小，u 取最大值，但斜率 du/dr 为零。到管壁，速度降到零，斜率的绝对值反而最大。剪应力看的是相邻流层的速度变化率。把中心速度提出来，更容易看清这条抛物线。</p>
+<div class="g-math"><small>用中心速度表示任意位置的速度</small><span class="math-display" data-tex="u_{\max}=\frac{GR^2}{4\mu},\qquad\frac{u(r)}{u_{\max}}=1-\left(\frac rR\right)^2">uₘₐₓ = GR²/(4μ)，u(r)/uₘₐₓ = 1 − (r/R)²</span></div>
+<div class="g-card"><h3>算例 ②　从管轴走到半径的一半</h3><p>中心速度为 32 × 0.005² ÷ (4 × 0.001) = 0.20 m/s。走到 r = R/2，速度还剩 1 − (1/2)² = 75%，即 0.15 m/s。再往外到管壁，速度才降为零。</p></div>
+<details><summary>对照课件 ①　圆柱坐标的黏性项为什么多了一个 r？</summary>
+<p>刚才选的是从轴心到 r 的整根流体柱。现在改取内半径 r、外半径 r + dr 的薄圆筒。外面受剪的面积比里面大，所以要先分别算力，再相减。为简写，令 τ = τ<sub>zr</sub>。</p>
+<div class="g-math"><small>外侧与内侧法向相反，剪切力相减</small><span class="math-display" data-tex="\begin{aligned}F_{\rm out}&amp;=2\pi L(r+dr)\tau(r+dr)\\F_{\rm in}&amp;=-2\pi Lr\tau(r)\end{aligned}">外侧力 = 2πL(r + dr)τ(r + dr)，内侧力 = −2πLrτ(r)</span></div>
+<p>将两力之和除以薄筒体积 2πrL dr，取 dr 趋于零的极限。分子出现的是 rτ 的变化量，因此要对整个乘积求导。再代入 τ = μu′，其中撇号表示对 r 求导。</p>
+<div class="g-math"><small>单位体积净黏性力，先取 r 大于零</small><span class="math-display" data-tex="\begin{aligned}f_{\mu,z}&amp;=\frac1r\frac d{dr}(r\tau)\\&amp;=\frac\mu r\frac d{dr}(ru')\\&amp;=\mu\left(u''+\frac{u'}r\right)\end{aligned}">fμ,z = (rτ)′/r = μ(ru′)′/r = μ(u″ + u′/r)</span></div>
+<p>写出轴向动量平衡 0 = −dp/dz + f<sub>μ,z</sub>，就得到课件的微分方程。</p>
+<div class="g-math"><small>与整根圆柱的受力分析等价</small><span class="math-display" data-tex="\frac{\mu}{r}\frac d{dr}(ru')=\frac{dp}{dz}=-G">μ(ru′)′/r = dp/dz = −G</span></div>
+<p>代入 τ = −Gr/2 验算，(rτ)′/r = −G。让 r 趋近零，结果仍为 −G。这解释了为什么中心剪应力为零，中心的净黏性力密度却仍能抵消压力作用。</p></details>
+<details><summary>对照课件 ②　为什么课件积分两次，还出现了 ln(r/R)？</summary>
+<p>课件从上面的二阶方程开始。先乘 r/μ，第一次积分求出 ru′，然后除以 r。此处先在 r &gt; 0 的区域内运算。</p>
+<div class="g-math"><small>第一次积分，得到速度梯度</small><span class="math-display" data-tex="\begin{aligned}(ru')'&amp;=-\frac G\mu r\\ru'&amp;=-\frac G{2\mu}r^2+C_1\\u'&amp;=-\frac G{2\mu}r+\frac{C_1}r\end{aligned}">(ru′)′ = −Gr/μ，ru′ = −Gr²/(2μ) + C₁，u′ = −Gr/(2μ) + C₁/r</span></div>
+<p>第二次积分时，1/r 的原函数可以写成 ln(r/R)。这样对数里的比值没有单位，而且对 r 求导仍然是 1/r。</p>
+<div class="g-math"><small>第二次积分，得到通解</small><span class="math-display" data-tex="u=-\frac{Gr^2}{4\mu}+C_1\ln\frac rR+C_2">u = −Gr²/(4μ) + C₁ ln(r/R) + C₂</span></div>
+<p><strong>轴心条件。</strong> 圆管中心也有流体，速度必须有限。r 趋近零时 ln(r/R) 趋向负无穷，任何非零的 C₁ 都会使速度发散。因此 C₁ = 0。此时中心斜率也恰好为零。</p>
+<p><strong>管壁条件。</strong> 令 u(R) = 0，得到 C₂ = GR²/(4μ)，与前面一致。选整根圆柱时已经把轴心包含在内，直接求出了剪应力，所以少做了一次积分。若流体在两根同轴管之间，轴心不在流体内，不能用这个理由删去对数项。</p></details>
 </section>
 <section class="g-section" id="rings">
-<div class="g-section-head"><p class="g-eyebrow">03 / AREA WEIGHTING</p><h2>平均速度为何只有一半</h2></div>
-<p>取一圈厚度为 dr 的薄环。每一圈的流量是局部速度乘以环面积 dA = 2πr dr。越接近管壁，速度越小，面积权重却越大。</p>
-<div class="g-math"><small>整个圆截面的体积流量 · m³/s</small><span class="math-display" data-tex="\begin{aligned}Q&amp;=\int_0^R u(r)\,2\pi r\,\mathrm dr\\&amp;=2\pi u_{\max}\left[\frac{r^2}{2}-\frac{r^4}{4R^2}\right]_0^R\\&amp;=\frac{\pi R^2u_{\max}}2=\frac{\pi GR^4}{8\mu}\end{aligned}">Q = ∫₀ᴿ u(r) 2πr dr = πR²uₘₐₓ/2 = πGR⁴/(8μ)</span></div>
-<div class="g-math"><small>面积平均 · Δp 为入口压力减出口压力</small><span class="math-display" data-tex="\bar u=\frac{Q}{\pi R^2}=\frac{u_{\max}}2=\frac{GR^2}{8\mu},\qquad Q=\frac{\pi R^4\Delta p}{8\mu L}">ū = Q/(πR²) = uₘₐₓ/2 = GR²/(8μ)，Q = πR⁴Δp/(8μL)</span></div>
+<div class="g-section-head"><p class="g-eyebrow">04 / FLOW RATE</p><h2>知道每一圈的速度，如何算整根管子的流量？</h2></div>
+<p>先想一个简单情况。若截面上所有点的速度都是 u，体积流量就是 Q = uA。现在速度从中心的最大值一路降到管壁的零，直接用中心速度乘整个面积会高估流量。我们得把截面分成许多小块，每块分别算，再相加。</p>
+<h3>第一步　为什么这次乘 2πr dr？</h3>
+<p>上一节取宽 b、厚 dy 的窄条，因为同一高度速度相同。圆管里同一半径速度相同，所以改取半径 r、厚度 dr 的薄环。沿半径切开一圈，摊平后近似是一个长 2πr、宽 dr 的窄条。</p>
+<svg viewBox="0 0 360 142" role="img" aria-label="左侧圆截面高亮一圈薄环，右侧画出摊开后的窄条，长约为圆周长二πr，厚度为 dr。" style="display:block;width:100%;max-width:640px;margin:1.2em auto;background:#111e2a;border-radius:12px;font:11px system-ui">
+<circle cx="67" cy="68" r="52" stroke="#90aabe" fill="#152d40"/><circle cx="67" cy="68" r="33" stroke="#78e1cc" stroke-width="8" fill="none"/>
+<g fill="none" stroke="#ffcf88" stroke-width="1.5"><path d="M67 68h29M96 62v12M104 62v12M128 68h26l-6-4m6 4-6 4M171 50h153m-153-4v8m153-8v8"/></g>
+<rect x="171" y="64" width="153" height="8" fill="#78e1cc"/>
+<g fill="#e1edf4" text-anchor="middle"><text x="81" y="60">r</text><text x="106" y="87">dr</text><text x="247" y="42">2πr</text><text x="338" y="72">dr</text><text x="247" y="100">薄环面积 dA = 2πr dr</text><text x="67" y="136">沿管轴看截面</text></g></svg>
+<p>也可以直接求导。半径为 r 的圆盘面积 A(r) = πr²，半径增加 dr 时，新增加的那一圈就是面积微元 dA。</p>
+<div class="g-math"><small>局部速度乘它占据的面积</small><span class="math-display" data-tex="\begin{aligned}dA&amp;=\frac{d(\pi r^2)}{dr}\,dr=2\pi r\,dr\\dQ&amp;=u(r)\,dA=u(r)\,2\pi r\,dr\end{aligned}">dA = 2πr dr，dQ = u(r)·2πr dr</span></div>
+<p>从 r = 0 加到 R，每个薄环已经绕满一整圈。若再乘 2，就把整个截面算了两遍。这里直接求整个管截面的 Q，单位为 m³/s。</p>
+<h3>第二步　代入 u(r)，把常数提出来</h3>
+<div class="g-math"><small>积分变量是 r，管半径 R 保持不变</small><span class="math-display" data-tex="\begin{aligned}Q&amp;=\int_0^R u(r)\,2\pi r\,dr\\&amp;=\int_0^R\frac{G}{4\mu}(R^2-r^2)\,2\pi r\,dr\\&amp;=\frac{\pi G}{2\mu}\int_0^R(R^2r-r^3)\,dr\end{aligned}">Q = ∫₀ᴿ u(r)·2πr dr = πG/(2μ) ∫₀ᴿ (R²r − r³) dr</span></div>
+<p>最后一行做了两件事。外面的 2π 和 G/(4μ) 合并成 πG/(2μ)。薄环周长里的 r 要留在积分内，乘进括号就得到 R²r − r³。</p>
+<h3>第三步　两项分别积分，再代上下限</h3>
+<p>R² 是常数，所以第一项的原函数是 R²r²/2。第二项 r³ 的原函数是 r⁴/4。先代入上限 r = R，再减去下限 r = 0 的值。</p>
+<div class="g-math"><small>下限的两项都为零</small><span class="math-display" data-tex="\begin{aligned}Q&amp;=\frac{\pi G}{2\mu}\left[\frac{R^2r^2}{2}-\frac{r^4}{4}\right]_0^R\\&amp;=\frac{\pi G}{2\mu}\left(\frac{R^4}{2}-\frac{R^4}{4}-0\right)\\&amp;=\frac{\pi G}{2\mu}\cdot\frac{R^4}{4}\end{aligned}">Q = πG/(2μ) [R²r²/2 − r⁴/4]₀ᴿ = πG/(2μ) · R⁴/4</span></div>
+<p>最后把 G 换回 Δp/L，就得到直接联系压降和流量的 Hagen–Poiseuille 定律。</p>
+<div class="g-math"><small>给定压降，求体积流量</small><span class="math-display" data-tex="\boxed{Q=\frac{\pi GR^4}{8\mu}=\frac{\pi R^4\Delta p}{8\mu L}}">Q = πGR⁴/(8μ) = πR⁴Δp/(8μL)</span></div>
+<h3>第四步　如果整截面都以同一个速度走，走多快才能送出同样的 Q？</h3>
+<p>这个速度就是截面平均速度，记作 ū。由 Q = ūA，除以管内截面积 πR²，再与中心速度 GR²/(4μ) 对照。</p>
+<div class="g-math"><small>同一个压降下，平均速度恰好是中心速度的一半</small><span class="math-display" data-tex="\bar u=\frac{Q}{\pi R^2}=\frac{GR^2}{8\mu}=\frac{u_{\max}}{2}">ū = Q/(πR²) = GR²/(8μ) = uₘₐₓ/2</span></div>
+<div class="g-card"><h3>算例 ③　每分钟流出多少？</h3><p>中心速度为 0.20 m/s，所以平均速度为 0.10 m/s。用它乘截面积，Q = 0.10 × π × 0.005² ≈ 7.85 × 10⁻⁶ m³/s。每立方米是 1000 L，每分钟有 60 秒，换算后约为 0.471 L/min。</p></div>
+<h3>为什么平板间是 2/3，圆管里只有 1/2？</h3>
+<p>静止平板间，等厚窄条的面积相同。圆管里，外圈比内圈长。即便两张速度图的形状相同，圆管里靠墙的慢流体也占了更大比例。把选取的半径与管半径之比记为 a = r/R，试把下面的滑块停在 0.50。</p>
 <div class="vf-lab" data-flow="pipe" hidden>
-<label>选取半径 a = r/R <output for="radius"></output><input type="range" min="0" max="1" step=".01" value=".5" id="radius"></label>
+<label>半径比 a = r/R <output for="radius"></output><input type="range" min="0" max="1" step=".01" value=".5" id="radius"></label>
 <svg viewBox="0 0 360 182" role="img" aria-label="左侧圆截面选区与右侧归一化局部速度曲线同步，标记同一半径。"></svg>
 <div class="vf-result" aria-live="polite"></div></div>
-<p>积分上限换成 aR，得到内圈面积占比 a²、流量占比 2a² − a⁴。半径取一半时，里面只有 25% 的面积，却输送了 43.75% 的流量。</p>
-<div class="g-two"><div class="g-card"><h3>静止平板 · 2/3</h3><p>等厚条带面积相等，平均时直接对高度积分。若沿圆管的一条直径等距取样，也会得到 2/3，但那只是线平均。</p></div><div class="g-card"><h3>圆管 · 1/2</h3><p>等厚圆环面积不同。靠壁的低速流体占据更大的面积，所以同样的归一化抛物线给出更低的截面平均值。</p></div></div>
+<p>选 a = 0.50 时，左图涂色圆盘只占截面的 25%，却送出了 43.75% 的流量。右图的 75% 是<strong>涂色圆盘边缘那一圈的速度</strong>相对中心速度的比例。前两个百分比描述整个涂色区域，第三个只描述边缘。</p>
+<details><summary>43.75% 是怎样算出来的？</summary><p>只算内圈，把积分上限由 R 改为 aR。速度公式里的 R 仍然是实际管半径，因为涂色边缘没有管壁。使用上面已经算过的原函数。</p>
+<div class="g-math"><small>内圈流量除以全管流量</small><span class="math-display" data-tex="\begin{aligned}\frac{Q_{\rm in}}{Q}&amp;=\frac{R^2(aR)^2/2-(aR)^4/4}{R^4/4}\\&amp;=2a^2-a^4\end{aligned}">Q内/Q = 2a² − a⁴</span></div>
+<p>代入 a = 1/2，得到 2 × 1/4 − 1/16 = 7/16 = 43.75%。面积占比是 π(aR)²/(πR²) = a²。边缘速度占比是 1 − a²。</p></details>
 </section>
 <section class="g-section" id="darcy">
-<div class="g-section-head"><p class="g-eyebrow">04 / DARCY FRICTION FACTOR</p><h2>从压降推出 64/Re</h2></div>
-<p>用直径 D 和截面平均速度定义雷诺数。Darcy 摩阻系数 λ 表示每一段直径长度上的压降与动压之比。</p>
-<div class="g-math"><small>从平均速度反解压强梯度</small><span class="math-display" data-tex="G=\frac{8\mu\bar u}{R^2}=\frac{32\mu\bar u}{D^2},\qquad \mathrm{Re}_D=\frac{\rho\bar u D}{\mu}=\frac{\bar u D}{\nu}">G = 8μū/R² = 32μū/D²，Re_D = ρūD/μ = ūD/ν</span></div>
-<div class="g-math"><small>Darcy–Weisbach · 充分发展圆管层流</small><span class="math-display" data-tex="\begin{aligned}\lambda&amp;=\frac{GD}{\rho\bar u^2/2}=\frac{64\mu}{\rho\bar u D}=\boxed{\frac{64}{\mathrm{Re}_D}}\\\Delta p&amp;=\lambda\frac LD\frac{\rho\bar u^2}{2}\end{aligned}">λ = GD/(ρū²/2) = 64/Re_D，Δp = λ(L/D)ρū²/2</span></div>
-<p>32 来自 R² = D²/4，动压里的 1/2 再贡献一个 2。若资料采用 Fanning 摩阻系数，数值是 Darcy 的四分之一，即 16/Re_D。</p>
-<div class="g-hint">课件取 Re_D ≈ 2300 作为圆管转捩的经验参考。实际转捩受入口扰动等条件影响。入口发展段、局部损失和湍流压降需要分别处理。</div>
+<div class="g-section-head"><p class="g-eyebrow">05 / PRESSURE DROP</p><h2>反过来，要维持这个流量，需要多大压降？</h2></div>
+<p>前面给了压降，求出了流量。现在假设你要选一台泵，要求它每分钟送出指定体积的流体。只考虑这段直管的沿程损失，把流量公式里的 Δp 单独解出来就行。</p>
+<div class="g-math"><small>给定流量 Q 时直接用这个式子</small><span class="math-display" data-tex="\Delta p=\frac{8\mu LQ}{\pi R^4}">Δp = 8μLQ/(πR⁴)</span></div>
+<p>如果题目给的是平均速度和直径，用 Q = πR²ū 消掉 Q，再用 R = D/2 换成直径。这里要注意，半径平方等于直径平方的四分之一。</p>
+<div class="g-math"><small>8 乘以 4 得到 32</small><span class="math-display" data-tex="\begin{aligned}\Delta p&amp;=\frac{8\mu L}{\pi R^4}\,\pi R^2\bar u\\&amp;=\frac{8\mu L\bar u}{R^2}\\&amp;=\frac{32\mu L\bar u}{D^2}\end{aligned}">Δp = 8μLū/R² = 32μLū/D²</span></div>
+<h3>已经能算压降了，为什么还要引入 λ？</h3>
+<p>要比较两根管子的阻力，直接比总压降并不公平。管子越长，压降通常越大，流速也会影响压降。先把管长按直径分段，一共有 L/D 段。总压降除以段数，就得到每一个直径长度上的压降 Δp·D/L。</p>
+<p>再拿这段压降除以动压 ρū²/2。两者单位都是 Pa，比值没有单位。我们把这个比值<strong>定义为 Darcy 摩阻系数 λ</strong>，其中 ρ 是流体密度，ū 用截面平均速度。</p>
+<div class="g-math"><small>先定义 λ，再移项得到 Darcy–Weisbach 公式</small><span class="math-display" data-tex="\begin{aligned}\lambda&amp;\equiv\frac{\Delta p\,D/L}{\rho\bar u^2/2}\\\Delta p&amp;=\lambda\frac LD\frac{\rho\bar u^2}{2}\end{aligned}">λ ≡ (Δp D/L)/(ρū²/2)，Δp = λ(L/D)ρū²/2</span></div>
+<h3>64/Re 是定义，还是算出来的？</h3>
+<p>定义到上面就结束了。现在把刚才专门为圆管层流推出的压降代入 λ，看看这种流动的摩阻系数等于多少。</p>
+<div class="g-math"><small>约掉 L、一个 D 和一个平均速度</small><span class="math-display" data-tex="\begin{aligned}\lambda&amp;=\frac{32\mu L\bar u}{D^2}\cdot\frac DL\cdot\frac{2}{\rho\bar u^2}\\&amp;=\frac{64\mu}{\rho\bar u D}\end{aligned}">λ = (32μLū/D²)·(D/L)·2/(ρū²) = 64μ/(ρūD)</span></div>
+<p>32 再乘动压分母带来的 2，就得到 64。剩下的 μ/(ρūD) 恰好是以直径为特征长度的<a href="./numbers.html#reynolds">雷诺数</a>的倒数。若课件使用运动黏度 ν，换算关系是 ν = μ/ρ。</p>
+<div class="g-math"><small>充分发展圆管层流的计算结果</small><span class="math-display" data-tex="\mathrm{Re}_D=\frac{\rho\bar uD}{\mu}=\frac{\bar uD}{\nu},\qquad \boxed{\lambda=\frac{64}{\mathrm{Re}_D}}">Re_D = ρūD/μ = ūD/ν，λ = 64/Re_D</span></div>
+<div class="g-card"><h3>算例 ④　用平均速度反算压降</h3><p>用 D = 0.010 m 和 ū = 0.10 m/s，得到 Re<sub>D</sub> = 1000 × 0.10 × 0.010 ÷ 0.001 = 1000，所以 λ = 0.064。管长相当于 2 ÷ 0.010 = 200 个直径。动压为 1000 × 0.10² ÷ 2 = 5 Pa。</p>
+<div class="g-math"><small>两种写法算回同一个压降</small><span class="math-display" data-tex="\begin{aligned}\Delta p&amp;=0.064\times200\times5\,\mathrm{Pa}\\&amp;=64\,\mathrm{Pa}\\\frac{32\mu L\bar u}{D^2}&amp;=\frac{32\times0.001\times2\times0.10}{0.010^2}\,\mathrm{Pa}\\&amp;=64\,\mathrm{Pa}\end{aligned}">Δp = 0.064 × 200 × 5 Pa = 32μLū/D² = 64 Pa</span></div>
+<p>两种算法都回到了起初给出的 64 Pa。它们由同一个层流解推得，可以用来检查半径、直径和单位有没有代错。</p></div>
+<div class="g-hint"><strong>使用前先检查流态和记号。</strong> 圆管转捩常以 Re<sub>D</sub> ≈ 2300 作经验参考，入口扰动等条件也会影响转捩。64/Re<sub>D</sub> 适用于充分发展的圆管层流。入口段、弯头等局部损失和湍流需要另行处理。若资料写的是 Fanning 摩阻系数，数值为 Darcy 的四分之一，层流下是 16/Re<sub>D</sub>。</div>
 </section>
 <section class="g-section" id="lesson-summary">
-<div class="g-section-head"><p class="g-eyebrow">05 / TAKEAWAYS</p><h2>算例与结论</h2></div>
-<p>取 ρ = 1000 kg/m³、μ = 0.001 Pa·s、D = 10 mm、L = 2 m、平均速度 0.10 m/s。先将直径换成 0.010 m，算得 Re_D = 1000，λ = 0.064。</p>
-<div class="g-math"><small>用两种方法核对沿程压降</small><span class="math-display" data-tex="\begin{aligned}\Delta p&amp;=0.064\times200\times5\,\mathrm{Pa}=64\,\mathrm{Pa}\\&amp;=\frac{32\mu L\bar u}{D^2}=64\,\mathrm{Pa}\end{aligned}">Δp = 0.064 × 200 × 5 Pa = 32μLū/D² = 64 Pa</span></div>
-<p>保持压降、长度和黏度不变时，流量随半径的四次方增长。保持流量不变时，所需压降随半径的四次方减小。改变管径后，要重新判断流态。</p>
-<details><summary>用中心速度代入雷诺数会怎样？</summary><p>本例中心速度是 0.20 m/s，会把雷诺数算成 2000。若连动压也用中心速度，摩阻系数减半而动压变为四倍，最终压降会误算为 128 Pa。</p></details>
+<div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>拿到一道圆管题，先看它给了什么</h2></div>
+<p>先确认是静止等径直圆管中的定常、充分发展、不可压缩牛顿流体层流，黏度恒定，忽略体力。以下取顺流压降 Δp &gt; 0，G = Δp/L，D = 2R。</p>
+<h3>给了压降，求速度、流量或管壁受力</h3>
+<div class="g-math"><small>局部速度、截面平均速度与流量</small><span class="math-display" data-tex="\begin{aligned}u(r)&amp;=\frac{G}{4\mu}(R^2-r^2)\\\bar u&amp;=\frac{u_{\max}}2=\frac{GR^2}{8\mu}\\Q&amp;=\pi R^2\bar u=\frac{\pi R^4\Delta p}{8\mu L}\end{aligned}">u(r) = G(R² − r²)/(4μ)，ū = uₘₐₓ/2 = GR²/(8μ)，Q = πR⁴Δp/(8μL)</span></div>
+<p>若求壁面剪应力大小，取 |τ<sub>w</sub>| = GR/2。若求这段管壁受到的摩擦力大小，乘以整段侧面积 2πRL，得到 Δp·πR²，恰好等于两端的压力合力大小。</p>
+<h3>给了流量或平均速度，反求压降</h3>
+<div class="g-math"><small>同一压降的两种写法</small><span class="math-display" data-tex="\boxed{\Delta p=\frac{8\mu LQ}{\pi R^4}=\frac{32\mu L\bar u}{D^2}}">Δp = 8μLQ/(πR⁴) = 32μLū/D²</span></div>
+<p>若题目要求 Darcy 摩阻系数，先用 ū = Q/(πR²) 和 D 算 Re<sub>D</sub>，再用 λ = 64/Re<sub>D</sub>。</p>
+<details><summary>自检一　半径加倍，流量为什么能变成 16 倍？</summary><p>在压降、长度和黏度不变且仍满足层流假设时，平均速度随 R² 增长，变成 4 倍。截面积也变成 4 倍。两者相乘，流量变成 16 倍。若改为保持流量不变，所需压降降为原来的 1/16。改变半径后要重新检查雷诺数。</p></details>
+<details><summary>自检二　把中心速度代入雷诺数和动压，会错多少？</summary><p>本例中心速度 0.20 m/s 恰好是平均速度的两倍。误用它会把 Re<sub>D</sub> 算成 2000，使 λ 减半，动压却变成四倍。最后得到 128 Pa，正好是正确压降的两倍。</p></details>
+<details><summary>自检三　算剪切力和算流量都出现了 2πr，应该乘 L 还是 dr？</summary><p>问剪切力，看沿管长展开的圆柱侧面，面积是 2πrL。问流量，看垂直于管轴的截面，薄环面积是 2πr dr。前者乘剪应力得到 N，后者乘速度得到 m³/s。</p></details>
 <div class="g-link-row"><a href="./numbers.html#reynolds">雷诺数的物理意义 ↗</a><a href="./couette-poiseuille.html#flux">对照平板的单位宽度流量 ↗</a></div>
 </section>
 <nav class="g-link-row" aria-label="继续阅读"><a href="./couette-poiseuille.html">← 平行板流</a><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./study-notes.html#viscous-title">回到本章目录 ↗</a></nav></div></div>
