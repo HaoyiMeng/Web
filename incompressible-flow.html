@@ -68,8 +68,19 @@
 </section>
 <section class="g-section" id="lesson-summary">
 <div class="g-section-head"><p class="g-eyebrow">06 / TAKEAWAYS</p><h2>结论与下一步</h2></div>
-<p>下一节要算两件事：两板之间每一层流体走多快？维持板的运动需要多大的切向力？先用质量和动量守恒求速度，再用速度梯度算壁面剪应力。</p>
-<div class="g-card"><h3>先画出两块板</h3><p>上板在 y = h，以 U 向右运动；下板在 y = −h，以同样的速率向左运动。板间距为 2h。考虑常密度、常黏度的不可压缩牛顿流体，忽略体力。流动定常、二维、充分发展，物性不随温度变化，因此可以先求流动，再求温度。</p></div>
+<div class="g-math"><small>带到 4.2 的结论 · 平行板流的 x 方向动量平衡</small><span class="math-display" data-tex="\boxed{\frac{dp}{dx}=\mu\frac{d^2u}{dy^2}}">dp/dx = μ d²u/dy²</span></div>
+<p><strong>给定沿流向 x 的压力梯度，就知道速度剖面沿板间方向 y 怎么弯。</strong> 再用两块板的速度确定剖面的两个端点，就能求出每一层的速度 u(y)。</p>
+<p><strong>适用条件</strong>　不可压缩、黏度 μ 恒定的牛顿流体，在平行板间做定常、充分发展的单向层流，忽略体力。此时速度只有 x 分量 u(y)，压力为 p(x)。</p>
+<h3>这个等式从哪里来？</h3>
+<p>用的是牛顿第二定律（动量平衡）。微团只沿 x 走，始终留在同一高度，速度不变。因此它受到的两种力必须相互抵消。</p>
+<div class="g-math"><small>沿 x 方向，按单位体积计算</small><span class="math-display" data-tex="\underbrace{0}_{\rho a_x}=\underbrace{-\frac{dp}{dx}}_{f_{p,x}}+\underbrace{\mu\frac{d^2u}{dy^2}}_{f_{\mu,x}}">0 = −dp/dx + μ d²u/dy²</span></div>
+<p>第一项是压力产生的净力，第二项是净黏性力。把第一项移到左边，就得到开头的公式。这里不需要用总能量守恒。</p>
+<h3>下一节拿它算什么？</h3>
+<p>上板在 y = h，下板在 y = −h。无滑移条件给出 u(h) = U、u(−h) = −U。把压力梯度写成 dp/dx = −G，对 y 积分两次。</p>
+<div class="g-math"><small>两次积分产生两个常数，恰好用两块板的速度确定</small><span class="math-display" data-tex="\begin{aligned}u''(y)&amp;=-\frac{G}{\mu}\\u'(y)&amp;=-\frac{G}{\mu}y+C_1\\u(y)&amp;=-\frac{G}{2\mu}y^2+C_1y+C_2\end{aligned}">u″ = −G/μ → u′ = −Gy/μ + C₁ → u = −Gy²/(2μ) + C₁y + C₂</span></div>
+<div class="g-hint"><strong>算之前就能判断形状。</strong> 没有压降时，u″ = 0，剖面是连接两端壁速的直线。沿 x 降压时，u″ &lt; 0，剖面变成抛物线，两板之间每一层的 u 都比原来大。</div>
+<p><a href="./couette-poiseuille.html#reduction">进入 4.2，看看为什么 G 是常数，再求出两个积分常数 →</a></p>
+<details class="g-card"><summary><strong>展开推导 · 为什么加速度为零，黏性力却含有二阶导数？</strong></summary>
 <h3>① 质量守恒能帮我们消去哪一个速度？</h3>
 <p>二维流动只需考虑 u 和 v。充分发展意味着沿 x 方向走，速度剖面不变，即 ∂u/∂x = 0。把它代入连续性方程。</p>
 <div class="g-math"><small>横向速度在整个间隙内相同</small><span class="math-display" data-tex="\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0\quad\Rightarrow\quad\frac{\partial v}{\partial y}=0">∂u/∂x + ∂v/∂y = 0 ⇒ ∂v/∂y = 0</span></div>
@@ -83,13 +94,10 @@
 <div class="g-math"><small>一个面上的切向力，按单位面积计算</small><span class="math-display" data-tex="S_{xy}=\frac12\frac{du}{dy},\qquad \tau_{xy}=2\mu S_{xy}=\mu\frac{du}{dy}">Sₓᵧ = u′/2，τₓᵧ = μu′</span></div>
 <p>再取一层厚度为 Δy 的流体。上下两面法向相反，所以每单位面积的净切向力是 τₓᵧ(y + Δy) − τₓᵧ(y)。除以厚度再取极限，就得到了应力散度在这道题里的具体形式。</p>
 <div class="g-math"><small>整层流体的净黏性力，按单位体积计算</small><span class="math-display" data-tex="(\nabla\cdot\boldsymbol\tau)_x=\frac{d\tau_{xy}}{dy}=\mu\frac{d^2u}{dy^2}">(∇·τ)ₓ = dτₓᵧ/dy = μu″</span></div>
-<h3>④ 还剩什么方程要解？</h3>
-<p>横向动量平衡给出 ∂p/∂y = 0，因此压力只随 x 变化。沿 x 的加速度为零，压力产生的力和净黏性力恰好抵消。再用无滑移条件给出两端速度。</p>
-<div class="g-math"><small>带到 4.2 的方程与边界条件</small><span class="math-display" data-tex="\begin{aligned}0&amp;=-\frac{dp}{dx}+\mu\frac{d^2u}{dy^2}\\ u(-h)&amp;=-U,\qquad u(h)=U\end{aligned}">0 = −dp/dx + μu″，u(−h) = −U，u(h) = U</span></div>
 <div class="g-card"><h3>自检：没有压降，拉动上板还需要力吗？</h3><p>需要。令 dp/dx = 0，得到 u″ = 0。速度剖面是一条连接两端壁速的直线，斜率为 2U/(2h) = U/h。</p>
 <div class="g-math"><small>纯 Couette 流</small><span class="math-display" data-tex="u(y)=\frac{U}{h}y,\qquad \tau_{xy}=\mu\frac{U}{h}">u(y) = Uy/h，τₓᵧ = μU/h</span></div>
 <p>每层流体上下两面受到的剪切力大小相等、方向相反，合力为零。上板却仍受到流体向左的拖曳。要维持匀速，面积为 A 的上板需要向右的拉力 μAU/h。</p></div>
-<div class="g-hint"><strong>进入 4.2 前，试着预测一下。</strong> 保持两块板的速度不变，若压力沿 x 降低，dp/dx &lt; 0，那么 u″ 是正还是负？速度剖面会偏向原来直线的哪一侧？</div>
+</details>
 <div class="g-link-row"><a href="./formulas.html#navier-stokes">一般方程与闭合关系</a><a href="./formulas.html#internal-energy">内能平衡</a><a href="https://ocw.mit.edu/courses/2-29-numerical-marine-hydrodynamics-13-024-spring-2003/03f0a6e68f7ff83bb95579f26859f545_fluid_mech.pdf#page=11">MIT · 压力方程推导 ↗</a></div>
 </section>
 <nav class="g-link-row" aria-label="继续阅读"><a href="./formulas.html#parallel-flow">平行流公式速查</a><a href="./couette-poiseuille.html">下一节 · 平行板流 →</a></nav></div></div>
