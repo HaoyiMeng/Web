@@ -1,4 +1,4 @@
-import {v,b,o,n,t,row,sub,sup,frac,eq,plus,par,dot,grad,div,dt,pt,integral,surface,equation} from './formula-math.mjs';
+import {v,b,o,n,t,row,sub,sup,frac,eq,plus,par,dot,grad,div,dt,pt,integral,surface,equation,texEquation} from './formula-math.mjs';
 
 const rho=v('ρ'), velocity=b('v'), heat=b('q'), force=b('b'), stress=b('σ'), tau=b('τ');
 const E=v('E'), e=v('e'), kinetic=v('κ'), temperature=v('T'), entropy=v('s');
@@ -13,6 +13,11 @@ const kineticDefinition=equation('单位质量动能','κ = |v|²/2',eq(kinetic,
 const totalMaterial=equation('随流体运动的总能平衡','ρ DE/Dt = ∇·(σv) − ∇·q + ρb·v + r',eq(row(rho,dt(E)),row(div(par(row(stress,velocity))),heatLoss,o('+'),forcePower,o('+'),v('r'))));
 const kineticMaterial=equation('动量方程点乘速度','ρ Dκ/Dt = −v·∇p + v·(∇·τ) + ρb·v',eq(row(rho,dt(kinetic)),row(o('−'),dot(velocity,grad(v('p'))),o('+'),dot(velocity,par(div(tau))),o('+'),forcePower)));
 const internalMaterial=equation('内能方程','ρ De/Dt = −p∇·v + Φ − ∇·q + r',eq(row(rho,dt(e)),row(o('−'),v('p'),div(velocity),o('+'),phi,heatLoss,o('+'),v('r'))));
+const temperatureMaterial=texEquation(
+  '常用特例 · 扣除动能后得到的温度方程（不可压缩，c、k 恒定）',
+  'ρc DT/Dt = ρ𝒟 + k∇²T + qᵥ',
+  String.raw`\rho c\frac{\mathrm{D}T}{\mathrm{D}t}=\rho\mathcal{D}+k\nabla^2 T+q_v`
+);
 const productIdentity=equation('应力功的乘积法则','∇·(σv) = v·(∇·σ) + σ:∇v',eq(div(par(row(stress,velocity))),plus(dot(velocity,par(div(stress))),contraction(stress,grad(velocity)))));
 const nasa={title:'NASA · Navier–Stokes conservation equations (p. 10)',url:'https://ntrs.nasa.gov/api/citations/20150009530/downloads/20150009530.pdf'};
 const mit={title:'MIT · Heat and energy conservation',url:'https://web.mit.edu/fluids-modules/www/fluid_transport/4-1-2energy.pdf'};
@@ -27,13 +32,16 @@ export const energyFormulas=[
     equations:[
       equation('本页总比能的定义','E = e + |v|²/2',eq(E,plus(e,frac(norm2(velocity),n(2))))),
       totalMaterial,
+      temperatureMaterial,
     ],
-    terms:[['E、e','总比能与比内能，J/kg；E 不含重力势能。'],['σ = −pI + τ','总应力：压力部分与黏性部分，Pa。'],['q','热流密度向量，W/m²；q·n > 0 表示热量向外流出。'],['ρb·v','体力对流体做功的体积功率，W/m³；b 的单位为 m/s²。'],['r','体积热源，W/m³；正值表示向流体内部供热。']],
+    terms:[['E、e','总比能与比内能，J/kg；E 不含重力势能。'],['σ = −pI + τ','总应力：压力部分与黏性部分，Pa。'],['q','热流密度向量，W/m²；q·n > 0 表示热量向外流出。'],['ρb·v','体力对流体做功的体积功率，W/m³；b 的单位为 m/s²。'],['r = qᵥ','体积热源，W/m³。正值表示向流体内部供热。'],['T、c、k','温度（K）、比热容（J/(kg·K)）和导热系数（W/(m·K)）。'],['ρ𝒟 = Φ','𝒟 是单位质量的黏性耗散功率（W/kg），乘以密度就得到单位体积的耗散功率（W/m³）。']],
     steps:[
       {title:'先选同一团流体，使用热力学第一定律',text:'跟着物质体 Ωₘ(t) 运动，没有流体穿越它的边界。其能量增加率等于外界对它的做功率加净热输入。表面力是 σn，因此表面功率要点乘边界处流体速度；热通量正方向向外，所以净热输入前有负号。',equations:[equation('物质体的能量收支','d/dt ∫Ωₘ ρE dV = ∮∂Ωₘ (σn)·v dA − ∮∂Ωₘ q·n dA + ∫Ωₘ (ρb·v+r) dV',eq(row(frac(v('d'),row(v('d'),v('t'))),integral(sub(v('Ω'),v('m')),row(rho,E))),row(sub(o('∮'),row(o('∂'),sub(v('Ω'),v('m')))),dot(par(row(stress,b('n'))),velocity),v('d'),v('A'),o('−'),sub(o('∮'),row(o('∂'),sub(v('Ω'),v('m')))),dot(heat,b('n')),v('d'),v('A'),o('+'),integral(sub(v('Ω'),v('m')),par(plus(forcePower,v('r')))))))]},
       {title:'用输运定理和 Gauss 定理局部化',text:'质量守恒把物质体左侧写成 ∫ρDE/Dt dV；Gauss 定理把热流和应力功的表面积分改成体积分。对任意物质体都成立，积分内的量便必须逐点相等。普通流体应力对称，所以应力功通量可写 σv。',equations:[totalMaterial]},
       {title:'拆开压力功与黏性功',text:'代入 σ = −pI + τ，压力传递的功率与黏性应力传递的功率分别出现。此处还没有假定定常、无黏、绝热或没有体力。',equations:[equation('保留全部来源','ρ DE/Dt = −∇·(pv) + ∇·(τv) − ∇·q + ρb·v + r',eq(row(rho,dt(E)),row(pressurePowerFlux,o('+'),viscousPowerFlux,heatLoss,o('+'),forcePower,o('+'),v('r'))))]},
       {title:'换成固定控制体时，加上随流体穿界的能量',text:'固定空间中的 Ω 会有流入流出。左侧必须同时包含内部积累与对流带走的能量。由连续方程，局部保守形式与上面的物质导数形式等价。',equations:[equation('固定控制体对应的局部形式','∂(ρE)/∂t + ∇·(ρEv) = ∇·(σv) − ∇·q + ρb·v + r',eq(plus(pt(par(row(rho,E))),div(par(row(rho,E,velocity)))),row(div(par(row(stress,velocity))),heatLoss,o('+'),forcePower,o('+'),v('r'))))]},
+      {title:'流体加速时，怎样单独算出内能的变化？',text:'回到随流体运动的总能方程。把动量方程点乘速度 v，得到动能方程。两式相减，体力功和应力合力改变动能的部分抵消。应力做功中还剩压缩功 −p∇·v 和黏性耗散 Φ = τ:∇v。',equations:[internalMaterial]},
+      {title:'常用特例 · 从内能求温度',text:'不可压缩时 ∇·v = 0，压缩功为零，剪切形变仍能使流体发热。取 de = c dT 和 Fourier 定律 q = −k∇T，且 c、k 恒定，导热项就化为 −∇·q = k∇²T。将 Φ 写成 ρ𝒟、r 写成 qᵥ，右边三项依次表示黏性发热、导热净输入和体积热源。',equations:[temperatureMaterial]},
     ],
     meaning:['E 同时包含分子的内能和整团流体有序运动的动能；二者可以相互转换，总账仍满足第一定律。','压力项是通过边界力传递能量的功率。p 的单位虽与能量密度相同，不能据此把它另加成一份“储存在压力里”的能量。'],
     conditions:['采用连续介质、普通无偶应力流体，并在惯性参考系描述。E 未包含势能，因此体力功 ρb·v 必须保留。','若把保守体力势能并入 E，需同步重写体力功项，避免重复计算。边界绝热只规定边界 q·n = 0，不能据此删除任意内部位置的导热项。'],
