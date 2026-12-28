@@ -61,7 +61,7 @@
 .nb-more summary::-webkit-details-marker { display:none; }
 .nb-more summary::after { content:''; flex:none; width:8px; height:8px; margin:0 3px 4px; border:solid #a3bbc4; border-width:0 1.6px 1.6px 0; transform:rotate(45deg); }
 .nb-more[open] summary::after { transform:rotate(225deg); margin-block:4px 0; }
-.nb-more[open] summary { color:var(--accent); }
+.nb-more[open] summary { color:var(--accent); background:transparent; }
 .nb-more summary:focus-visible { outline-offset:-2px; }
 .nb-more[open] { padding-bottom:var(--inset); }
 .nb .nb-more > :not(summary) { margin:0 var(--inset); }
@@ -82,6 +82,16 @@
 .nb-index .nb-list small { display:block; margin-top:2px; font-size:.86rem; color:var(--muted); }
 .nb-index .nb-list .nb-sign { font-size:1.26rem; text-align:center; }
 .nb-compare { padding:24px; }
+@media(min-width:821px) {
+  .nb-layout { align-items:stretch; }
+  .nb-index .nb-list { display:grid; grid-template-columns:minmax(0,1fr); }
+  .nb-index .nb-list a { padding-block:9px; }
+  .nb-compare { display:flex; flex-direction:column; align-items:stretch; }
+  .nb-compare .nb-matrix { width:100%; margin-block:auto; }
+  .nb-compare .nb-modes { margin-bottom:22px; }
+  .nb-compare .nb-result { margin-top:22px; }
+  .nb-compare .nb-deep { align-self:flex-start; }
+}
 .nb-field { display:flex; flex-wrap:wrap; gap:2px 18px; font-style:italic; color:#c5d5df; }
 .nb-compare .nb-field { margin:8px 0 20px; }
 .nb-modes { display:flex; border:1px solid var(--rule); background:#0d161c; border-radius:10px; padding:4px; gap:4px; }
@@ -134,6 +144,8 @@
   .nb-switch { font-size:.8rem; padding:6px 8px; }
   .nb .formula-equation { font-size:1.06rem; padding:16px var(--inset) 14px; }
   .nb .formula-equation figcaption { font-size:.8rem; }
+  .nb .nb-more .formula-equation { font-size:clamp(.94rem,4vw,1.06rem); padding-inline:8px; }
+  .nb .nb-more figcaption { left:8px; }
   .nb h2 { font-size:1.05rem; }
   .nb-type { font-size:.8rem; }
   .nb-index .nb-list a { grid-template-columns:54px 1fr auto 12px; gap:2px 6px; padding:12px 10px; }
