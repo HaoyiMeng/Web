@@ -1,4 +1,4 @@
-import {renderToolbox, mountComparison} from './formulas-toolbox.mjs';
+import {renderToolbox, mountComparison, mountTopic} from './formulas-toolbox.mjs?v=layout2';
 import {mountFluidLab, mountStressLab} from './formulas-fluid-lab.mjs?v=fixed1';
 import { formulas, formulaGroups } from './formulas-data.mjs';
 import { mathSymbol } from './math-notation.mjs';
@@ -51,7 +51,8 @@ function renderArticle(item,topic) {
     detail.dataset.formulaGroup=item.group;
     detail.innerHTML=renderToolbox(item,topic,{escape,equations});
     detail.setAttribute('aria-labelledby','formula-title');
-    if (!topic) mountComparison(detail);
+    if (topic) mountTopic(detail);
+    else mountComparison(detail);
     return;
   }
   if (item.cards) {

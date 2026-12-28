@@ -32,7 +32,7 @@ const operatorGroups=[
       R`\nabla f=(\partial_x f,\partial_y f,\partial_z f)`),
     problem:'温度场 f = x² + xy。在 P = (1, 2, 0) 处，向哪里走升温最快？',
     work:Q('先求导，再代入 P','∇f = (2x + y, x, 0) → (4, 1, 0)',
-      R`\begin{aligned}\partial_x f&=2x+y &\partial_y f&=x\\ \partial_z f&=0\\ \nabla f(P)&=(4,1,0)\end{aligned}`),
+      R`\begin{aligned}\partial_x f&=2x+y\\ \partial_y f&=x\\ \partial_z f&=0\\ \nabla f(P)&=(4,1,0)\end{aligned}`),
     answer:'沿 (4, 1, 0) 的方向升温最快。最大升温率是梯度的模 √17，表示温度对路程的瞬时变化率。若梯度为零，各方向的一阶变化率都为零。',
     next:'directional', rules:[
       {
@@ -115,7 +115,7 @@ const operatorGroups=[
       R`\nabla\cdot\boldsymbol v=\partial_x u+\partial_y v+\partial_z w`),
     problem:'速度场为 (2x − y, 3x − 2y, 0)。随流体运动的小盒子体积会变吗？',
     work:Q('沿 x 伸长，沿 y 缩短','∇·v = ∂ₓ(2x − y) + ∂ᵧ(3x − 2y) = 2 − 2 = 0',
-      R`\begin{aligned}\partial_x u&=2,\quad\partial_y v=-2\\\nabla\cdot\boldsymbol v&=2+(-2)+0=0\end{aligned}`),
+      R`\begin{aligned}\partial_x u&=2\\\partial_y v&=-2\\\nabla\cdot\boldsymbol v&=2+(-2)+0=0\end{aligned}`),
     answer:'体积的瞬时变化率为零。两个方向的伸缩恰好抵消，但小盒子仍会变形和旋转。',
     next:'curl', rules:[
       {
@@ -210,7 +210,7 @@ const operatorGroups=[
       R`(\boldsymbol a\cdot\nabla)f=a_1\partial_x f+a_2\partial_y f+a_3\partial_z f`),
     problem:'对 f = x² + xy，从 P = (1, 2, 0) 沿 (3, 4, 0) 走。每单位距离的升温率是多少？',
     work:Q('方向向量长度为 5，梯度为 (4, 1, 0)','(3/5, 4/5, 0) · (4, 1, 0) = 16/5',
-      R`\begin{aligned}\boldsymbol e&=(3/5,4/5,0)\\\boldsymbol e\cdot\nabla f(P)&=\tfrac35\cdot4+\tfrac45\cdot1=\tfrac{16}5\end{aligned}`),
+      R`\begin{aligned}\boldsymbol e&=(3/5,4/5,0)\\\boldsymbol e\cdot\nabla f(P)&=\tfrac35\cdot4+\tfrac45\cdot1\\&=\tfrac{16}5\end{aligned}`),
     answer:'沿给定方向的升温率是 3.2，小于最大值 √17。如果 (3, 4, 0) 表示速度，质点每单位时间走 5 个长度单位，对流项就等于 16。',
     next:'material', rules:[
       {
