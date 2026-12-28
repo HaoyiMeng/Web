@@ -19,10 +19,11 @@ const aliases = {
   'thin-airfoil':'薄翼理论 thin airfoil',
   'glauert':'升力系数 零升力迎角 格劳尔特 Cl',
   'vector-tools':'nabla 哈密顿算子',
+  'vector-gradient':'grad Jacobian 雅可比','material':'物质导数 随体导数 对流加速度',
   'gradient':'grad ∇f','divergence':'div ∇·','curl':'curl ∇×','laplacian':'∇² laplace',
   'pressure':'压力系数 Cp','tangency':'切向条件 tangency'
 };
-const symbols={gradient:'∇f',divergence:'∇·',curl:'∇×',laplacian:'∇²',directional:'D/Dt',
+const symbols={gradient:'∇f',divergence:'∇·',curl:'∇×',laplacian:'∇²',
   pressure:'Cₚ',tangency:'v′',sources:'q(ξ)',vortices:'γ',perturbations:'V′'};
 const clean=s=>String(s??'').normalize('NFKD').toLowerCase()
   .replace(/[\p{M}\s_{}()\[\],，:：\-–—−]/gu,'');
@@ -35,18 +36,19 @@ function record(source,part=source){
   const id=part.id;
   const name=part.name||part.title;
   const number=!!part.formulaText;
-  const symbol=part.symbol||symbols[id]||source.symbol;
+  const symbol=symbols[id]||part.symbol||source.symbol;
   const group=number?'numbers':source.group;
   const label=groups.find(g=>g.id===group).label;
   const summary=part.summary||part.description||part.question||'';
   const meaning=part.takeaway||[].concat(part.meaning||[])[0]||'';
   const terms=part.variables||part.terms||source.terms||[];
-  const primary=number?[{label:name,text:part.formulaText,math:part.formula}]:part.equations||[];
+  const primary=number?[{label:name,text:part.formulaText,math:part.formula}]:part.equations || (part.formula && part.work ? [part.formula,part.work] : []);
   const equations=[...primary,...gather(part.blocks||part.rules||part.steps)].map(e=>({...e,key:eqKey(e)}));
   const subtitle=part.english||part.italian||(part!==source?source.name:label);
-  const title=clean([name,subtitle,id,aliases[id],symbol].join(' '));
-  const body=clean([source.name,source.italian,aliases[source.id],label,summary,meaning,part.question,terms.flat(),part.conditions].join(' '));
-  const url='./'+(number?'numbers':'formulas')+'.html#'+(source.chapters?id:source.id);
+  const title=clean([name,subtitle,id,aliases[id],symbol,part.symbol].join(' '));
+  const body=clean([source.name,source.italian,aliases[source.id],label,summary,meaning,part.question,part.method,part.problem,terms.flat(),part.conditions].join(' '));
+  const url='./'+(number?'numbers':'formulas')+'.html#'+(source.chapters?id:source.id)+
+    (source.operatorGroups && part!==source ? '/'+id : '');
   return {id,name,symbol,group,label,summary,meaning,terms,equations,subtitle,title,body,url,
     note:part.caution||part.conditions?.[0]||source.conditions?.[0]||''};
 }

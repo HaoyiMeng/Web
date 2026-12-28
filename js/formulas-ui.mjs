@@ -1,3 +1,4 @@
+import {renderToolbox, mountComparison} from './formulas-toolbox.mjs';
 import {mountFluidLab, mountStressLab} from './formulas-fluid-lab.mjs?v=fixed1';
 import { formulas, formulaGroups } from './formulas-data.mjs';
 import { mathSymbol } from './math-notation.mjs';
@@ -29,7 +30,7 @@ function renderCatalog() {
       <p class="formula-group-description">${escape(group.description)}</p>
       <div class="formula-grid">${members.map((item) => `<a class="formula-card" data-formula-group="${group.id}" href="#${item.id}">
         <div class="formula-card-top"><span class="formula-symbol" aria-hidden="true">${mathSymbol(item.symbol)}</span><span class="formula-group-badge">${escape(group.label)}</span></div>
-        <h3>${escape(item.name)}</h3><p>${escape(item.summary)}</p><span class="formula-card-foot">公式 · 推导 · 物理意义</span>
+        <h3>${escape(item.name)}</h3><p>${escape(item.summary)}</p><span class="formula-card-foot">${item.operatorGroups ? '运算索引 · 例题 · 乘积法则' : '公式 · 推导 · 物理意义'}</span>
       </a>`).join('')}</div></section>`;
   }).join('');
   const shown = formulas.filter((item) => activeGroup === 'all' || item.group === activeGroup).length;
@@ -44,43 +45,33 @@ groupFilters.addEventListener('click', (event) => {
   renderCatalog();
 });
 
-function operatorOverview(item) {
-  return `<section class="operator-convention"><h3>先统一记号</h3><p>${escape(item.conventionNote)}</p></section>
-    <div class="operator-overview" role="region" tabindex="0" aria-label="Nabla 运算类型总览，可横向滚动"><table><caption>Nabla 运算类型总览</caption><thead><tr><th scope="col">运算</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">读法与意义</th></tr></thead><tbody>${item.operatorOverview.map((entry) => `<tr><th scope="row">${escape(entry.operator)}</th><td>${escape(entry.input)}</td><td>${escape(entry.output)}</td><td>${escape(entry.meaning)}</td></tr>`).join('')}</tbody></table></div>`;
-}
-const operatorRule = (rule) => `<article class="operator-rule"><h4>${escape(rule.title)}</h4>${rule.note ? `<p>${escape(rule.note)}</p>` : ''}${equations(rule.equations)}</article>`;
-function operatorSections(item) {
-  return `<section class="formula-section operator-groups" aria-labelledby="formula-operators"><h2 id="formula-operators">按 nabla 运算分类</h2>${item.operatorGroups.map((group) => {
-    const definitions = group.rules.filter((rule) => rule.kind === 'definition');
-    const otherRules = group.rules.filter((rule) => rule.kind !== 'definition');
-    return `<section class="operator-group" aria-labelledby="operator-${group.id}"><h3 class="operator-group-heading" id="operator-${group.id}" tabindex="-1">${escape(group.title)}</h3><p>${escape(group.description)}</p>${definitions.map(operatorRule).join('')}${otherRules.length ? `<details class="operator-rules"><summary>乘积规则与常用恒等式（${otherRules.length} 条）</summary><div>${otherRules.map(operatorRule).join('')}</div></details>` : ''}</section>`;
-  }).join('')}</section>`;
-}
-
-function renderArticle(item) {
+function renderArticle(item,topic) {
   window.MathJax?.typesetClear?.([detail]);
+  if (item.operatorGroups) {
+    detail.dataset.formulaGroup=item.group;
+    detail.innerHTML=renderToolbox(item,topic,{escape,equations});
+    detail.setAttribute('aria-labelledby','formula-title');
+    if (!topic) mountComparison(detail);
+    return;
+  }
   if (item.cards) {
     detail.dataset.formulaGroup = item.group;
     detail.innerHTML = renderSequence(item, groupFor(item), {escape, equations, paragraphs});
     detail.setAttribute('aria-labelledby','formula-title');
     return;
   }
-  const isToolbox = !!item.operatorGroups;
   const group = groupFor(item);
   detail.dataset.formulaGroup = item.group;
-  const jumps = isToolbox
-    ? [{id:'formula-result',label:'总览'},...item.operatorGroups.map((entry) => ({id:`operator-${entry.id}`,label:entry.title})),{id:'formula-conditions',label:'适用条件'}]
-    : [{id:'formula-result',label:'公式'},{id:'formula-derivation',label:'推导过程'},{id:'formula-meaning',label:'物理意义'},{id:'formula-conditions',label:'适用条件'}];
+  const jumps = [{id:'formula-result',label:'公式'},{id:'formula-derivation',label:'推导过程'},{id:'formula-meaning',label:'物理意义'},{id:'formula-conditions',label:'适用条件'}];
   detail.innerHTML = `<a class="formula-back" href="#">返回公式目录</a>
     <header class="formula-detail-head"><span class="formula-group-badge">${escape(group.label)}</span><span class="formula-category">${escape(item.category)}</span>
       <h1 class="formula-title" id="formula-title" tabindex="-1">${escape(item.name)}</h1>
       <p class="formula-subtitle" lang="it">${escape(item.italian)}</p></header>
     <div class="formula-question"><h2>这个公式解决什么问题？</h2><p>${escape(item.question)}</p></div>
     <nav class="formula-jumps" aria-label="本篇内容">${jumps.map((jump) => `<button type="button" data-jump="${jump.id}">${escape(jump.label)}</button>`).join('')}</nav>
-    <section class="formula-section" aria-labelledby="formula-result"><h2 id="formula-result" tabindex="-1">${isToolbox ? '先看算子的输入与输出' : '先看完整公式'}</h2><p class="formula-scroll-hint">较长公式和表格可左右滑动查看。</p>${isToolbox ? operatorOverview(item) : ''}${equations(item.equations)}</section>
+    <section class="formula-section" aria-labelledby="formula-result"><h2 id="formula-result" tabindex="-1">先看完整公式</h2><p class="formula-scroll-hint">较长公式和表格可左右滑动查看。</p>${equations(item.equations)}</section>
     <section class="formula-section"><h2>符号与约定</h2><dl class="formula-term-list">${item.terms.map(([term, definition])=>`<dt>${escape(term)}</dt><dd>${escape(definition)}</dd>`).join('')}</dl></section>
-    ${isToolbox ? operatorSections(item) : ''}
-    <section class="formula-section" aria-labelledby="formula-derivation"><h2 id="formula-derivation" tabindex="-1">${isToolbox ? '使用顺序' : '一步步推导'}</h2><ol class="formula-step-list">${item.steps.map((step)=>`<li><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p>${equations(step.equations)}</li>`).join('')}</ol></section>
+    <section class="formula-section" aria-labelledby="formula-derivation"><h2 id="formula-derivation" tabindex="-1">一步步推导</h2><ol class="formula-step-list">${item.steps.map((step)=>`<li><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p>${equations(step.equations)}</li>`).join('')}</ol></section>
     <section class="formula-meaning" aria-labelledby="formula-meaning"><h2 id="formula-meaning" tabindex="-1">物理意义</h2>${paragraphs(item.meaning)}</section>
     <section class="formula-example"><h2>${escape(item.example.title)}</h2><p>${escape(item.example.text)}</p>${equations(item.example.equations)}</section>
     <section class="formula-conditions" aria-labelledby="formula-conditions"><h2 id="formula-conditions" tabindex="-1">适用条件与简化</h2><ul>${item.conditions.map((text)=>`<li>${escape(text)}</li>`).join('')}</ul></section>
@@ -120,15 +111,17 @@ function kinematicsLab(item) {
 function route(initial = false) {
   disposeLab?.();
   disposeLab=null;
-  const id = location.hash.slice(1);
+  const hash = location.hash.slice(1);
+  const id = hash.startsWith('vector-tools/') ? 'vector-tools' : hash;
   const item = formulas.find((entry)=>entry.id===id || entry.chapters?.some(chapter=>chapter.id===id));
   if (item) {
+    const topic=item.operatorGroups?.find(g=>hash===item.id+'/'+g.id);
     if (!catalog.hidden) { catalogOrigin=item.id; catalogScroll=window.scrollY; }
-    if(item.chapters) kinematicsLab(item); else renderArticle(item);
+    if(item.chapters) kinematicsLab(item); else renderArticle(item,topic);
     catalog.hidden=true;
     detail.hidden=false;
-    breadcrumbs.innerHTML=`<a href="./library.html">Library</a><span aria-hidden="true">/</span><a href="#">公式</a><span aria-hidden="true">/</span><span aria-current="page">${escape(item.name)}</span>`;
-    document.title=`${item.name} — 公式 — Haoyi Studio`;
+    breadcrumbs.innerHTML=`<a href="./library.html">Library</a><span aria-hidden="true">/</span><a href="#">公式</a><span aria-hidden="true">/</span>${topic ? `<a href="#${item.id}">${escape(item.name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${escape(topic?.title || item.name)}</span>`;
+    document.title=`${topic?.title || item.name} — 公式 — Haoyi Studio`;
     document.getElementById('formula-title').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   } else {
