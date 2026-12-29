@@ -4,6 +4,17 @@
 <link rel="stylesheet" href="./assets/viscous.css">
 
 <link rel="stylesheet" href="./assets/inside.css?v=3">
+<style>
+#limits .limit-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px 24px;margin:26px 0 20px}
+#limits .limit-case{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
+#limits .limit-case>*{margin:0;min-width:0}
+#limits .limit-case .g-math{padding:14px 16px}
+#limits .limit-case small+span{display:grid;place-items:center;min-height:4.2em}
+#limits .limit-case span+small{border-top:1px solid #37505c;padding-top:12px;margin-top:8px}
+#limits .limit-case mjx-container[display]{margin:.35em 0!important}
+#limits .limit-case p:last-child{font-size:15px}
+@media(max-width:700px){#limits .limit-case+.limit-case{margin-top:16px}}
+</style>
 </head><body data-area="library" data-page="boundary-layer"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
 <a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
 <nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
@@ -20,14 +31,35 @@
 <div class="g-content">
 <section class="g-section" id="limits">
 <div class="g-section-head"><p class="g-eyebrow">01 / EULER AND STOKES</p><h2>雷诺数改变时，哪两种作用相互平衡？</h2></div>
-<p>沿用<a href="./flow-similarity.html#momentum">上一节的无量纲方程</a>，暂时省略波浪号。连续性方程始终要求速度散度为零。动量方程中，惯性、压力和黏性分别占一项。</p>
-<div class="g-math"><small>Re 比较惯性和黏性的特征尺度</small><span class="math-display" data-tex="\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\nabla p+\frac1{\mathrm{Re}}\nabla^2\boldsymbol u">Du/Dt = −∇p + ∇²u/Re</span></div>
+<p>沿用<a href="./flow-similarity.html#momentum">上一节的无量纲动量方程</a>，波浪号表示无量纲量。等式两边同除以 V²/L 不改变各项的相对大小，因此判断哪一项可以忽略后，就能在有量纲方程中略去对应项。</p>
+<div class="g-math"><small>无量纲动量方程 · 两种近似都保留不可压缩连续性方程</small><span class="math-display" data-tex="\frac{\mathrm D\tilde{\boldsymbol u}}{\mathrm D\tilde t}=-\tilde\nabla\tilde p+\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}">Dũ/Dt̃ = −∇̃p̃ + ∇̃²ũ/Re</span></div>
+<div class="limit-pair">
+<div class="limit-case">
 <h3>高雷诺数 · Euler</h3>
-<p>在速度二阶导数保持有界的区域，Re 越大，黏性项越小。删去它，速度的最高空间导数由二阶降至一阶。静止固壁只施加不可穿透条件，允许沿壁面滑动。</p>
-<div class="g-math"><small>恢复有量纲形式，n 为壁面单位法向量</small><span class="math-display" data-tex="\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\frac1\rho\nabla p,\qquad\boldsymbol u\cdot\boldsymbol n=0">Du/Dt = −∇p/ρ，u·n = 0</span></div>
+<p>当 Re ≫ 1，且无量纲速度的二阶导数保持有界时，可<strong>忽略黏性项</strong>，由压力梯度决定流体的加速度。</p>
+<div class="g-math">
+<small>无量纲式</small>
+<span class="math-display" data-tex="\frac{\mathrm D\tilde{\boldsymbol u}}{\mathrm D\tilde t}=-\tilde\nabla\tilde p">Dũ/Dt̃ = −∇̃p̃</span>
+<small>有量纲式</small>
+<span class="math-display" data-tex="\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\frac1\rho\nabla p">Du/Dt = −∇p/ρ</span>
+</div>
+<p><strong>静止固壁</strong>　<span class="math-inline" data-tex="\boldsymbol u\cdot\boldsymbol n=0">u·n = 0</span><br>法向速度为零，允许切向滑动。这里 n 是壁面单位法向量。</p>
+</div>
+<div class="limit-case">
 <h3>低雷诺数 · Stokes</h3>
-<p>当 Re 远小于 1，且流动定常或变化足够慢，惯性可以忽略。压力梯度与黏性力平衡。去掉对流项后，系统变为线性，仍保留二阶导数和静止壁面的黏附条件。</p>
-<div class="g-math"><small>左为无量纲式，右为有量纲式</small><span class="math-display" data-tex="\tilde\nabla\tilde p=\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}\quad\Longrightarrow\quad\nabla p=\mu\nabla^2\boldsymbol u">∇̃p̃ = ∇̃²ũ/Re → ∇p = μ∇²u</span></div>
+<p>当 Re ≪ 1，且流动定常或变化足够慢时，可<strong>忽略惯性项</strong>，压力梯度与黏性力平衡。</p>
+<div class="g-math">
+<small>无量纲式</small>
+<span class="math-display" data-tex="\tilde\nabla\tilde p=\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}">∇̃p̃ = ∇̃²ũ/Re</span>
+<small>有量纲式</small>
+<span class="math-display" data-tex="\nabla p=\mu\nabla^2\boldsymbol u">∇p = μ∇²u</span>
+</div>
+<p><strong>静止固壁</strong>　<span class="math-inline" data-tex="\boldsymbol u=\boldsymbol 0">u = 0</span><br>法向和切向速度都为零，流体既不能穿透壁面，也不能沿壁面滑动。</p>
+</div>
+</div>
+<details><summary>恢复量纲时，Euler 方程中的 1/ρ 从哪里来？</summary><p>上一节取 p̃ = (p − p₀)/(ρV²)。把速度、时间和压力换回有量纲量，左右两边都有 L/V²，压力项还多一个 1/ρ。</p>
+<div class="g-math"><small>约去两边的 L/V²，就得到上面的有量纲式</small><span class="math-display" data-tex="\frac{L}{V^2}\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\frac{L}{\rho V^2}\nabla p">(L/V²) Du/Dt = −[L/(ρV²)]∇p</span></div></details>
+<details><summary>为什么两种近似的壁面条件不同？</summary><p>Euler 方程舍去了黏性项，速度的最高空间导数由二阶降至一阶，通常只能指定法向速度。Stokes 方程去掉对流项后成为线性方程，仍保留黏性二阶导数，可以在固壁施加无滑移条件。</p></details>
 <details><summary>第四章的平行板流也满足压力与黏性平衡，必须是低 Re 吗？</summary><p>定常充分发展平行流中，u 不随 x 变化，v 为零。对流项恰好为零，无需用小 Re 来删去它。</p></details>
 </section>
 <section class="g-section" id="thin">
