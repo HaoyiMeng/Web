@@ -4,6 +4,12 @@ import {numbers} from './numbers-data.mjs';
 
 export const groups = [...formulaGroups,{id:'numbers',label:'无量纲数'}];
 const aliases = {
+  'flow-scales':'动力相似 nondimensionalization dynamic similarity',
+  'temperature-equation':'热相似 温度场 temperature thermal similarity',
+  'flow-limits':'欧拉方程 斯托克斯方程 creeping flow',
+  'boundary-layer':"边界层方程 Prandtl boundary layer UeUe' UeUe′ Ue dUe/dx 外缘速度",
+  'wall-shear':'壁面剪切应力 tauw wall shear separation',
+  'integral-thickness':'displacement thickness momentum thickness energy thickness shape factor delta* theta',
   'velocity-gradient':'速度梯度矩阵 velocity gradient jacobian ∂u/∂y ∂v/∂x',
   'normal-strain':'正应变 拉伸 压缩 normal strain',
   'shear-strain':'剪应变率 剪切率 切应变率 剪切形变 直角 夹角 shear strain rate ∂u/∂y ∂v/∂x du/dy dv/dx',
@@ -26,7 +32,7 @@ const aliases = {
 const symbols={gradient:'∇f',divergence:'∇·',curl:'∇×',laplacian:'∇²',
   pressure:'Cₚ',tangency:'v′',sources:'q(ξ)',vortices:'γ',perturbations:'V′'};
 const clean=s=>String(s??'').normalize('NFKD').toLowerCase()
-  .replace(/[\p{M}\s_{}()\[\],，:：\-–—−]/gu,'');
+  .replace(/[′’]/g,"'").replace(/[\p{M}\s_{}()\[\],，:：\-–—−]/gu,'');
 const keys=query=>query.trim().split(/\s+/).map(clean).filter(Boolean);
 const gather=(items=[])=>items.flatMap(item=>(item.equations||[]).map(eq=>({
   ...eq,section:item.title,context:item.note||item.text
