@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="从第 4 章的动量与内能方程出发，分别找出控制速度和温度的无量纲数。"><title>无量纲化与动力相似 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/flow-similarity.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<script type="module" src="./js/site.mjs?v=studio2"></script>
+<script type="module" src="./js/studio.mjs?v=3"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+
+<link rel="stylesheet" href="./assets/inside.css?v=3">
+</head><body data-area="library" data-page="flow-similarity"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#boundary-title">← 学习笔记</a><a href="./formulas.html#navier-stokes">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
+<h1>无量纲化与动力相似<em lang="it">Similitudine dinamica</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html" aria-current="page">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html">5.3 分离与厚度</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">5.1 / 无量纲化</p><strong>风洞模型缩小一半，怎样让速度场和温度场都与原型相似？</strong><p>从第 4 章的动量与内能方程出发，分别找出控制速度和温度的无量纲数。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#scales">01 · 选取参考尺度</a><a href="#momentum">02 · 推导雷诺数</a><a href="#similarity">03 · 风洞相似条件</a><a href="#heat">04 · 耗散与热传导</a><a href="#thermal">05 · 温度场的相似条件</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
+<div class="g-content">
+<section class="g-section" id="scales">
+<div class="g-section-head"><p class="g-eyebrow">01 / REFERENCE SCALES</p><h2>同一个位置，怎样在模型上找到？</h2></div>
+<p>翼弦长 2 m 的机翼上，距前缘 0.5 m 的点位于四分之一弦长。翼弦缩到 1 m，对应位置变成 0.25 m。两个坐标除以各自的弦长，得到同一个数 0.25。</p>
+<p>对<a href="./incompressible-flow.html">不可压缩牛顿流体</a>，取密度 ρ、动力黏度 μ 为常数，忽略体力。用 L 表示特征长度，V 表示参考速率，粗体表示速度场。波浪号标记无量纲量。</p>
+<div class="g-math"><small>以流体走过 L 所需的 L/V 为时间尺度</small><span class="math-display" data-tex="\tilde x_i=\frac{x_i}{L},\quad\tilde u_i=\frac{u_i}{V},\quad\tilde t=\frac{tV}{L}">x̃ᵢ = xᵢ/L，ũᵢ = uᵢ/V，t̃ = tV/L</span></div>
+<p>由链式法则，对 x 求一次导数就带出 1/L。二阶导数带出两个这样的因子。</p>
+<div class="g-math"><small>同样处理时间与空间微分</small><span class="math-display" data-tex="\partial_t=\frac{V}{L}\partial_{\tilde t},\quad\nabla=\frac1L\tilde\nabla,\quad\nabla^2=\frac1{L^2}\tilde\nabla^2">∂ₜ = (V/L)∂ₜ̃，∇ = ∇̃/L，∇² = ∇̃²/L²</span></div>
+</section>
+<section class="g-section" id="momentum">
+<div class="g-section-head"><p class="g-eyebrow">02 / MOMENTUM</p><h2>四项加速度，为什么只剩一个系数？</h2></div>
+<p>连续性方程两边约去 V/L，形式不变。动量方程中，局部加速度的尺度为 V/(L/V)，对流加速度的尺度为 V·V/L，两者都等于 V²/L。</p>
+<div class="g-math"><small>有量纲动量方程，ν = μ/ρ</small><span class="math-display" data-tex="\frac{\partial\boldsymbol u}{\partial t}+(\boldsymbol u\cdot\nabla)\boldsymbol u=-\frac1\rho\nabla p+\nu\nabla^2\boldsymbol u">∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u</span></div>
+<p>压力差 Δp 在距离 L 上产生的加速度约为 Δp/(ρL)。让它也取 V²/L，得到压力尺度 ρV²。取常数参考压力 p₀，令 p̃ = (p − p₀)/(ρV²)。</p>
+<div class="g-math"><small>黏性加速度除以惯性加速度尺度</small><span class="math-display" data-tex="\frac{\nu V/L^2}{V^2/L}=\frac{\nu}{VL}=\frac1{\mathrm{Re}},\qquad \mathrm{Re}=\frac{\rho VL}{\mu}">(νV/L²)/(V²/L) = ν/(VL) = 1/Re，Re = ρVL/μ</span></div>
+<div class="g-math"><small>无量纲控制方程</small><span class="math-display" data-tex="\begin{aligned}\tilde\nabla\cdot\tilde{\boldsymbol u}&amp;=0\\\frac{\partial\tilde{\boldsymbol u}}{\partial\tilde t}+(\tilde{\boldsymbol u}\cdot\tilde\nabla)\tilde{\boldsymbol u}&amp;=-\tilde\nabla\tilde p+\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}\end{aligned}">∇̃·ũ = 0，∂ũ/∂t̃ + (ũ·∇̃)ũ = −∇̃p̃ + ∇̃²ũ/Re</span></div>
+<p><a href="./numbers.html#reynolds">雷诺数</a>衡量惯性与黏性的相对强弱。它比较的是特征尺度，具体位置的黏性项还取决于速度的二阶导数。</p>
+</section>
+<section class="g-section" id="similarity">
+<div class="g-section-head"><p class="g-eyebrow">03 / DYNAMIC SIMILARITY</p><h2>模型缩小一半，风速要怎样调？</h2></div>
+<p>几何相似、无量纲初始与边界条件一致时，只要 Re 相同，两个系统就满足同一组无量纲流动方程。比较对应的解时，取相同的无量纲位置和时刻。</p>
+<div class="g-math"><small>相同流体、相同物性下，保持 VL 不变</small><span class="math-display" data-tex="V_1L_1=V_2L_2,\qquad L_2=\tfrac12L_1\ \Rightarrow\ V_2=2V_1">V₁L₁ = V₂L₂，弦长减半，风速加倍</span></div>
+<p>原型来流 30 m/s，模型来流 60 m/s。模型四分之一弦长处若测得局部速度 90 m/s，速度比就是 1.5。原型对应点的速度为 1.5 × 30 = <strong>45 m/s</strong>。这一步只用了动量方程，温度还没有参与比较。</p>
+</section>
+<section class="g-section" id="heat">
+<div class="g-section-head"><p class="g-eyebrow">04 / INTERNAL ENERGY</p><h2>流体从哪里获得热量？</h2></div>
+<p>取比热容 c、导热系数 k 恒定，无额外体积热源。沿流体微元观察，温度变化来自黏性耗散和净热传导。</p>
+<div class="g-math"><small>各项单位均为 W/m³，D/Dt 表示物质导数</small><span class="math-display" data-tex="\rho c\frac{\mathrm DT}{\mathrm Dt}=\mu\Phi+k\nabla^2T,\qquad\mu\Phi=\boldsymbol\tau:\nabla\boldsymbol u">ρc DT/Dt = μΦ + k∇²T，μΦ = τ:∇u</span></div>
+<h3>从 F·v 到剪切发热</h3>
+<p>看<a href="./couette-poiseuille.html">平行板简单剪切</a>。面积 A、间距 Δy 的两层流体速度相差 Δu。两侧剪力大小相同、方向相反，合功率为 F Δu。除以体积就能得到单位体积耗散功率。</p>
+<div class="g-math"><small>τ 是剪应力，∂u/∂y 是简单剪切的工程剪切率</small><span class="math-display" data-tex="\frac{F\,\Delta u}{A\,\Delta y}\ \longrightarrow\ \tau_{xy}\frac{\partial u}{\partial y}=\mu\left(\frac{\partial u}{\partial y}\right)^2">FΔu/(AΔy) → τₓᵧ ∂u/∂y = μ(∂u/∂y)²</span></div>
+<p>热流密度 qᵧ 已经是单位面积功率（W/m²）。比较薄层两面流入和流出的热量，要取热流密度的空间变化。再乘温度梯度会多出一个 K。</p>
+<div class="g-math"><small>一维导热，k 恒定</small><span class="math-display" data-tex="q_y=-k\frac{\partial T}{\partial y},\qquad-\frac{\partial q_y}{\partial y}=k\frac{\partial^2T}{\partial y^2}">qᵧ = −k ∂T/∂y，−∂qᵧ/∂y = k ∂²T/∂y²</span></div>
+<details><summary>为什么 Couette 流动的黏性合力为零，流体仍会发热？</summary><p>线性剖面的斜率恒定，二阶导数为零，所以两侧剪力抵消。两侧速度不同，剪力做功仍有净输入。发热取决于一阶导数的平方。</p></details>
+</section>
+<section class="g-section" id="thermal">
+<div class="g-section-head"><p class="g-eyebrow">05 / THERMAL SIMILARITY</p><h2>匹配 Re 以后，温差还要调吗？</h2></div>
+<p>取正的特征温差 ΔT，令 T̃ = (T − T₀)/ΔT。左侧随流温度变化的功率密度尺度为 ρcVΔT/L。耗散含两个速度梯度，导热含温度的二阶导数。分别除以左侧尺度。</p>
+<div class="g-math"><small>两个系数来自不同的传热过程</small><span class="math-display" data-tex="\begin{aligned}\frac{\mu V^2/L^2}{\rho cV\Delta T/L}&amp;=\frac{\mathrm{Ec}}{\mathrm{Re}}\\\frac{k\Delta T/L^2}{\rho cV\Delta T/L}&amp;=\frac1{\mathrm{Re}\,\mathrm{Pr}}\end{aligned}">耗散系数 = μV/(ρcLΔT) = Ec/Re，导热系数 = k/(ρcVL) = 1/(Re Pr)</span></div>
+<div class="g-math"><small>普朗特数与埃克特数</small><span class="math-display" data-tex="\mathrm{Pr}=\frac{\mu c}{k}=\frac{\nu}{\alpha},\quad\alpha=\frac{k}{\rho c},\qquad\mathrm{Ec}=\frac{V^2}{c\Delta T}">Pr = μc/k = ν/α，α = k/(ρc)，Ec = V²/(cΔT)</span></div>
+<p>Pr 比较动量与热量的扩散率。Ec 比较速度对应的动能尺度与显热变化尺度。</p>
+<div class="g-math"><small>无量纲温度方程</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac{\mathrm{Ec}}{\mathrm{Re}}\tilde\Phi+\frac1{\mathrm{Re}\,\mathrm{Pr}}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (Ec/Re)Φ̃ + ∇̃²T̃/(Re Pr)</span></div>
+<h3>怎样读讲义里的耗散项？</h3>
+<p>令 Aᵢⱼ 表示无量纲速度分量 i 对坐标 j 的偏导。牛顿流体的黏性应力用到 Aᵢⱼ 与 Aⱼᵢ 的和。将它乘回 Aᵢⱼ，再对所有分量求和。</p>
+<div class="g-math"><small>平方项与交叉项来自同一个乘积</small><span class="math-display" data-tex="A_{ij}=\frac{\partial\tilde u_i}{\partial\tilde x_j},\qquad\tilde\Phi=\sum_{i,j=1}^3(A_{ij}^2+A_{ij}A_{ji})">Aᵢⱼ = ∂ũᵢ/∂x̃ⱼ，Φ̃ = Σᵢⱼ (Aᵢⱼ² + AᵢⱼAⱼᵢ)</span></div>
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">06 / RECAP</p><h2>回到缩比风洞</h2></div>
+<p>在本节假设下，匹配速度场要看 Re。若还要复现温度场，保留耗散和导热时通常还要匹配 Pr、Ec 以及无量纲热边界与初始条件。</p>
+<details><summary>模型速度加倍，原型温差为 10 K，模型温差取多少？</summary><p>物性相同时 Pr 自动相同。要保持 Ec 相同，ΔT 必须随 V² 增长，模型温差应取 40 K。若仍用 10 K，模型的 Ec 就是原型的 4 倍。</p></details>
+<p>下一节回到动量方程。只看黏性项前的 1/Re，能否判断整项有多小？</p>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./hagen-poiseuille.html">← 圆管层流与沿程压降</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./boundary-layer.html">从雷诺数到边界层方程 ↗</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

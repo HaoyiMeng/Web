@@ -33,10 +33,10 @@
 <span class="workspace-kicker">03 / KNOWLEDGE / STUDY NOTES</span>
 <h1 id="notes-title">学习笔记</h1>
 <p>按主题找一篇笔记，或从知识图开始了解各章之间的联系。</p>
-<nav class="hs-jumps" aria-label="学科索引"><a href="#foundation-title">势流基础</a><a href="#airfoil-title">二维翼型</a><a href="#three-title">三维机翼</a><a href="#viscous-title">黏性流动</a><a href="#creative-tools-title" data-area="blender">Blender</a><a href="./reading-paths.html">专题路线 ↗</a></nav>
+<nav class="hs-jumps" aria-label="学科索引"><a href="#foundation-title">势流基础</a><a href="#airfoil-title">二维翼型</a><a href="#three-title">三维机翼</a><a href="#viscous-title">黏性流动</a><a href="#boundary-title">边界层</a><a href="#creative-tools-title" data-area="blender">Blender</a><a href="./reading-paths.html">专题路线 ↗</a></nav>
 </section>
 
-<div class="notes-guide"><span>SUBJECT / AERODYNAMICS</span><span>16 篇笔记 · 1 张知识图</span></div>
+<div class="notes-guide"><span>SUBJECT / AERODYNAMICS</span><span>19 篇笔记 · 1 张知识图</span></div>
 <section class="topic-map" aria-labelledby="map-title"><div><span class="topic-kicker">START HERE / 学习路线</span><h2 id="map-title">空气动力学知识图</h2><p>势流理论 → 奇点分布 → 二维翼型（完整几何 / 薄翼近似）与三维涡面。黏性流动可从守恒方程单独开始。</p></div><a href="./aerodynamics-overview.html">查看知识体系 ↗</a></section>
 <div class="topic-groups">
 <section class="topic-group" aria-labelledby="foundation-title"><div class="topic-group-head"><span>01 / FOUNDATION</span><h2 id="foundation-title">势流与奇点分布基础</h2><p>先理解用什么数学工具构造流场。后面的二维、三维方法都建立在这一类概念上。</p></div><div class="topic-grid"><a class="topic-card" href="./source-vortex-sheets.html"><div class="topic-meta"><span>1.1 / SINGULARITY SHEETS</span><span aria-hidden="true">↗</span></div><h3>源面与涡面</h3><p>源心、涡心、连续分布、诱导速度、速度跳跃定理、柯西主值积分。</p><small>基础概念 · 含 2 个交互模型</small></a></div></section>
@@ -50,6 +50,13 @@
 <a class="topic-card" href="./incompressible-flow.html"><div class="topic-meta"><span>4.1 / EQUATIONS</span><span aria-hidden="true">↗</span></div><h3>不可压缩流动的控制方程</h3><p>从质量守恒推到四行分量方程，理解压力、耗散与温度反馈。</p><small>含分量展开 · 压力泊松方程</small></a>
 <a class="topic-card" href="./couette-poiseuille.html"><div class="topic-meta"><span>4.2 / PARALLEL PLATES</span><span aria-hidden="true">↗</span></div><h3>平行板间的 Couette–Poiseuille 流</h3><p>两板反向运动时，壁面剪切与压强梯度分别改变什么？</p><small>交互图 · 速度剖面与净流量</small></a>
 <a class="topic-card" href="./hagen-poiseuille.html"><div class="topic-meta"><span>4.3 / PIPE FLOW</span><span aria-hidden="true">↗</span></div><h3>圆管层流与沿程压降</h3><p>用圆环积分解释平均速度，再由压降推导 Darcy 摩阻系数。</p><small>交互图 · 面积与流量占比</small></a>
+</div></section>
+<section class="topic-group" aria-labelledby="boundary-title">
+<div class="topic-group-head"><span>05 / BOUNDARY LAYERS</span><h2 id="boundary-title">动力相似与边界层</h2><p>从无量纲方程判断哪些项可以忽略，再从速度剖面读出壁面摩擦与流量亏损。</p></div>
+<div class="topic-grid">
+<a class="topic-card" href="./flow-similarity.html"><div class="topic-meta"><span>5.1 / SIMILARITY</span><span aria-hidden="true">↗</span></div><h3>无量纲化与动力相似</h3><p>风洞模型缩小一半，怎样让速度场和温度场都与原型相似？</p><small>尺度推导 · Re、Pr、Ec</small></a>
+<a class="topic-card" href="./boundary-layer.html"><div class="topic-meta"><span>5.2 / BOUNDARY LAYER</span><span aria-hidden="true">↗</span></div><h3>从雷诺数到边界层方程</h3><p>雷诺数很大，为什么贴近壁面时还得保留黏性项？</p><small>数量级分析 · 外缘压力</small></a>
+<a class="topic-card" href="./boundary-profiles.html"><div class="topic-meta"><span>5.3 / PROFILES</span><span aria-hidden="true">↗</span></div><h3>速度剖面、分离与位移厚度</h3><p>静止壁面上的速度处处为零，怎样找出分离点？</p><small>剖面图 · 壁面剪应力与流量亏损</small></a>
 </div></section>
 </div>
 <div class="notes-guide"><span>SUBJECT / CREATIVE TOOLS</span><span>2 篇教程 · 1 部词典</span></div>

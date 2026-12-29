@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="先比较 Euler 与 Stokes 的近似，再沿壁面和垂直壁面分别估计每一项。"><title>从雷诺数到边界层方程 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-layer.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<script type="module" src="./js/site.mjs?v=studio2"></script>
+<script type="module" src="./js/studio.mjs?v=3"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+
+<link rel="stylesheet" href="./assets/inside.css?v=3">
+</head><body data-area="library" data-page="boundary-layer"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#boundary-title">← 学习笔记</a><a href="./formulas.html#navier-stokes">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
+<h1>从雷诺数到边界层方程<em lang="it">Equazioni dello strato limite</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html" aria-current="page">5.2 边界层方程</a><a href="./boundary-profiles.html">5.3 分离与厚度</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">5.2 / 边界层方程</p><strong>雷诺数很大，为什么贴近壁面时还得保留黏性项？</strong><p>先比较 Euler 与 Stokes 的近似，再沿壁面和垂直壁面分别估计每一项。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#limits">01 · 两种极限</a><a href="#thin">02 · 两个长度尺度</a><a href="#continuity">03 · 法向速度</a><a href="#tangential">04 · 切向动量</a><a href="#pressure">05 · 跨层压力差</a><a href="#lesson-summary">06 · 外流给出压力梯度</a></aside>
+<div class="g-content">
+<section class="g-section" id="limits">
+<div class="g-section-head"><p class="g-eyebrow">01 / EULER AND STOKES</p><h2>雷诺数改变时，哪两种作用相互平衡？</h2></div>
+<p>沿用<a href="./flow-similarity.html#momentum">上一节的无量纲方程</a>，暂时省略波浪号。连续性方程始终要求速度散度为零。动量方程中，惯性、压力和黏性分别占一项。</p>
+<div class="g-math"><small>Re 比较惯性和黏性的特征尺度</small><span class="math-display" data-tex="\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\nabla p+\frac1{\mathrm{Re}}\nabla^2\boldsymbol u">Du/Dt = −∇p + ∇²u/Re</span></div>
+<h3>高雷诺数 · Euler</h3>
+<p>在速度二阶导数保持有界的区域，Re 越大，黏性项越小。删去它，速度的最高空间导数由二阶降至一阶。静止固壁只施加不可穿透条件，允许沿壁面滑动。</p>
+<div class="g-math"><small>恢复有量纲形式，n 为壁面单位法向量</small><span class="math-display" data-tex="\frac{\mathrm D\boldsymbol u}{\mathrm Dt}=-\frac1\rho\nabla p,\qquad\boldsymbol u\cdot\boldsymbol n=0">Du/Dt = −∇p/ρ，u·n = 0</span></div>
+<h3>低雷诺数 · Stokes</h3>
+<p>当 Re 远小于 1，且流动定常或变化足够慢，惯性可以忽略。压力梯度与黏性力平衡。去掉对流项后，系统变为线性，仍保留二阶导数和静止壁面的黏附条件。</p>
+<div class="g-math"><small>左为无量纲式，右为有量纲式</small><span class="math-display" data-tex="\tilde\nabla\tilde p=\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}\quad\Longrightarrow\quad\nabla p=\mu\nabla^2\boldsymbol u">∇̃p̃ = ∇̃²ũ/Re → ∇p = μ∇²u</span></div>
+<details><summary>第四章的平行板流也满足压力与黏性平衡，必须是低 Re 吗？</summary><p>定常充分发展平行流中，u 不随 x 变化，v 为零。对流项恰好为零，无需用小 Re 来删去它。</p></details>
+</section>
+<section class="g-section" id="thin">
+<div class="g-section-head"><p class="g-eyebrow">02 / THIN LAYER</p><h2>外流允许滑动，空气如何在壁面停下来？</h2></div>
+<p>回到高 Re。静止壁面要求 u = v = 0，而外流给出切向速度 Uₑ(x)。两者之间有一层很薄的流体，切向速度在其中从零过渡到接近 Uₑ。</p>
+<div class="g-math"><small>边界层假设 · Ipotesi di strato limite</small><span class="math-display" data-tex="\delta\ll L,\qquad x\sim L,\quad y\sim\delta,\quad u\sim U">δ ≪ L，x ~ L，y ~ δ，u ~ U</span></div>
+<p>取局部平直的壁面，x 沿壁面，y 垂直向外。L 是沿程变化尺度，δ 是边界层厚度，U 是外缘速度的代表值。符号 ∼ 表示数量级。以下回到有量纲的二维定常不可压缩流动，变量下标 x、y 表示偏导。</p>
+<div class="g-math"><small>先写全两个方向的动量方程</small><span class="math-display" data-tex="\begin{aligned}u u_x+v u_y&amp;=-p_x/\rho+\nu(u_{xx}+u_{yy})\\u v_x+v v_y&amp;=-p_y/\rho+\nu(v_{xx}+v_{yy})\end{aligned}">u uₓ + v uᵧ = −pₓ/ρ + ν(uₓₓ + uᵧᵧ)，u vₓ + v vᵧ = −pᵧ/ρ + ν(vₓₓ + vᵧᵧ)</span></div>
+</section>
+<section class="g-section" id="continuity">
+<div class="g-section-head"><p class="g-eyebrow">03 / CONTINUITY</p><h2>法向速度小，能删掉它吗？</h2></div>
+<p>连续性要求 uₓ + vᵧ = 0。估算梯度时，把速度变化量分别除以沿程距离 L 和法向距离 δ。两个导数大小相同，法向速度的尺度就确定了。</p>
+<div class="g-math"><small>用 ε 表示厚度与长度之比</small><span class="math-display" data-tex="\frac{U}{L}\sim\frac{\lvert v\rvert}{\delta}\quad\Rightarrow\quad\lvert v\rvert\sim\varepsilon U,\qquad\varepsilon=\frac{\delta}{L}\ll1">U/L ~ |v|/δ → |v| ~ εU，ε = δ/L ≪ 1</span></div>
+<p>薄层使 v 变小，也使 uᵧ 变大。两者相乘，δ 恰好约掉。</p>
+<div class="g-math"><small>切向动量的两项对流必须同时保留</small><span class="math-display" data-tex="u u_x\sim\frac{U^2}{L},\qquad v u_y\sim\frac{U\delta}{L}\frac{U}{\delta}=\frac{U^2}{L}">u uₓ ~ U²/L，v uᵧ ~ (Uδ/L)(U/δ) = U²/L</span></div>
+</section>
+<section class="g-section" id="tangential">
+<div class="g-section-head"><p class="g-eyebrow">04 / STREAMWISE BALANCE</p><h2>两个黏性项，为什么只保留一个？</h2></div>
+<p>二阶导数要除以长度尺度的平方。相同量级的速度变化，发生在 δ 内和发生在 L 内，差别会被放大。</p>
+<div class="g-math"><small>沿程扩散与法向扩散之比</small><span class="math-display" data-tex="u_{xx}\sim\frac{U}{L^2},\quad u_{yy}\sim\frac{U}{\delta^2},\quad\frac{\nu U/L^2}{\nu U/\delta^2}=\varepsilon^2">uₓₓ ~ U/L²，uᵧᵧ ~ U/δ²，扩散项尺度比为 (δ/L)²</span></div>
+<p>若 δ/L = 0.01，沿程黏性扩散的尺度只有法向的万分之一。略去 νuₓₓ，保留沿程压力梯度和 νuᵧᵧ。</p>
+<div class="g-math"><small>切向动量方程</small><span class="math-display" data-tex="u u_x+v u_y=-\frac{1}{\rho}p_x+\nu u_{yy}">u uₓ + v uᵧ = −pₓ/ρ + νuᵧᵧ</span></div>
+<p>在这层流体里，法向黏性扩散与对流同阶。把这个平衡写成 ν 的尺度，下一步就能估算法向动量中的黏性项。</p>
+<div class="g-math"><small>供法向动量估算使用</small><span class="math-display" data-tex="\nu\frac{U}{\delta^2}\sim\frac{U^2}{L}\quad\Rightarrow\quad\nu\sim\frac{U\delta^2}{L}">νU/δ² ~ U²/L → ν ~ Uδ²/L</span></div>
+</section>
+<section class="g-section" id="pressure">
+<div class="g-section-head"><p class="g-eyebrow">05 / NORMAL BALANCE</p><h2>速度变化很大，压力为什么几乎不变？</h2></div>
+<p>法向速度尺度只有 εU。法向动量方程中，νvₓₓ 同样比 νvᵧᵧ 小 ε² 倍。将上一步得到的尺度代入其余三项。</p>
+<div class="g-math"><small>法向加速度比切向小一个 ε</small><span class="math-display" data-tex="\begin{aligned}u v_x&amp;\sim U\frac{\varepsilon U}{L}\\v v_y&amp;\sim\varepsilon U\frac{\varepsilon U}{\delta}\\\nu v_{yy}&amp;\sim\frac{U\delta^2}{L}\frac{\varepsilon U}{\delta^2}\end{aligned}\quad\Rightarrow\quad\frac{\varepsilon U^2}{L}">u vₓ、v vᵧ、νvᵧᵧ 的尺度都是 εU²/L</span></div>
+<p>压力梯度要与这些小量平衡。用法向压力梯度乘以厚度 δ，就能估算从壁面到外缘的压力差。</p>
+<div class="g-math"><small>跨层压力差相对于 ρU² 很小</small><span class="math-display" data-tex="\frac{\lvert p_y\rvert}{\rho}\sim\frac{\varepsilon U^2}{L},\qquad\frac{\lvert\Delta p_y\rvert}{\rho U^2}\sim\varepsilon^2">法向压力梯度尺度为 ρεU²/L，跨层压差约为 ε²ρU²</span></div>
+<strong>主阶近似取 pᵧ = 0。</strong> 固定 x，从壁面到外缘使用同一个压力 pₑ(x)。沿 x 仍可有压力变化。
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">06 / MATCHING</p><h2>已知外缘速度，怎样求边界层内的速度？</h2></div>
+<p>外流满足 Euler 方程。沿壁面的外流流线取切向分量，外缘速度 Uₑ(x) 就给出了压力梯度。撇号表示对 x 求导。</p>
+<div class="g-math"><small>外流与边界层共用的压力梯度</small><span class="math-display" data-tex="-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}=U_e\frac{\mathrm dU_e}{\mathrm dx}">−pₑ′/ρ = UₑUₑ′</span></div>
+<div class="g-math"><small>代入得到 Prandtl 边界层方程</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y&amp;=0\\u u_x+v u_y&amp;=U_e U_e&#x27;+\nu u_{yy}\end{aligned}">uₓ + vᵧ = 0，u uₓ + v uᵧ = UₑUₑ′ + νuᵧᵧ</span></div>
+<p>外流提供 Uₑ(x)。静止壁面取 u = v = 0，离开壁面时 u 趋近 Uₑ。给定合适的上游剖面，就能研究 u、v 如何沿程变化。</p>
+<details><summary>外缘速度恒定，哪些项会消失？</summary><p>Uₑ′ = 0，压力梯度项随之为零。边界层仍可沿程发展，因此 uₓ、v 和 νuᵧᵧ 都可能非零。</p></details>
+<p>下一节把方程直接用在 y = 0 处，观察压力梯度如何改变近壁速度剖面。</p>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./flow-similarity.html">← 无量纲化与动力相似</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./boundary-profiles.html">速度剖面、分离与位移厚度 ↗</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>
