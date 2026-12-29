@@ -8,12 +8,40 @@ const speed = $('#speed');
 const bpm = $('#bpm');
 const parts = ['low', 'high'].map((name, i) => ({
   panel: $('#' + name), ring: i ? $('#inner') : $('#outer'),
+  grade: i ? $('#grade-right') : $('#grade-left'),
   pad: i ? $('#right') : $('#left'), recent: [], key: i ? '0' : '1',
   index: i, count: i ? 4 : 3, frequency: i ? 1360 : 490, muted: false, active: -1
 }));
 const clickSeconds = .068;
 let audio, loop, frame, starting = false, practice = false;
-let combo = 0, best = 0, precise = 0;
+let combo = 0, best = 0, precise = 0, offTime = 0;
+const gradeColors = {
+  Perfect:'#ffe087', Great:'#86e9ce', Good:'#9dcaff', Bad:'#ffac79', Miss:'#ff889b'
+};
+
+function judge(hit, error) {
+  if (!hit || error > 100) return 'Bad';
+  if (error <= 30) return 'Perfect';
+  return error <= 60 ? 'Great' : 'Good';
+}
+
+// Keep both labels still and separate even when the hands share a beat.
+// Pulse the target marker, which can differ from the sector under the needle.
+function showGrade(part, grade, index) {
+  const label = part.grade;
+  const color = gradeColors[grade];
+  $('#display').classList.add('scoring');
+  label.textContent = grade;
+  label.style.fill = color;
+  if (!visual.checked || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  label.animate?.([{opacity:.55}, {opacity:1}], 110);
+  const marker = part.ring.children[index % part.count].querySelector('.mark');
+  marker.animate?.([
+    {fill:color, stroke:color, strokeWidth:11},
+    {fill:color, stroke:color, strokeWidth:4, offset:.5},
+    {}
+  ], {duration:Math.min(340, part.lane.step * .85), easing:'ease-out'});
+}
 
 function gcd(a, b) {
   return b ? gcd(b, a % b) : a;
@@ -96,6 +124,7 @@ function stop() {
   silence();
   play.textContent = practice ? '开始练习' : '播放';
   play.classList.remove('playing');
+  $('#display').classList.remove('scoring');
   $('#center').textContent = $('#ratio').textContent;
   paint(-1);
 }
@@ -191,13 +220,16 @@ function lockSettings(locked) {
 }
 
 function resetPractice() {
-  combo = best = precise = 0;
+  combo = best = precise = offTime = 0;
+  $('#display').classList.remove('scoring');
   $('#state').textContent = '准备';
   $('#combo').textContent = '0 连击';
-  $('#total').textContent = '命中 0　精准 0　漏拍 0　多按 0';
+  $('#total').textContent = '命中 0　精准 0　偏差大 0　漏拍 0　多按 0';
   $('#recap').hidden = true;
   $('#guide').hidden = false;
-  for (const {pad, key, recent} of parts) {
+  for (const {pad, key, recent, grade} of parts) {
+    grade.textContent = '—';
+    grade.style.fill = '';
     recent.length = 0;
     pad.querySelector('.result').textContent = '待击打';
     pad.querySelector('.record').textContent = '按 ' + key + ' 或点这里';
@@ -226,7 +258,8 @@ $('#practice').onclick = () => mode(true);
 function report() {
   const [a, b] = parts.map(p => p.lane);
   $('#combo').textContent = combo + ' 连击';
-  $('#total').textContent = '命中 ' + (a.hits + b.hits) + '　精准 ' + precise + '　漏拍 ' + (a.misses + b.misses) +
+  $('#total').textContent = '命中 ' + (a.hits + b.hits - offTime) + '　精准 ' + precise +
+    '　偏差大 ' + offTime + '　漏拍 ' + (a.misses + b.misses) +
     '　多按 ' + (a.extra + b.extra);
   for (const {pad, lane} of parts) {
     const mean = lane.hits ? Math.round(lane.error / lane.hits) + ' ms' : '—';
@@ -236,8 +269,10 @@ function report() {
 
 function expire(ms) {
   let changed = false;
-  for (const {lane, pad} of parts) {
+  for (const part of parts) {
+    const {lane, pad} = part;
     if (!lane.expire(ms)) continue;
+    showGrade(part, 'Miss', lane.next - 1);
     changed = true;
     combo = 0;
     pad.classList.add('off');
@@ -294,20 +329,22 @@ function strike(part, stamp) {
   const {pad, lane} = part;
   const result = lane.tap(ms);
   if (!result) return;
-  if (result.skipped || !result.hit) combo = 0;
-  if (result.hit) best = Math.max(best, ++combo);
-
   const n = Math.round(result.delta);
-  if (result.hit && Math.abs(n) <= 30) precise++;
+  const grade = judge(result.hit, Math.abs(n));
+  showGrade(part, grade, Math.round(ms / lane.step));
+  if (grade === 'Perfect') precise++;
+  if (grade === 'Bad' && result.hit) offTime++;
+  if (result.skipped || grade === 'Bad') combo = 0;
+  if (grade !== 'Bad') best = Math.max(best, ++combo);
   const sign = n > 0 ? '+' : n < 0 ? '−' : '';
   const label = !result.hit ? '多按' : n < 0 ? '抢拍' : n > 0 ? '拖拍' : '正中';
   const value = sign + Math.abs(n);
   part.recent.push({value, hit:result.hit});
   if (part.recent.length > 8) part.recent.shift();
   pad.querySelector('.result').textContent = label + ' ' + value + ' ms';
-  pad.classList.toggle('off', !result.hit);
+  pad.classList.toggle('off', grade === 'Bad');
   showOffset(pad, result.delta / lane.window);
-  const flash = !result.hit ? '#753541' : Math.abs(n) <= 30 ? '#33604f' : '#514338';
+  const flash = grade === 'Bad' ? '#753541' : grade === 'Perfect' ? '#33604f' : '#514338';
   pad.animate?.([{backgroundColor:flash}, {}], 155);
   report();
 }

@@ -15,8 +15,8 @@
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/inside.css?v=3">
-<link rel="stylesheet" href="./assets/polyrhythm.css?v=3">
-<script type="module" src="./js/polyrhythm.mjs?v=4"></script>
+<link rel="stylesheet" href="./assets/polyrhythm.css?v=5">
+<script type="module" src="./js/polyrhythm.mjs?v=5"></script>
 </head>
 <body class="workspace-page poly-page" data-area="music" data-page="polyrhythm">
 <div class="site-shell workspace-shell">
@@ -50,7 +50,7 @@
     <div class="run-info">
       <strong id="state" role="status">准备</strong>
       <span id="combo">0 连击</span>
-      <span id="total">命中 0　精准 0　漏拍 0　多按 0</span>
+      <span id="total">命中 0　精准 0　偏差大 0　漏拍 0　多按 0</span>
     </div>
     <div class="pads">
       <button class="pad" id="left" aria-label="左手低音，按 1" aria-keyshortcuts="1">
@@ -81,6 +81,18 @@
       <path id="needle" d="M0 -76V-166" stroke="#fff" stroke-width="2" stroke-linecap="round" />
       <text y="4" id="center"></text>
       <text y="30" id="duration"></text>
+      <g id="judgments" aria-hidden="true">
+        <g transform="translate(0,-21)" class="judge-left">
+          <rect x="-68" y="-15" width="30" height="30" rx="7"/>
+          <text class="judge-key" x="-53" y="7">1</text>
+          <text class="judge-label" id="grade-left" x="16" y="7">—</text>
+        </g>
+        <g transform="translate(0,21)" class="judge-right">
+          <rect x="-68" y="-15" width="30" height="30" rx="7"/>
+          <text class="judge-key" x="-53" y="7">0</text>
+          <text class="judge-label" id="grade-right" x="16" y="7">—</text>
+        </g>
+      </g>
     </svg>
     <figcaption id="coincidences"></figcaption>
   </figure>
@@ -108,8 +120,9 @@
 <p class="poly-tip">想单听一组？把另一组静音，数稳后再打开，听它从哪一拍加入。</p>
 <details class="poly-help" hidden>
   <summary>怎样看判定？</summary>
-  <p>大点是这一次，小点是前几次。偏左（负数）表示抢拍，偏右（正数）表示拖拍。误差在 ±30 ms 内的命中记为精准。每只手独立匹配最近的拍点，每拍只计一次，长按不连发。</p>
-  <p>命中范围为前后 150 ms，拍子密集时最多取该手相邻两拍间隔的一半。没打到算漏拍，重复或超出范围算多按。平均误差只统计命中的绝对值，早晚不会相互抵消。</p>
+  <p>圆心上排是左手 1，下排是右手 0。按误差大小分三档，Perfect（精准）≤ 30 ms，Great ≤ 60 ms，Good ≤ 100 ms。这三档都能延续连击。</p>
+  <p>偏差超过 100 ms 或多按显示 Bad，漏拍显示 Miss，都会中断连击。上方刻度的大点是本次，小点是前几次。偏左（负数）表示抢拍，偏右（正数）表示拖拍。</p>
+  <p>每只手单独匹配最近的拍点，范围为前后 150 ms，最多取相邻两拍间隔的一半。超出范围或重复击打算多按。平均误差按已匹配的击打计算，早晚不会相互抵消。</p>
   <p>键盘、触屏和蓝牙耳机可能带来额外延迟。练习时可以随时开关声音或双环，结束后再调整 BPM 和拍数。</p>
 </details>
 </main>

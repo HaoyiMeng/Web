@@ -183,3 +183,16 @@
   #recap ol { grid-template-columns:repeat(4, minmax(0, 1fr)) }
   #recap { font-size:12px }
 }
+
+/* Key colors identify the hand. The label and beat marker show accuracy. */
+#judgments, #display.scoring :is(#center,#duration) { display:none }
+#display.scoring #judgments { display:inline }
+#judgments .judge-left { color:var(--low) }
+#judgments .judge-right { color:var(--high) }
+#judgments rect { fill:currentColor; fill-opacity:.1; stroke:currentColor; stroke-width:1.5 }
+#judgments .judge-key { fill:currentColor; font-size:19px }
+#judgments .judge-label { fill:#90a2b9; font-size:22px; font-weight:750 }
+@media(max-width:610px) {
+  .poly.training svg { width:min(73vw, max(218px,28vh), 98%) }
+  .poly #total { font-size:clamp(10px,3vw,12px) }
+}
