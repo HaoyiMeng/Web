@@ -16,7 +16,7 @@
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/inside.css?v=3">
 <link rel="stylesheet" href="./assets/polyrhythm.css?v=3">
-<script type="module" src="./js/polyrhythm.mjs?v=3"></script>
+<script type="module" src="./js/polyrhythm.mjs?v=4"></script>
 </head>
 <body class="workspace-page poly-page" data-area="music" data-page="polyrhythm">
 <div class="site-shell workspace-shell">
@@ -41,7 +41,7 @@
     <button id="play" type="button">播放</button>
     <strong id="ratio" aria-live="polite"></strong>
     <div class="switches">
-      <label class="switch"><input type="checkbox" id="sound" checked>声音</label>
+      <label class="switch"><input type="checkbox" id="sound" checked><span id="sound-label">声音</span></label>
       <label class="switch"><input type="checkbox" id="visual" checked>双环</label>
     </div>
   </div>
@@ -66,7 +66,7 @@
         <span class="record">按 0 或点这里</span>
       </button>
     </div>
-    <p id="guide">预备 4 拍后双手齐击。左侧是抢拍，右侧是拖拍。大点是这一次，小点是前几次。</p>
+    <p id="guide">看完 4 拍倒数，双手一起按。只有按键或点按时才发声，左手低音，右手高音。</p>
     <div id="recap" hidden>
       <p>最近 8 次按键（ms） · 最新一次在末尾。负数抢拍，正数拖拍，× 表示多按。</p>
       <div><b>左手</b><ol id="left-history" aria-label="左手最近按键误差"></ol></div>
@@ -108,7 +108,7 @@
 <p class="poly-tip">想单听一组？把另一组静音，数稳后再打开，听它从哪一拍加入。</p>
 <details class="poly-help" hidden>
   <summary>怎样看判定？</summary>
-  <p>负数表示早，正数表示晚。误差在 ±30 ms 内的命中记为精准。每只手独立匹配最近的拍点，每拍只计一次，长按不连发。</p>
+  <p>大点是这一次，小点是前几次。偏左（负数）表示抢拍，偏右（正数）表示拖拍。误差在 ±30 ms 内的命中记为精准。每只手独立匹配最近的拍点，每拍只计一次，长按不连发。</p>
   <p>命中范围为前后 150 ms，拍子密集时最多取该手相邻两拍间隔的一半。没打到算漏拍，重复或超出范围算多按。平均误差只统计命中的绝对值，早晚不会相互抵消。</p>
   <p>键盘、触屏和蓝牙耳机可能带来额外延迟。练习时可以随时开关声音或双环，结束后再调整 BPM 和拍数。</p>
 </details>

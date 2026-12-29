@@ -9,8 +9,9 @@ const bpm = $('#bpm');
 const parts = ['low', 'high'].map((name, i) => ({
   panel: $('#' + name), ring: i ? $('#inner') : $('#outer'),
   pad: i ? $('#right') : $('#left'), recent: [], key: i ? '0' : '1',
-  count: i ? 4 : 3, frequency: i ? 1360 : 490, muted: false, active: -1
+  index: i, count: i ? 4 : 3, frequency: i ? 1360 : 490, muted: false, active: -1
 }));
+const clickSeconds = .068;
 let audio, loop, frame, starting = false, practice = false;
 let combo = 0, best = 0, precise = 0;
 
@@ -26,7 +27,7 @@ function clickTrack(context, length, count, frequency) {
   const samples = buffer.getChannelData(0);
   for (let k = 0; k < count; k++) {
     const onset = Math.round(length * k / count);
-    for (let j = 0; j < rate * .068; j++) {
+    for (let j = 0; j < rate * clickSeconds; j++) {
       const t = j / rate;
       const phase = 2 * Math.PI * frequency * t;
       const env = Math.min(1, t * 1200) * Math.exp(-100 * t);
@@ -43,8 +44,7 @@ function silence() {
   const gain = loop.master.gain;
   gain.cancelScheduledValues(now);
   gain.setTargetAtTime(0, now, .002);
-  for (const {source} of loop.tracks) source.stop(now + .016);
-  loop.intro?.stop(now + .016);
+  for (const {source} of loop.tracks) source?.stop(now + .016);
   loop = null;
 }
 
@@ -56,28 +56,30 @@ function startCycle() {
   master.gain.value = sound.checked ? 1 : 0;
   master.connect(audio.destination);
   const tracks = parts.map(part => {
+    const gain = audio.createGain();
+    gain.gain.value = part.muted ? 0 : 1;
+    gain.connect(master);
+    if (practice) {
+      // Prepare just one click. No scheduled sounds, even during count-in.
+      const sample = clickTrack(audio, Math.ceil(clickSeconds * audio.sampleRate), 1, part.frequency);
+      return {sample, gain};
+    }
     const source = audio.createBufferSource();
     source.buffer = clickTrack(audio, length, part.count, part.frequency);
     source.loop = true;
-    const gain = audio.createGain();
-    gain.gain.value = part.muted ? 0 : 1;
-    source.connect(gain).connect(master);
+    source.connect(gain);
     return {source, gain};
   });
-  let intro;
   if (practice) {
     resetPractice();
     lockSettings(true);
     parts.forEach(part => { part.lane = new Lane(duration * 1000, part.count); });
-    intro = audio.createBufferSource();
-    intro.buffer = clickTrack(audio, length, 4, 880);
-    intro.connect(master);
+    loop = {tracks, master, duration, downbeatMs:performance.now() + duration * 1000};
+  } else {
+    const start = audio.currentTime + .045;
+    tracks.forEach(({source}) => source.start(start));
+    loop = {tracks, master, duration, start};
   }
-  const cue = audio.currentTime + .045;
-  const start = cue + (practice ? duration : 0);
-  intro?.start(cue);
-  tracks.forEach(({source}) => source.start(start));
-  loop = {start, tracks, master, intro, duration};
   play.textContent = practice ? '结束' : '停止';
   play.classList.add('playing');
   animate();
@@ -94,6 +96,7 @@ function stop() {
   silence();
   play.textContent = practice ? '开始练习' : '播放';
   play.classList.remove('playing');
+  $('#center').textContent = $('#ratio').textContent;
   paint(-1);
 }
 
@@ -103,7 +106,7 @@ play.onclick = async () => {
   starting = true;
   $('#warning').hidden = true;
   try {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    audio ??= new (window.AudioContext || window.webkitAudioContext)({latencyHint:'interactive'});
     await audio.resume();
     if (!document.hidden) startCycle();
   } catch {
@@ -118,11 +121,12 @@ play.onclick = async () => {
 window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-// Align input timestamps and animation to the audio being presented, not to
-// the most recent animation frame or the time the event handler happened to run.
+// In practice the dial and input share the monotonic event clock, even when
+// the audio device is idle. Only listening follows the output timestamp.
 function elapsed(stamp = performance.now()) {
-  const pos = audio.getOutputTimestamp?.();
   const time = stamp > 1e12 ? stamp - performance.timeOrigin : stamp;
+  if (practice) return time - loop.downbeatMs;
+  const pos = audio.getOutputTimestamp?.();
   if (pos && pos.performanceTime > 0) {
     return (pos.contextTime - loop.start) * 1000 + time - pos.performanceTime;
   }
@@ -160,7 +164,10 @@ function animate() {
   if (practice) {
     const count = Math.min(4, Math.ceil(-cycles * 4));
     const label = count > 0 ? '预备  ' + count : '跟打中';
-    if ($('#state').textContent !== label) $('#state').textContent = label;
+    if ($('#state').textContent !== label) {
+      $('#state').textContent = label;
+      $('#center').textContent = count > 0 ? label : $('#ratio').textContent;
+    }
     // Leave time for queued input events; tap() uses the original timestamp.
     expire(ms - 32);
   }
@@ -206,6 +213,7 @@ function mode(training) {
   practice = training;
   $('#listen').setAttribute('aria-pressed', !training);
   $('#practice').setAttribute('aria-pressed', training);
+  $('#sound-label').textContent = training ? '击打音' : '声音';
   $('#training').hidden = $('.poly-help').hidden = !training;
   $('.poly-tip').hidden = training;
   $('.poly').classList.toggle('training', training);
@@ -272,6 +280,15 @@ function showOffset(pad, offset) {
 
 function strike(part, stamp) {
   if (!practice || !loop) return;
+  // Sound the physical hit immediately, including early, late and extra
+  // presses. A fresh source per press lets simultaneous notes overlap.
+  if (sound.checked && !part.muted) {
+    const {sample, gain} = loop.tracks[part.index];
+    const voice = audio.createBufferSource();
+    voice.buffer = sample;
+    voice.connect(gain);
+    voice.start();
+  }
   const ms = elapsed(stamp);
   expire(ms);
   const {pad, lane} = part;
