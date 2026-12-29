@@ -16,28 +16,41 @@
 <aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>静止壁面上的速度处处为零，怎样找出分离点？</strong><p>沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 流函数</a><a href="#wall">02 · 壁面与外缘</a><a href="#profiles">03 · 压力与剖面拐点</a><a href="#separation">04 · 壁面摩擦与分离</a><a href="#thickness">05 · 位移厚度</a><a href="#momentum">06 · 动量厚度与形状因子</a><a href="#energy">07 · 能量厚度</a><a href="#lesson-summary">08 · 结论与自检</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 从边界层方程出发</a><a href="#wall">02 · 壁面一阶与二阶导数</a><a href="#profiles">03 · 泰勒展开与剖面</a><a href="#separation">04 · 壁面摩擦与分离</a><a href="#thickness">05 · 位移厚度</a><a href="#momentum">06 · 动量厚度与形状因子</a><a href="#energy">07 · 能量厚度</a><a href="#lesson-summary">08 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="stream">
-<div class="g-section-head"><p class="g-eyebrow">01 / STREAM FUNCTION</p><h2>怎样用一个函数同时表示 u 和 v？</h2></div>
-<p><a href="./boundary-layer.html#lesson-summary">上一节</a>得到 p(x,y) ≈ pₑ(x)。外流给出压力，剩下的问题是速度如何从壁面的零过渡到外缘速度 Uₑ。先用一个函数把两个速度分量联系起来。</p>
-<p>二维不可压缩流动可以引入流函数 ψ，即使边界层内有涡量也成立。以下下标 x、y 表示偏导，撇号表示沿 x 求导。</p>
+<div class="g-section-head"><p class="g-eyebrow">01 / BOUNDARY LAYER</p><h2>不求出整个速度场，能知道壁面附近的流动吗？</h2></div>
+<p><a href="./boundary-layer.html#lesson-summary">上一节</a>得到了二维定常边界层方程。沿壁面取 x，垂直壁面取 y。外流给出压力梯度 pₑ′(x)，我们想知道它怎样影响切向速度 u(x,y)。</p>
+<div class="g-math"><small>先保留压力梯度，方便观察它和黏性项的关系</small><span class="math-display" data-tex="u u_x+v u_y=-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}+\nu u_{yy}">u uₓ + v uᵧ = −pₑ′/ρ + νuᵧᵧ</span></div>
+<p>在边界层内部，u 和 v 都未知。但在静止壁面上，它们都等于零。先把这个已知条件代进去，就能从方程中读出速度剖面在壁面处的一个特征。</p>
+<details><summary>讲义用流函数 ψ 写这条方程，和上式有什么关系？</summary>
+<p>二维不可压缩流动满足 uₓ + vᵧ = 0。引入 ψ 可以让连续性方程自动成立，即使流动有涡量也适用。</p>
 <div class="g-math"><small>混合偏导相等，连续性自动满足</small><span class="math-display" data-tex="u=\psi_y,\quad v=-\psi_x,\qquad u_x+v_y=\psi_{yx}-\psi_{xy}=0">u = ψᵧ，v = −ψₓ，uₓ + vᵧ = ψᵧₓ − ψₓᵧ = 0</span></div>
-<p>把 u、v 代入切向动量方程。每个 u 已含一次对 y 的求导，黏性项 uᵧᵧ 因此变成 ψ 的三阶导数。</p>
-<div class="g-math"><small>两条方程合并为一条非线性方程</small><span class="math-display" data-tex="\begin{aligned}u u_x+v u_y&amp;=-\frac{p_e&#x27;}{\rho}+\nu u_{yy}\\\psi_y\psi_{xy}-\psi_x\psi_{yy}&amp;=-\frac{p_e&#x27;}{\rho}+\nu\psi_{yyy}\end{aligned}">u uₓ + v uᵧ = −pₑ′/ρ + νuᵧᵧ → ψᵧψₓᵧ − ψₓψᵧᵧ = −pₑ′/ρ + νψᵧᵧᵧ</span></div>
+<p>代入上面的切向动量方程。由于 u = ψᵧ，黏性项中的 uᵧᵧ 就是 ψ 对 y 的三阶导数。</p>
+<div class="g-math"><small>同一条切向动量方程的流函数形式</small><span class="math-display" data-tex="\psi_y\psi_{xy}-\psi_x\psi_{yy}=-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}+\nu\psi_{yyy}">ψᵧψₓᵧ − ψₓψᵧᵧ = −pₑ′/ρ + νψᵧᵧᵧ</span></div>
+<p>壁面上 ψᵧ = ψₓ = 0，可取 ψ(x,0) = 0。向外离开壁面时，ψᵧ 趋近外缘速度 Uₑ(x)。下面直接用 u、v，便于看清速度的各阶导数。</p></details>
 </section>
 <section class="g-section" id="wall">
-<div class="g-section-head"><p class="g-eyebrow">02 / WALL CONDITIONS</p><h2>把动量方程放到壁面上</h2></div>
-<p>静止壁面 y = 0 处，u = v = 0，故 ψᵧ = ψₓ = 0。沿壁面 ψ 保持常数，可取 ψ(x, 0) = 0。向外离开壁面时，ψᵧ 趋近外缘速度 Uₑ(x)。</p>
-<p>两项对流分别乘着 u 和 v，在壁面同时消失。即使 uᵧ 很大，乘着它的 v 在壁面也恰好为零。剩下的压力梯度与黏性力平衡。记下标 w 表示在 y = 0 处取值。</p>
-<div class="g-math"><small>利用 μ = ρν</small><span class="math-display" data-tex="0=-\frac{p_e&#x27;}{\rho}+\nu\left.u_{yy}\right\rvert_w\quad\Rightarrow\quad\boxed{\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.\frac{\partial^2u}{\partial y^2}\right\rvert_{y=0}}">0 = −pₑ′/ρ + νuᵧᵧ(0) → pₑ′ = μuᵧᵧ(0)</span></div>
-<p>在<a href="./couette-poiseuille.html">充分发展的平行板流</a>中，这个平衡贯穿整个截面。这里我们只在壁面消去了对流项。</p>
+<div class="g-section-head"><p class="g-eyebrow">02 / WALL CONDITIONS</p><h2>壁面速度为零，哪些导数还能不为零？</h2></div>
+<p>记下标 w 表示在 y = 0 处取值。把 u = v = 0 代入，左边两项都消失了。右边的 uᵧᵧ 描述速度剖面的斜率沿 y 怎样变化，壁面速度为零并不要求它也为零。</p>
+<div class="g-math"><small>在壁面取值，移项后用 μ = ρν</small><span class="math-display" data-tex="0=-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}+\nu\left.u_{yy}\right|_w\quad\Rightarrow\quad\left.u_{yy}\right|_w=\frac{1}{\mu}\frac{\mathrm dp_e}{\mathrm dx}">0 = −pₑ′/ρ + νuᵧᵧ(x,0) ⇒ uᵧᵧ(x,0) = pₑ′/μ</span></div>
+<p>这就确定了<strong>二阶导数</strong>。那<strong>一阶导数</strong>呢？它是速度剖面在壁面的斜率，和壁面剪应力 τw 直接相关。平直壁面上 v(x,0) 沿 x 恒为零，所以 vₓ(x,0) 也为零。</p>
+<div class="g-math"><small>牛顿流体的剪应力关系</small><span class="math-display" data-tex="\tau_w=\mu\left.(u_y+v_x)\right|_w=\mu\left.u_y\right|_w\quad\Rightarrow\quad\left.u_y\right|_w=\frac{\tau_w}{\mu}">τw = μ(uᵧ + vₓ)w = μuᵧ(x,0) ⇒ uᵧ(x,0) = τw/μ</span></div>
+<p>已知外流压力梯度，就知道了壁面二阶导数。要确定壁面斜率，还要知道剪应力，通常需要求解边界层方程或测量速度剖面。</p>
+<details><summary>这和平行板流有什么区别？</summary><p>在<a href="./couette-poiseuille.html">充分发展的平行板流</a>中，整个截面都有 uₓ = v = 0。这里用到的是壁面上的 u = v = 0，离开壁面后通常仍要保留对流项。</p></details>
 </section>
 <section class="g-section" id="profiles">
-<div class="g-section-head"><p class="g-eyebrow">03 / VELOCITY PROFILES</p><h2>压力梯度怎样改变近壁剖面？</h2></div>
-<p>固定 x，沿 y 观察 u。压力梯度给出的是壁面<strong>斜率的变化率</strong>。想知道壁面斜率本身，还要看流体到达这个截面前怎样运动。在 y = 0 处对速度做 Taylor 展开，就能把二者分开。</p>
-<div class="g-math"><small>在壁面展开，常数项 u(x, 0) 为零</small><span class="math-display" data-tex="u(x,y)=\left.u_y\right\rvert_w y+\frac{1}{2\mu}\frac{\mathrm dp_e}{\mathrm dx}y^2+O(y^3)">u(x,y) = uᵧ(x,0)y + pₑ′ y²/(2μ) + O(y³)</span></div>
-<p>一次项决定曲线离开原点的方向。二次项决定近壁曲线向哪边弯。两条曲线都能从零向上升，却有相反的弯曲方向。</p>
+<div class="g-section-head"><p class="g-eyebrow">03 / VELOCITY PROFILES</p><h2>怎样从壁面导数得到附近的速度？</h2></div>
+<p>固定一个 x，沿 y 从壁面向外走一小段。此时可以把 u(x,y) 看成只随 y 变化的函数。我们知道它在 y = 0 处的值，又有了前两阶导数的表达式，正好可以用 Taylor 展开估算附近的速度。</p>
+<div class="g-math"><small>先写出完整的二阶展开，所有系数都在壁面取值</small><span class="math-display" data-tex="u(x,y)=u(x,0)+\left.u_y\right|_w y+\frac{1}{2!}\left.u_{yy}\right|_w y^2+O(y^3)">u(x,y) = u(x,0) + uᵧ(x,0)y + uᵧᵧ(x,0)y²/2! + O(y³)</span></div>
+<p>先代入无滑移条件 u(x,0) = 0，再把二阶导数换成 pₑ′/μ。二次项里的 1/2 来自展开式中的 1/2!。</p>
+<div class="g-math"><small>代入壁面动量平衡，得到讲义中的写法</small><span class="math-display" data-tex="u(x,y)=\left.u_y\right\rvert_w y+\frac{1}{2\mu}\frac{\mathrm dp_e}{\mathrm dx}y^2+O(y^3)">u(x,y) = uᵧ(x,0)y + pₑ′ y²/(2μ) + O(y³)</span></div>
+<p>最后把一次项里的壁面斜率换成 τw/μ，就能直接看出剪应力和压力梯度各自影响哪一项。</p>
+<div class="g-math"><small>一次项看剪应力，二次项看压力梯度</small><span class="math-display" data-tex="u(x,y)=\frac{\tau_w}{\mu}y+\frac{1}{2\mu}\frac{\mathrm dp_e}{\mathrm dx}y^2+O(y^3)">u(x,y) = (τw/μ)y + (pₑ′/2μ)y² + O(y³)</span></div>
+<p>O(y³) 表示省略的三次及更高阶贡献。离壁面越近，这些项越小。这个展开只描述近壁的一小段，不能拿它推算整个剖面。</p>
+<h3>同样从零开始，为什么两条曲线弯向不同方向？</h3>
+<p>下图横轴是离壁距离 y，纵轴是速度 u。两条曲线在壁面的斜率都为正。沿 y 向外看，区别在于斜率起初是减小还是增大。由外流 Euler 方程和壁面动量平衡可得</p>
+<div class="g-math"><small>从外流速度读出壁面二阶导数</small><span class="math-display" data-tex="-\rho U_e\frac{\mathrm dU_e}{\mathrm dx}=\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.u_{yy}\right\rvert_w">−ρUₑUₑ′ = pₑ′ = μuᵧᵧ(0)</span></div>
 <svg viewBox="0 0 350 184" role="img" aria-label="横轴为高度 y，纵轴为速度 u。顺压时近壁斜率递减，逆压时斜率先增后减，在 F 处出现拐点。" style="display:block;width:100%;max-width:570px;margin:18px auto;font:11px system-ui" fill="#c6d6e5">
 <path d="M37 18V154H329" fill="none" stroke="#90a5b7"/><path d="M37 38H315" stroke="#8ba1b7" stroke-dasharray="4 4"/>
 <text x="16" y="20">u</text><text x="14" y="42">Uₑ</text><text x="24" y="166">0</text><text x="322" y="170">y</text>
@@ -46,19 +59,16 @@
 <circle cx="159.35" cy="96.5" r="3.3" fill="#ffcd88"/><text x="166" y="108" fill="#ffcd88">F</text>
 <text x="64" y="65" fill="#77e4ce">顺压　pₑ′ &lt; 0</text><text x="194" y="126" fill="#ffcd88">逆压　pₑ′ &gt; 0</text>
 </svg>
-<p><strong>顺压梯度</strong>（favorevole）下，壁面二阶导数为负。沿 y 向外，速度仍可上升，只是近壁斜率逐渐减小。</p>
-<p><strong>逆压梯度</strong>（avverso）下，壁面二阶导数为正。图中附着剖面的斜率起初增大，接近外缘又趋近于零。两段之间的 F 是拐点（flesso），uᵧᵧ 在此变号。</p>
-<h3>外流加速还是减速？</h3>
-<p>外缘沿程满足 Euler 方程。取 Uₑ &gt; 0，联立外流与壁面的两个关系。</p>
-<div class="g-math"><small>从外流速度读出壁面二阶导数</small><span class="math-display" data-tex="-\rho U_e\frac{\mathrm dU_e}{\mathrm dx}=\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.u_{yy}\right\rvert_w">−ρUₑUₑ′ = pₑ′ = μuᵧᵧ(0)</span></div>
-<p>外流加速时，压力沿程降低。外流减速时，压力沿程升高。逆压下，速度剖面已经可以出现拐点，壁面斜率却仍可能为正。</p>
+<p><strong>顺压梯度（实线）</strong>　取 Uₑ &gt; 0，外流沿 x 加速，pₑ′ &lt; 0。壁面二阶导数为负，沿 y 向外，速度仍在增加，但增加得越来越慢。</p>
+<p><strong>逆压梯度（虚线）</strong>　外流沿 x 减速，pₑ′ &gt; 0。壁面二阶导数为正，斜率起初增大。接近外缘时斜率又趋近于零，图中 F 是二阶导数变号的拐点（flesso）。</p>
+<p>注意虚线在壁面仍向上升，紧贴壁面的流体仍向前流。可见，知道压力梯度的正负，还不能判断流动是否已经分离。</p>
 <div class="g-link-row"><a href="./boundary-lab.html#profile">实验 01 · 在拐点 F 和壁面之间移动探针 ↗</a></div>
 </section>
 <section class="g-section" id="separation">
 <div class="g-section-head"><p class="g-eyebrow">04 / SEPARATION</p><h2>为什么不能用 u = 0 找分离点？</h2></div>
-<p>沿壁面换几个截面，每条剖面都从原点出发。近壁展开中，只要一次项系数不为零，足够靠近壁面时，它的符号就决定了流动方向。乘以正的黏度 μ，这个系数就给出壁面剪应力。</p>
-<div class="g-math"><small>壁面剪应力 · Sforzo di attrito a parete</small><span class="math-display" data-tex="\tau_w=\mu\left.\frac{\partial u}{\partial y}\right\rvert_{y=0}">τw = μ ∂u/∂y（y = 0）</span></div>
-<p>在平直壁面，v(x, 0) 恒为零，沿壁面求导也为零。因此完整剪应力 μ(uᵧ + vₓ) 在壁面只剩第一项。</p>
+<p>现在沿 x 比较不同截面。无滑移条件让每个截面都有 u(x,0) = 0。要判断流向，得看离壁面一点点的地方，速度是正还是负。</p>
+<p>把刚才的展开式除以正的 y，再令 y 从正侧趋近零。二次项除以 y 后还剩一个 y，只有一次项的系数能留下来。</p>
+<div class="g-math"><small>当 τw 非零时，它的符号决定紧邻壁面的流向</small><span class="math-display" data-tex="\lim_{y\to0^+}\frac{u(x,y)}{y}=\left.u_y\right|_w=\frac{\tau_w}{\mu}">lim(y→0⁺) u(x,y)/y = uᵧ(x,0) = τw/μ</span></div>
 <p>逆压梯度使压力作用指向上游。近壁流体速度低，持续减速时可能先出现回流。对典型二维定常分离，沿 x 观察到壁面剪应力从正变负，过零的位置 xₛ 就是分离点（punto di separazione）。</p>
 <div class="g-math"><small>沿壁面从附着走向回流</small><span class="math-display" data-tex="\tau_w&gt;0\quad\longrightarrow\quad\tau_w(x_s)=0\quad\longrightarrow\quad\tau_w&lt;0">附着 τw &gt; 0 → 分离 τw = 0 → 近壁回流 τw &lt; 0</span></div>
 <p>在典型逆压分离点，一次项消失，二次项为正，剖面从壁面近似按 y² 增长。继续向下游，若一次项变负，紧邻壁面的速度就先变成负值。</p>
@@ -67,8 +77,8 @@
 </section>
 <section class="g-section" id="thickness">
 <div class="g-section-head"><p class="g-eyebrow">05 / DISPLACEMENT THICKNESS</p><h2>速度恢复了多少？流量少了多少？</h2></div>
-<p><strong>边界层厚度 δ₉₉</strong>（spessore di strato limite）回答第一个问题。速度渐近外缘值，很难指出精确交界。对通常的单调剖面，约定 u(x, δ₉₉) = 0.99 Uₑ(x)。</p>
-<p><strong>位移厚度 δ*</strong>（spessore di spostamento）回答第二个问题。固定 x，将横轴换成速度 u，纵轴取高度 y。左图每一条水平色带的宽度是 Uₑ − u。把色带合成同面积的矩形，矩形高度就是 δ*。</p>
+<p><strong>边界层厚度 δ₉₉</strong>（spessore di strato limite）衡量速度恢复到外流值所需的距离。速度渐近外缘值，很难指出精确交界。对通常的单调剖面，约定 u(x, δ₉₉) = 0.99 Uₑ(x)。</p>
+<p><strong>位移厚度 δ*</strong>（spessore di spostamento）把整个剖面的流量亏损换算成一个长度。固定 x，将横轴换成速度 u，纵轴取高度 y。左图每一条水平色带的宽度是 Uₑ − u。把色带合成同面积的矩形，矩形高度就是 δ*。</p>
 <svg viewBox="0 0 350 166" role="img" aria-label="左图抛物线剖面到外缘速度之间的流量亏损面积，等于右图宽 Uₑ、高 δ* 的矩形面积。" style="display:block;width:100%;max-width:590px;margin:18px auto;font:11px system-ui" fill="#c6d6e5">
 <path d="M23 130Q143 130 143 22V130Z M209 130V94H329V130Z" fill="#70ddc9" fill-opacity=".29"/>
 <path d="M23 15V130H155M209 15V130H341" stroke="#92acbf" fill="none"/><path d="M143 130V15M329 130V15" stroke="#9bb6cb" stroke-dasharray="4 3"/>
