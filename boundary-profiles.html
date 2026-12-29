@@ -13,10 +13,10 @@
 <div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
 <h1>速度剖面、分离与积分厚度<em lang="it">Profili di velocità e separazione</em></h1>
 <nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html" aria-current="page">5.3 分离与厚度</a></nav></div>
-<aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>静止壁面上的速度处处为零，怎样找出分离点？</strong><p>沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。</p></aside>
+<aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>气流从哪里开始离开翼面？</strong><p>沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 从边界层方程出发</a><a href="#wall">02 · 壁面一阶与二阶导数</a><a href="#profiles">03 · 泰勒展开与剖面</a><a href="#separation">04 · 壁面摩擦与分离</a><a href="#thickness">05 · 位移厚度</a><a href="#momentum">06 · 动量厚度与形状因子</a><a href="#energy">07 · 能量厚度</a><a href="#lesson-summary">08 · 结论与自检</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 从边界层方程出发</a><a href="#wall">02 · 壁面一阶与二阶导数</a><a href="#profiles">03 · 泰勒展开与剖面</a><a href="#separation">04 · 边界层分离点</a><a href="#thickness">05 · 位移厚度</a><a href="#momentum">06 · 动量厚度与形状因子</a><a href="#energy">07 · 能量厚度</a><a href="#lesson-summary">08 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="stream">
 <div class="g-section-head"><p class="g-eyebrow">01 / BOUNDARY LAYER</p><h2>不求出整个速度场，能知道壁面附近的流动吗？</h2></div>
@@ -65,15 +65,19 @@
 <div class="g-link-row"><a href="./boundary-lab.html#profile">实验 01 · 在拐点 F 和壁面之间移动探针 ↗</a></div>
 </section>
 <section class="g-section" id="separation">
-<div class="g-section-head"><p class="g-eyebrow">04 / SEPARATION</p><h2>为什么不能用 u = 0 找分离点？</h2></div>
-<p>现在沿 x 比较不同截面。无滑移条件让每个截面都有 u(x,0) = 0。要判断流向，得看离壁面一点点的地方，速度是正还是负。</p>
-<p>把刚才的展开式除以正的 y，再令 y 从正侧趋近零。二次项除以 y 后还剩一个 y，只有一次项的系数能留下来。</p>
-<div class="g-math"><small>当 τw 非零时，它的符号决定紧邻壁面的流向</small><span class="math-display" data-tex="\lim_{y\to0^+}\frac{u(x,y)}{y}=\left.u_y\right|_w=\frac{\tau_w}{\mu}">lim(y→0⁺) u(x,y)/y = uᵧ(x,0) = τw/μ</span></div>
-<p>逆压梯度使压力作用指向上游。近壁流体速度低，持续减速时可能先出现回流。对典型二维定常分离，沿 x 观察到壁面剪应力从正变负，过零的位置 xₛ 就是分离点（punto di separazione）。</p>
-<div class="g-math"><small>沿壁面从附着走向回流</small><span class="math-display" data-tex="\tau_w&gt;0\quad\longrightarrow\quad\tau_w(x_s)=0\quad\longrightarrow\quad\tau_w&lt;0">附着 τw &gt; 0 → 分离 τw = 0 → 近壁回流 τw &lt; 0</span></div>
-<p>在典型逆压分离点，一次项消失，二次项为正，剖面从壁面近似按 y² 增长。继续向下游，若一次项变负，紧邻壁面的速度就先变成负值。</p>
+<div class="g-section-head"><p class="g-eyebrow">04 / SEPARATION</p><h2>边界层分离点</h2></div>
+<p>气流沿机翼上表面流动时，开始脱离翼面的位置叫作<strong>分离点</strong>（punto di separazione）。如果逆压梯度足够强，近壁流体会持续减速。分离点下游就可能出现这样的情况：外层气流仍向后缘流动，紧邻翼面的空气却向前缘倒流。</p>
+<h3>怎样找到分离点？</h3>
+<p>沿外流方向 x 比较不同截面的速度剖面。上图中的虚线虽然已有拐点，但壁面斜率仍为正，近壁流体还在向前流。由于 τw = μuᵧ(x,0)，只要沿翼面找到<strong>壁面剪应力由正变负</strong>的位置，就找到了分离点。</p>
+<div class="g-math"><small>典型二维定常流动 · 附着、分离点 xₛ 与近壁回流</small><span class="math-display" data-tex="\tau_w&gt;0\quad\longrightarrow\quad\tau_w(x_s)=0\quad\longrightarrow\quad\tau_w&lt;0">附着 τw &gt; 0 → 分离 τw = 0 → 近壁回流 τw &lt; 0</span></div>
+<h3>找到分离点有什么用？</h3>
+<p>例如，机翼上表面的分离区一直延伸到后缘时，分离点越靠近前缘，分离区就越大。比较不同迎角下的分离位置，可以追踪分离区如何扩大，帮助判断失速风险。大范围分离会改变翼面压力分布，可能使阻力增大、升力下降。</p>
 <div class="g-link-row"><a href="./boundary-lab.html#separation">对照临界分离和近壁回流 ↗</a></div>
-<details><summary>图中的 F 能标出分离位置吗？</summary><p>不能。F 是固定 x 后沿高度 y 找到的拐点，检查二阶导数。分离点沿壁面 x 寻找，检查壁面一阶导数是否由正变负。逆压梯度下仍可有附着流动。</p></details>
+<details><summary>为什么看壁面斜率就能判断近壁流向？</summary>
+<p>无滑移条件使壁面上处处都有 u(x,0) = 0。要看流体往哪边走，就要看离壁面很近、但 y &gt; 0 的地方。把前面的泰勒展开除以 y，再令 y 从正侧趋近零，只有一次项的系数留下来。</p>
+<div class="g-math"><small>当 τw 非零时，它的符号决定紧邻壁面的流向</small><span class="math-display" data-tex="\lim_{y\to0^+}\frac{u(x,y)}{y}=\left.u_y\right|_w=\frac{\tau_w}{\mu}">lim(y→0⁺) u(x,y)/y = uᵧ(x,0) = τw/μ</span></div>
+<p>因为 μ 和 y 都为正，τw 为正时近壁流体顺流，为负时近壁流体回流。若 τw 恰好为零，还要比较上下游的符号，才能判断这里是否发生分离。</p></details>
+<details><summary>剖面上的拐点 F 和分离点 xₛ 有什么区别？</summary><p>找 F 时，固定 x，沿高度 y 看速度的二阶导数在哪里变号。找 xₛ 时，沿壁面 x 看速度剖面的壁面斜率在哪里由正变负。</p></details>
 </section>
 <section class="g-section" id="thickness">
 <div class="g-section-head"><p class="g-eyebrow">05 / DISPLACEMENT THICKNESS</p><h2>速度恢复了多少？流量少了多少？</h2></div>
