@@ -16,7 +16,7 @@
 <aside class="g-hero-note"><p class="g-eyebrow">5.1 / 无量纲化</p><strong>风洞模型缩小一半，怎样让速度场和温度场都与原型相似？</strong><p>从第 4 章的动量与内能方程出发，分别找出控制速度和温度的无量纲数。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#scales">01 · 选取参考尺度</a><a href="#momentum">02 · 推导雷诺数</a><a href="#similarity">03 · 风洞相似条件</a><a href="#heat">04 · 耗散与热传导</a><a href="#thermal">05 · 温度场的相似条件</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#scales">01 · 选取参考尺度</a><a href="#momentum">02 · 推导雷诺数</a><a href="#similarity">03 · 风洞相似条件</a><a href="#heat">04 · 从内能到温度</a><a href="#thermal">05 · 温度场的相似条件</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="scales">
 <div class="g-section-head"><p class="g-eyebrow">01 / REFERENCE SCALES</p><h2>同一个位置，怎样在模型上找到？</h2></div>
@@ -46,9 +46,11 @@
 <p>在相同的无量纲位置和时刻比较速度。原型来流 30 m/s，模型来流 60 m/s。模型四分之一弦长处若测得局部速度 90 m/s，速度比就是 1.5。原型对应点的速度为 1.5 × 30 = <strong>45 m/s</strong>。这一步只用了动量方程，温度还没有参与比较。</p>
 </section>
 <section class="g-section" id="heat">
-<div class="g-section-head"><p class="g-eyebrow">04 / INTERNAL ENERGY</p><h2>流体从哪里获得热量？</h2></div>
-<p>取比热容 c、导热系数 k 恒定，无额外体积热源。沿流体微元观察，温度变化来自黏性耗散和净热传导。</p>
-<div class="g-math"><small>各项单位均为 W/m³，D/Dt 表示物质导数</small><span class="math-display" data-tex="\rho c\frac{\mathrm DT}{\mathrm Dt}=\mu\Phi+k\nabla^2T,\qquad\mu\Phi=\boldsymbol\tau:\nabla\boldsymbol u">ρc DT/Dt = μΦ + k∇²T，μΦ = τ:∇u</span></div>
+<div class="g-section-head"><p class="g-eyebrow">04 / INTERNAL ENERGY</p><h2>如何把内能方程改写成温度方程？</h2></div>
+<p>前面用<strong>动量方程</strong>讨论了速度场的相似条件。要判断温度场是否也相似，现在转到第 4 章的<strong>内能方程</strong>。</p>
+<p>对于不可压缩流体，取比热容 c 为常数，单位质量内能的变化率就可以写成 c DT/Dt。再假设导热系数 k 恒定、无额外体积热源，便得到下面的温度方程。</p>
+<div class="g-math"><small>有量纲的温度方程，D/Dt 表示物质导数，各项单位均为 W/m³</small><span class="math-display" data-tex="\rho c\frac{\mathrm DT}{\mathrm Dt}=\mu\Phi+k\nabla^2T,\qquad\mu\Phi=\boldsymbol\tau:\nabla\boldsymbol u">ρc DT/Dt = μΦ + k∇²T，μΦ = τ:∇u</span></div>
+<p>等号右边的两项分别表示黏性耗散和净热传导。先看这两项的物理意义，下一节再将温度方程无量纲化。</p>
 <h3>从 F·v 到剪切发热</h3>
 <p>看<a href="./couette-poiseuille.html">平行板简单剪切</a>。面积 A、间距 Δy 的两层流体速度相差 Δu。两侧剪力大小相同、方向相反，合功率为 F Δu。除以体积就能得到单位体积耗散功率。</p>
 <div class="g-math"><small>τ 是剪应力，∂u/∂y 是简单剪切的工程剪切率</small><span class="math-display" data-tex="\frac{F\,\Delta u}{A\,\Delta y}\ \longrightarrow\ \tau_{xy}\frac{\partial u}{\partial y}=\mu\left(\frac{\partial u}{\partial y}\right)^2">FΔu/(AΔy) → τₓᵧ ∂u/∂y = μ(∂u/∂y)²</span></div>
