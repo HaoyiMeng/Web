@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0e13" />
-  <meta name="description" content="任选两组 1–8 拍的节奏同步循环，用双环观察重合点，或关掉图形练习听辨。">
-  <title>复节奏听辨 | Polyrhythm — Haoyi Studio</title>
+  <meta name="description" content="在 30–240 BPM 下听辨或练习复节奏。用 1、0 键跟打两组拍子，查看每只手提前或滞后的毫秒数。">
+  <title>复节奏听辨与练习 | Polyrhythm — Haoyi Studio</title>
   <link rel="canonical" href="https://haoyistudio.com/polyrhythm.html">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./assets/styles.css" />
@@ -15,8 +15,8 @@
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/inside.css?v=3">
-<link rel="stylesheet" href="./assets/polyrhythm.css">
-<script type="module" src="./js/polyrhythm.mjs"></script>
+<link rel="stylesheet" href="./assets/polyrhythm.css?v=2">
+<script type="module" src="./js/polyrhythm.mjs?v=2"></script>
 </head>
 <body class="workspace-page poly-page" data-area="music" data-page="polyrhythm">
 <div class="site-shell workspace-shell">
@@ -28,17 +28,46 @@
 <main class="workspace-main" id="main-content">
 <section class="workspace-intro" aria-labelledby="workspace-title">
 <a class="workspace-back" href="./music.html">← 音乐练习</a><span class="workspace-kicker">RHYTHM / 03</span>
-<h1 id="workspace-title">复节奏听辨</h1>
-<p>给低音和高音各选一个拍数。两组用相同的时间走完一圈，听听它们在哪些位置重合。</p>
+<h1 id="workspace-title">复节奏听辨与练习</h1>
+<p>两组拍子共用一个 4/4 小节。先听它们在哪一拍重合，再用左手 1、右手 0 跟打。</p>
 </section>
 <noscript>请开启 JavaScript 以使用节拍器。</noscript>
 <section class="poly" aria-label="双声部节拍器">
   <div class="transport">
+    <div class="modes" role="group" aria-label="模式">
+      <button id="listen" aria-pressed="true">试听</button>
+      <button id="practice" aria-pressed="false">练习</button>
+    </div>
     <button id="play" type="button">播放</button>
     <strong id="ratio" aria-live="polite"></strong>
-    <label class="switch"><input type="checkbox" id="visual" checked>显示双环</label>
+    <div class="switches">
+      <label class="switch"><input type="checkbox" id="sound" checked>声音</label>
+      <label class="switch"><input type="checkbox" id="visual" checked>双环</label>
+    </div>
   </div>
   <div id="warning" role="alert" hidden></div>
+  <section id="training" aria-label="双手节奏判定" hidden>
+    <div class="run-info">
+      <strong id="state" role="status">准备</strong>
+      <span id="combo">0 连击</span>
+      <span id="total">命中 0　精准 0　漏拍 0　多按 0</span>
+    </div>
+    <div class="pads">
+      <button class="pad" id="left" aria-label="左手低音，按 1" aria-keyshortcuts="1">
+        <span class="hand"><kbd>1</kbd>左手 · 低音</span>
+        <span class="result">待击打</span>
+        <span class="scale" aria-hidden="true"><i hidden></i></span>
+        <span class="record">按 1 或点这里</span>
+      </button>
+      <button class="pad" id="right" aria-label="右手高音，按 0" aria-keyshortcuts="0">
+        <span class="hand"><kbd>0</kbd>右手 · 高音</span>
+        <span class="result">待击打</span>
+        <span class="scale" aria-hidden="true"><i hidden></i></span>
+        <span class="record">按 0 或点这里</span>
+      </button>
+    </div>
+    <p id="guide">预备 4 拍后双手齐击。左侧是抢拍，右侧是拖拍。大点是这一次，小点是前几次。</p>
+  </section>
   <figure id="display">
     <svg viewBox="-180 -180 360 360" role="img" aria-labelledby="dial-title">
       <title id="dial-title">从正上方顺时针读拍，外圈是低音，内圈是高音</title>
@@ -52,19 +81,32 @@
   </figure>
   <div class="controls">
     <div class="part" id="low">
-      <div class="row"><h2>低音 <small>外圈</small></h2><button class="mute" aria-label="低音静音" aria-pressed="false">静音</button></div>
+      <div class="row"><h2>低音 <small>左手 · 外圈</small></h2><button class="mute" aria-label="低音静音" aria-pressed="false">静音</button></div>
       <div class="beats" role="group" aria-label="低音每圈拍数"></div>
     </div>
     <div class="part" id="high">
-      <div class="row"><h2>高音 <small>内圈</small></h2><button class="mute" aria-label="高音静音" aria-pressed="false">静音</button></div>
+      <div class="row"><h2>高音 <small>右手 · 内圈</small></h2><button class="mute" aria-label="高音静音" aria-pressed="false">静音</button></div>
       <div class="beats" role="group" aria-label="高音每圈拍数"></div>
     </div>
-    <div class="row"><label for="period">每圈时长</label><output for="period" id="seconds"></output></div>
-    <input id="period" type="range" min="1" max="8" step=".25" value="3">
+    <div class="row tempo">
+      <div><label for="bpm">BPM</label><span id="seconds"></span></div>
+      <div class="stepper">
+        <button id="slower" aria-label="降低 1 BPM">−</button>
+        <input id="bpm" type="number" inputmode="numeric" min="30" max="240" step="1" value="80">
+        <button id="faster" aria-label="提高 1 BPM">+</button>
+      </div>
+    </div>
+    <input id="speed" type="range" min="30" max="240" step="1" value="80" aria-label="速度 BPM">
     <div id="presets" role="group" aria-label="常用组合"></div>
   </div>
 </section>
 <p class="poly-tip">想单听一组？把另一组静音，数稳后再打开，听它从哪一拍加入。</p>
+<details class="poly-help" hidden>
+  <summary>怎样看判定？</summary>
+  <p>负数表示早，正数表示晚。误差在 ±30 ms 内的命中记为精准。每只手独立匹配最近的拍点，每拍只计一次，长按不连发。</p>
+  <p>命中范围为前后 150 ms，拍子密集时最多取该手相邻两拍间隔的一半。没打到算漏拍，重复或超出范围算多按。平均误差只统计命中的绝对值，早晚不会相互抵消。</p>
+  <p>键盘、触屏和蓝牙耳机可能带来额外延迟。练习时可以随时开关声音或双环，结束后再调整 BPM 和拍数。</p>
+</details>
 </main>
 <footer class="workspace-footer"><a href="./music.html">← 音乐练习</a><a href="#top">回到顶部 ↑</a></footer>
 </div>

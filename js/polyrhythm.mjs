@@ -1,12 +1,18 @@
+import {barSeconds, Lane} from './polyrhythm-timing.mjs?v=2';
+
 const $ = selector => document.querySelector(selector);
 const play = $('#play');
 const visual = $('#visual');
-const period = $('#period');
+const sound = $('#sound');
+const speed = $('#speed');
+const bpm = $('#bpm');
 const parts = ['low', 'high'].map((name, i) => ({
   panel: $('#' + name), ring: i ? $('#inner') : $('#outer'),
+  pad: i ? $('#right') : $('#left'), key: i ? '0' : '1',
   count: i ? 4 : 3, frequency: i ? 1360 : 490, muted: false, active: -1
 }));
-let audio, loop, frame, starting = false;
+let audio, loop, frame, starting = false, practice = false;
+let combo = 0, best = 0, precise = 0;
 
 function gcd(a, b) {
   return b ? gcd(b, a % b) : a;
@@ -33,37 +39,59 @@ function clickTrack(context, length, count, frequency) {
 function silence() {
   cancelAnimationFrame(frame);
   if (!loop) return;
-  for (const {source, gain} of loop.tracks) {
-    gain.gain.cancelScheduledValues(audio.currentTime);
-    gain.gain.setTargetAtTime(0, audio.currentTime, .002);
-    source.stop(audio.currentTime + .016);
-  }
+  const now = audio.currentTime;
+  const gain = loop.master.gain;
+  gain.cancelScheduledValues(now);
+  gain.setTargetAtTime(0, now, .002);
+  for (const {source} of loop.tracks) source.stop(now + .016);
+  loop.intro?.stop(now + .016);
   loop = null;
 }
 
 function startCycle() {
   silence();
-  const length = Math.round(audio.sampleRate * Number(period.value));
+  const length = Math.round(audio.sampleRate * barSeconds(+speed.value));
+  const duration = length / audio.sampleRate;
+  const master = audio.createGain();
+  master.gain.value = sound.checked ? 1 : 0;
+  master.connect(audio.destination);
   const tracks = parts.map(part => {
     const source = audio.createBufferSource();
     source.buffer = clickTrack(audio, length, part.count, part.frequency);
     source.loop = true;
     const gain = audio.createGain();
     gain.gain.value = part.muted ? 0 : 1;
-    source.connect(gain).connect(audio.destination);
+    source.connect(gain).connect(master);
     return {source, gain};
   });
-  const start = audio.currentTime + .035;
+  let intro;
+  if (practice) {
+    resetPractice();
+    lockSettings(true);
+    parts.forEach(part => { part.lane = new Lane(duration * 1000, part.count); });
+    intro = audio.createBufferSource();
+    intro.buffer = clickTrack(audio, length, 4, 880);
+    intro.connect(master);
+  }
+  const cue = audio.currentTime + .045;
+  const start = cue + (practice ? duration : 0);
+  intro?.start(cue);
   tracks.forEach(({source}) => source.start(start));
-  loop = {start, tracks, duration:length / audio.sampleRate};
-  play.textContent = '停止';
+  loop = {start, tracks, master, intro, duration};
+  play.textContent = practice ? '结束' : '停止';
   play.classList.add('playing');
   animate();
 }
 
 function stop() {
+  if (practice && loop) {
+    expire(elapsed());
+    lockSettings(false);
+    $('#state').textContent = '本次结束';
+    $('#combo').textContent = '最高 ' + best + ' 连击';
+  }
   silence();
-  play.textContent = '播放';
+  play.textContent = practice ? '开始练习' : '播放';
   play.classList.remove('playing');
   paint(-1);
 }
@@ -79,6 +107,7 @@ play.onclick = async () => {
     if (!document.hidden) startCycle();
   } catch {
     stop();
+    lockSettings(false);
     $('#warning').textContent = '音频无法启动，请检查浏览器的声音权限后重新播放。';
     $('#warning').hidden = false;
   } finally {
@@ -87,6 +116,18 @@ play.onclick = async () => {
 };
 window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+// Align input timestamps and animation to the audio being presented, not to
+// the most recent animation frame or the time the event handler happened to run.
+function elapsed(stamp = performance.now()) {
+  const pos = audio.getOutputTimestamp?.();
+  const time = stamp > 1e12 ? stamp - performance.timeOrigin : stamp;
+  if (pos && pos.performanceTime > 0) {
+    return (pos.contextTime - loop.start) * 1000 + time - pos.performanceTime;
+  }
+  const latency = (audio.baseLatency || 0) + (audio.outputLatency || 0);
+  return (audio.currentTime - latency - loop.start) * 1000 + time - performance.now();
+}
 
 function drawRing(part, radius) {
   const step = 360 / part.count;
@@ -112,10 +153,17 @@ function paint(phase) {
 }
 
 function animate() {
-  if (!visual.checked || !loop) return;
-  const now = audio.getOutputTimestamp?.().contextTime ?? audio.currentTime;
-  const cycles = (now - loop.start) / loop.duration;
-  paint(cycles < 0 ? -1 : cycles % 1);
+  if (!loop || (!visual.checked && !practice)) return;
+  const ms = elapsed();
+  const cycles = ms / (loop.duration * 1000);
+  if (practice) {
+    const count = Math.min(4, Math.ceil(-cycles * 4));
+    const label = count > 0 ? '预备  ' + count : '跟打中';
+    if ($('#state').textContent !== label) $('#state').textContent = label;
+    // Leave time for queued input events; tap() uses the original timestamp.
+    expire(ms - 32);
+  }
+  if (visual.checked) paint(cycles < 0 ? -1 : cycles % 1);
   frame = requestAnimationFrame(animate);
 }
 
@@ -124,8 +172,130 @@ visual.onchange = () => {
   cancelAnimationFrame(frame);
   animate();
 };
+sound.onchange = () => {
+  if (loop) loop.master.gain.setTargetAtTime(sound.checked ? 1 : 0, audio.currentTime, .003);
+};
+
+function lockSettings(locked) {
+  for (const el of document.querySelectorAll('.beats button, #presets button, .tempo button, #speed, #bpm')) {
+    el.disabled = locked;
+  }
+}
+
+function resetPractice() {
+  combo = best = precise = 0;
+  $('#state').textContent = '准备';
+  $('#combo').textContent = '0 连击';
+  $('#total').textContent = '命中 0　精准 0　漏拍 0　多按 0';
+  for (const {pad, key} of parts) {
+    pad.querySelector('.result').textContent = '待击打';
+    pad.querySelector('.record').textContent = '按 ' + key + ' 或点这里';
+    pad.querySelector('i').hidden = true;
+    for (const dot of pad.querySelectorAll('.past')) dot.remove();
+    pad.classList.remove('off');
+  }
+}
+
+function mode(training) {
+  if (practice === training) return;
+  stop();
+  practice = training;
+  $('#listen').setAttribute('aria-pressed', !training);
+  $('#practice').setAttribute('aria-pressed', training);
+  $('#training').hidden = $('.poly-help').hidden = !training;
+  $('.poly-tip').hidden = training;
+  $('.poly').classList.toggle('training', training);
+  play.textContent = training ? '开始练习' : '播放';
+  if (training) resetPractice();
+}
+$('#listen').onclick = () => mode(false);
+$('#practice').onclick = () => mode(true);
+
+function report() {
+  const [a, b] = parts.map(p => p.lane);
+  $('#combo').textContent = combo + ' 连击';
+  $('#total').textContent = '命中 ' + (a.hits + b.hits) + '　精准 ' + precise + '　漏拍 ' + (a.misses + b.misses) +
+    '　多按 ' + (a.extra + b.extra);
+  for (const {pad, lane} of parts) {
+    const mean = lane.hits ? Math.round(lane.error / lane.hits) + ' ms' : '—';
+    pad.querySelector('.record').textContent = '平均误差 ' + mean + ' · 漏 ' + lane.misses;
+  }
+}
+
+function expire(ms) {
+  let changed = false;
+  for (const {lane, pad} of parts) {
+    if (!lane.expire(ms)) continue;
+    changed = true;
+    combo = 0;
+    pad.classList.add('off');
+    pad.querySelector('.result').textContent = '漏拍';
+    pad.querySelector('i').hidden = true;
+  }
+  if (changed) report();
+}
+
+function showOffset(pad, offset) {
+  const scale = pad.querySelector('.scale');
+  const marker = pad.querySelector('i');
+  if (!marker.hidden) {
+    const past = document.createElement('span');
+    past.className = 'past';
+    past.style.left = marker.style.left;
+    scale.append(past);
+    if (scale.childElementCount > 6) scale.children[1].remove();
+  }
+  marker.hidden = false;
+  marker.style.left = (50 + 50 * Math.max(-1, Math.min(1, offset))) + '%';
+}
+
+function strike(part, stamp) {
+  if (!practice || !loop) return;
+  const ms = elapsed(stamp);
+  expire(ms);
+  const {pad, lane} = part;
+  const result = lane.tap(ms);
+  if (!result) return;
+  if (result.skipped || !result.hit) combo = 0;
+  if (result.hit) best = Math.max(best, ++combo);
+
+  const n = Math.round(result.delta);
+  if (result.hit && Math.abs(n) <= 30) precise++;
+  const sign = n > 0 ? '+' : n < 0 ? '−' : '';
+  const label = !result.hit ? '多按' : n < 0 ? '抢拍' : n > 0 ? '拖拍' : '正中';
+  pad.querySelector('.result').textContent = label + ' ' + sign + Math.abs(n) + ' ms';
+  pad.classList.toggle('off', !result.hit);
+  showOffset(pad, result.delta / lane.window);
+  const flash = !result.hit ? '#753541' : Math.abs(n) <= 30 ? '#33604f' : '#514338';
+  pad.animate?.([{backgroundColor:flash}, {}], 155);
+  report();
+}
+
+document.addEventListener('keydown', event => {
+  if (!practice || !loop || event.repeat || event.isComposing || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+      event.target.closest?.('input:not([type=checkbox]), textarea, select, [contenteditable], dialog')) return;
+  const part = parts.find(p => event.code === 'Digit' + p.key ||
+    event.code === 'Numpad' + p.key || event.key === p.key);
+  if (part) {
+    event.preventDefault();
+    strike(part, event.timeStamp);
+  }
+});
+for (const part of parts) {
+  part.pad.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    strike(part, event.timeStamp);
+  });
+  // Keyboard activation and assistive clicks have no pointerdown.
+  part.pad.addEventListener('click', event => {
+    if (event.detail === 0) strike(part, event.timeStamp);
+  });
+}
 
 function update() {
+  if (practice) resetPractice();
   const [a, b] = parts.map(p => p.count);
   const hits = gcd(a, b);
   $('#ratio').textContent = $('#center').textContent = a + ' : ' + b;
@@ -172,14 +342,26 @@ for (const [low, high] of [[2,3], [3,4], [3,5], [4,5], [7,8]]) {
   };
   $('#presets').append(button);
 }
-period.oninput = () => {
-  $('#seconds').value = period.value + ' 秒';
-  period.setAttribute('aria-valuetext', period.value + ' 秒');
-};
-period.onchange = () => {
-  $('#duration').textContent = period.value + ' 秒 / 圈';
+function showTempo(value) {
+  bpm.value = speed.value = value;
+  const seconds = Number(barSeconds(value).toFixed(2)) + ' 秒 / 圈';
+  $('#seconds').textContent = $('#duration').textContent = seconds;
+  speed.setAttribute('aria-valuetext', value + ' BPM');
+}
+let tempo = +speed.value;
+function setTempo(value) {
+  const next = Math.min(240, Math.max(30, Math.round(Number(value) || tempo)));
+  showTempo(next);
+  if (next === tempo) return;
+  tempo = next;
+  if (practice) resetPractice();
   if (loop) startCycle();
-};
-period.oninput();
-period.onchange();
+}
+speed.oninput = () => showTempo(+speed.value);
+speed.onchange = () => setTempo(speed.value);
+bpm.onchange = () => setTempo(bpm.value);
+bpm.onkeydown = event => { if (event.key === 'Enter') bpm.blur(); };
+$('#slower').onclick = () => setTempo(tempo - 1);
+$('#faster').onclick = () => setTempo(tempo + 1);
+showTempo(tempo);
 update();
