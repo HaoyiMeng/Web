@@ -40,9 +40,10 @@
 </section>
 <section class="g-section" id="similarity">
 <div class="g-section-head"><p class="g-eyebrow">03 / DYNAMIC SIMILARITY</p><h2>模型缩小一半，风速要怎样调？</h2></div>
-<p>几何相似、无量纲初始与边界条件一致时，只要 Re 相同，两个系统就满足同一组无量纲流动方程。比较对应的解时，取相同的无量纲位置和时刻。</p>
-<div class="g-math"><small>相同流体、相同物性下，保持 VL 不变</small><span class="math-display" data-tex="V_1L_1=V_2L_2,\qquad L_2=\tfrac12L_1\ \Rightarrow\ V_2=2V_1">V₁L₁ = V₂L₂，弦长减半，风速加倍</span></div>
-<p>原型来流 30 m/s，模型来流 60 m/s。模型四分之一弦长处若测得局部速度 90 m/s，速度比就是 1.5。原型对应点的速度为 1.5 × 30 = <strong>45 m/s</strong>。这一步只用了动量方程，温度还没有参与比较。</p>
+<p>在本节假设下，Re 是无量纲动量方程中唯一的控制参数。模型与原型几何相似、无量纲初始条件和边界条件一致时，要保持动力相似，就要让两者的 Re 相同。</p>
+<p>由 Re = ρVL/μ 可知，当密度 ρ 和动力黏度 μ 固定时，Re 只取决于速度 V 与特征长度 L 的乘积。因此，要保持 Re 不变，就必须保持 <strong>VL 不变</strong>。</p>
+<div class="g-math"><small>弦长减半，来流速度就要加倍</small><span class="math-display" data-tex="V_1L_1=V_2L_2,\qquad L_2=\tfrac12L_1\ \Rightarrow\ V_2=2V_1">V₁L₁ = V₂L₂，弦长减半，风速加倍</span></div>
+<p>在相同的无量纲位置和时刻比较速度。原型来流 30 m/s，模型来流 60 m/s。模型四分之一弦长处若测得局部速度 90 m/s，速度比就是 1.5。原型对应点的速度为 1.5 × 30 = <strong>45 m/s</strong>。这一步只用了动量方程，温度还没有参与比较。</p>
 </section>
 <section class="g-section" id="heat">
 <div class="g-section-head"><p class="g-eyebrow">04 / INTERNAL ENERGY</p><h2>流体从哪里获得热量？</h2></div>
