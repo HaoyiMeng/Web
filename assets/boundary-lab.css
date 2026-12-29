@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+body{margin:0}
+.bl{--mint:#74e3d2;--gold:#ffcc84;--edge:#2b3c4e;--muted:#a9bdcf;max-width:1380px;margin:auto;padding:36px 4% 72px}
+.bl a{color:var(--tone);text-decoration:none}
+.bl :is(h1,h2,p){margin:0}
+.bl h1{font-size:clamp(30px,3vw,46px);line-height:1.28;letter-spacing:-.04em;margin-top:8px}
+.bl h2{font-size:clamp(17px,1.52vw,22px);line-height:1.5;margin-top:5px}
+.kicker,.plot small{font:600 11px/1.5 var(--hs-font);letter-spacing:.13em;color:var(--tone)}
+.intro,.setting,.read,.probe,.presets,#modes,.plot header{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.intro{align-items:flex-end;margin-bottom:24px;flex-wrap:wrap}
+#modes{gap:4px;padding:4px;background:#101b28;border:1px solid var(--edge);border-radius:11px}
+#modes a,.bl button{font:550 14px/1.4 var(--hs-font);color:#c6d6e5;background:transparent;cursor:pointer;border:1px solid transparent;border-radius:7px;padding:8px 14px}
+.bl button{border-color:#34485d;font-size:13px}
+.bl button:hover,#modes a:hover{color:white;border-color:#79adcf}
+#modes [aria-current],.bl button[aria-pressed=true]{color:#a7eaff;background:#19334b;border-color:#396382}
+.instrument{border:1px solid #324356;border-radius:16px;background:#0f1926;overflow:clip}
+.controls{display:grid;grid-template-columns:minmax(260px,1fr) auto;align-items:center;gap:0 6%;background:#162433;padding:16px 24px 12px;border-bottom:1px solid var(--edge)}
+.setting,.probe{font-size:14px}
+.bl output,.metrics b,.plot output{font-variant-numeric:tabular-nums}
+.setting output{color:var(--gold);font-size:19px;font-weight:600}
+.presets{grid-area:1/2/3/3;gap:6px;flex-wrap:wrap}
+.bl input{min-width:0;width:100%;margin:0;height:30px;accent-color:var(--tone);cursor:pointer}
+#gradient{accent-color:var(--gold)}
+.view{padding:20px 24px 0}
+#state{color:var(--gold)}
+.read button{white-space:nowrap}
+#plots,.metrics,.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#plots{margin:20px 0 12px}
+#plots.area{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plot{--ink:var(--mint);background:#0b141f;border:1px solid #263749;border-radius:10px;padding:13px 10px 0;min-width:0}
+.plot header{padding:0 5px;color:var(--ink);font-size:14px;flex-wrap:wrap;gap:4px}
+.plot output{font-size:15px;font-weight:600}
+.plot svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.plot svg text{font:12px var(--hs-font);fill:#acbfd0}
+.plot svg .label{font-weight:600;fill:var(--ink)}
+.probe{flex-wrap:wrap;color:var(--muted)}
+.probe input{flex:1;min-width:90px}
+.probe label{min-width:144px}
+.probe output{color:#f3f6fa}
+.probe button{padding:5px 11px}
+.metrics{border-top:1px solid var(--edge);margin-top:16px;padding:16px 0}
+.metrics span{display:block;color:var(--muted);font-size:13px}
+.metrics b{display:block;font-size:clamp(17px,1.55vw,21px);margin-top:4px;font-weight:550}
+.bl .explain{margin:0 -24px;background:#142732;padding:14px 24px;color:#cce6e9;line-height:1.8;font-size:15px}
+.guide{grid-template-columns:1fr 1fr;gap:6%;margin-top:32px}
+.guide p,.guide summary,.guide a{font-size:15px;line-height:1.85}
+.guide p{color:#b9ccdb;margin:10px auto}
+.guide>div{min-width:0}
+.guide summary{cursor:pointer;color:var(--tone)}
+@media(max-width:1020px){
+.controls{display:block}.presets{justify-content:flex-start}.view{padding:18px 14px 0}
+.bl .explain{margin:0 -14px;padding:12px 14px}#plots{gap:8px}.plot{padding:10px 3px 0}
+}
+@media(max-width:760px){
+.bl{padding:24px 4% 48px}.intro{margin-bottom:16px}.controls{padding:14px}
+#plots,#plots.area{grid-template-columns:1fr}
+.plot{padding:10px 8px 0}
+.guide{grid-template-columns:100%;gap:24px}
+.bl button{padding:7px 9px}.presets{gap:5px}
+.metrics{gap:8px}.metrics span{font-size:12px}.metrics b{font-size:15px}
+.probe{gap:6px}.probe input{flex-basis:100%;order:3}.probe label{min-width:0;margin-right:auto}
+.controls{position:sticky;top:0;z-index:2}
+#plots .plot svg{max-height:260px}
+}
+@media(max-width:440px){
+.bl .presets button{padding:7px 5px;font-size:12px;flex:1 0 auto}
+.bl .probe button{font-size:12px;padding:6px}
+.setting output{font-size:16px}
+.metrics{grid-template-columns:1fr}.metrics div{display:flex;justify-content:space-between;align-items:center}
+.metrics b{margin:0}
+}
+
+.bl .g-math{font-size:15px}
+.bl .g-math small{font-size:11px}
+@media(max-width:760px){
+  #modes{width:100%;gap:1px}
+  #modes a{flex:auto;text-align:center;padding:8px 2px;font-size:13px}
+  .plot header{font-size:13px}
+}
+@media(max-width:390px){#modes a{font-size:12px}.setting{font-size:13px;gap:4px}}

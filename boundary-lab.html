@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="改变压力梯度，比较切向速度、一阶与二阶导数，观察壁面分离、位移厚度和动量及能量亏损。"><title>边界层实验室 · Boundary Layer Lab | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-lab.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<script type="module" src="./js/site.mjs?v=studio2"></script>
+<script type="module" src="./js/studio.mjs?v=3"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+
+<link rel="stylesheet" href="./assets/boundary-lab.css">
+<script type="module" src="./js/boundary-lab.mjs"></script>
+</head><body data-area="physics" data-page="boundary-lab"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics" aria-current="true">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./physics.html">← 物理实验</a><a href="./boundary-profiles.html">5.3 速度剖面、分离与积分厚度 ↗</a></nav>
+<main id="main-content" class="bl">
+<div class="intro"><div><div class="kicker">PHYSICS LAB　/　BOUNDARY LAYER</div>
+<h1>边界层实验室</h1></div>
+<nav id="modes" aria-label="实验视图"><a href="#profile">01　速度与导数</a><a href="#area">02　等效面积</a><a href="#integrals">03　积分量</a></nav></div>
+<noscript>请启用 JavaScript 计算剖面，或直接阅读 5.3 的图解。</noscript>
+<section class="instrument" aria-label="边界层剖面实验">
+<div class="controls">
+<div class="setting"><label for="gradient">沿程压力梯度　dpₑ/dx</label><output id="pressure" for="gradient"></output></div>
+<input type="range" min="-12" max="18" step=".1" value="6" id="gradient" aria-label="压力梯度，单位 Pa/m">
+<div class="presets" role="group" aria-label="代表性剖面"><button data-g="-8">顺压</button><button data-g="0">零压梯度</button><button data-g="6">逆压</button><button data-g="12">临界分离</button><button data-g="18">回流示意</button></div>
+</div>
+<div class="view">
+<div class="read"><div><span class="kicker" id="state"></span><h2 id="question"></h2></div><button id="reset">重置 ↺</button></div>
+<div id="plots"></div>
+<div class="probe">
+<label for="height">探针 y　<output id="position" for="height"></output></label>
+<input id="height" type="range" min="0" max="1000" value="250" step="1" aria-label="探针高度">
+<button id="wall">到壁面</button><button id="inflect">到拐点 F</button>
+</div>
+<div class="metrics" id="metrics"></div>
+<p class="explain" id="explain" aria-live="polite"></p>
+</div>
+</section>
+<div class="guide">
+<div><div class="kicker">READ THE CURVES</div><h2>怎样读这组曲线？</h2>
+<p id="guideText"></p><a id="lesson" href="./boundary-profiles.html#profiles">回到 5.3 的推导 ↗</a></div>
+<div><div class="kicker">LOCAL PROFILE　/　POHLHAUSEN</div><h2>这个模型能说明什么？</h2>
+<p>固定外缘速度 Uₑ = 10 m/s、匹配高度 D = 5 mm、动力黏度 μ = 1.8 × 10⁻⁵ Pa·s。每次调节都在比较同一截面的假设剖面。真实壁面剪应力还受上游流动影响。</p>
+<details><summary>查看四次剖面、单位与适用范围</summary>
+<p>用 η = y/D 表示高度，g = D²(dpₑ/dx)/(μUₑ) 表示压力梯度，符号与常用的 Pohlhausen 参数 Λ 相反。0 ≤ η ≤ 1 时取</p>
+<div class="g-math"><span class="math-display" data-tex="\frac{u}{U_e}=2\eta-2\eta^3+\eta^4-\frac{g}{6}\eta(1-\eta)^3">u/Uₑ = 2η − 2η³ + η⁴ − (g/6)η(1−η)³</span></div>
+<p>在 D 处速度达到 Uₑ，一阶、二阶导数为零。D 以外延用 Uₑ。图中 δ₉₉ 是第一次达到 0.99 Uₑ 的高度。对剖面积分得到 δ*/D = 3/10 + g/120。</p>
+<p>壁面满足 μuᵧᵧ = dpₑ/dx。对剖面求导得 τw = (μUₑ/D)(2 − g/6)。g = 12 时壁面斜率为零。g &gt; 12 仅作近壁反向速度的数学延拓，无法预测分离位置或分离后的流场。</p>
+</details></div>
+</div>
+</main></body></html>

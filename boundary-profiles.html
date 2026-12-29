@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="固定一个截面看速度剖面，再沿壁面比较剪应力。最后用流量亏损定义位移厚度。"><title>速度剖面、分离与位移厚度 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-profiles.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。"><title>速度剖面、分离与积分厚度 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-profiles.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/viscous.css">
@@ -8,19 +8,20 @@
 <a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
 <nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
 <button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
-</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#boundary-title">← 学习笔记</a><a href="./formulas.html#navier-stokes">公式速查 ↗</a></nav><main class="g-page" id="main-content">
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#boundary-title">← 学习笔记</a><a href="./boundary-lab.html">边界层实验室 ↗</a></nav><main class="g-page" id="main-content">
 <section class="g-hero">
 <div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
-<h1>速度剖面、分离与位移厚度<em lang="it">Profili di velocità e separazione</em></h1>
+<h1>速度剖面、分离与积分厚度<em lang="it">Profili di velocità e separazione</em></h1>
 <nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html" aria-current="page">5.3 分离与厚度</a></nav></div>
-<aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>静止壁面上的速度处处为零，怎样找出分离点？</strong><p>固定一个截面看速度剖面，再沿壁面比较剪应力。最后用流量亏损定义位移厚度。</p></aside>
+<aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>静止壁面上的速度处处为零，怎样找出分离点？</strong><p>沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 流函数</a><a href="#wall">02 · 壁面与外缘</a><a href="#profiles">03 · 压力与剖面拐点</a><a href="#separation">04 · 壁面摩擦与分离</a><a href="#thickness">05 · 两种厚度</a><a href="#lesson-summary">06 · 结论与自检</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#stream">01 · 流函数</a><a href="#wall">02 · 壁面与外缘</a><a href="#profiles">03 · 压力与剖面拐点</a><a href="#separation">04 · 壁面摩擦与分离</a><a href="#thickness">05 · 位移厚度</a><a href="#momentum">06 · 动量厚度与形状因子</a><a href="#energy">07 · 能量厚度</a><a href="#lesson-summary">08 · 结论与自检</a></aside>
 <div class="g-content">
 <section class="g-section" id="stream">
 <div class="g-section-head"><p class="g-eyebrow">01 / STREAM FUNCTION</p><h2>怎样用一个函数同时表示 u 和 v？</h2></div>
-<p>接着<a href="./boundary-layer.html#lesson-summary">上一节</a>，给定外缘压力 pₑ(x)，还要求两个速度分量。二维不可压缩流动可以引入流函数 ψ，即使边界层内有涡量也成立。以下下标 x、y 表示偏导，撇号表示沿 x 求导。</p>
+<p><a href="./boundary-layer.html#lesson-summary">上一节</a>得到 p(x,y) ≈ pₑ(x)。外流给出压力，剩下的问题是速度如何从壁面的零过渡到外缘速度 Uₑ。先用一个函数把两个速度分量联系起来。</p>
+<p>二维不可压缩流动可以引入流函数 ψ，即使边界层内有涡量也成立。以下下标 x、y 表示偏导，撇号表示沿 x 求导。</p>
 <div class="g-math"><small>混合偏导相等，连续性自动满足</small><span class="math-display" data-tex="u=\psi_y,\quad v=-\psi_x,\qquad u_x+v_y=\psi_{yx}-\psi_{xy}=0">u = ψᵧ，v = −ψₓ，uₓ + vᵧ = ψᵧₓ − ψₓᵧ = 0</span></div>
 <p>把 u、v 代入切向动量方程。每个 u 已含一次对 y 的求导，黏性项 uᵧᵧ 因此变成 ψ 的三阶导数。</p>
 <div class="g-math"><small>两条方程合并为一条非线性方程</small><span class="math-display" data-tex="\begin{aligned}u u_x+v u_y&amp;=-\frac{p_e&#x27;}{\rho}+\nu u_{yy}\\\psi_y\psi_{xy}-\psi_x\psi_{yy}&amp;=-\frac{p_e&#x27;}{\rho}+\nu\psi_{yyy}\end{aligned}">u uₓ + v uᵧ = −pₑ′/ρ + νuᵧᵧ → ψᵧψₓᵧ − ψₓψᵧᵧ = −pₑ′/ρ + νψᵧᵧᵧ</span></div>
@@ -28,13 +29,15 @@
 <section class="g-section" id="wall">
 <div class="g-section-head"><p class="g-eyebrow">02 / WALL CONDITIONS</p><h2>把动量方程放到壁面上</h2></div>
 <p>静止壁面 y = 0 处，u = v = 0，故 ψᵧ = ψₓ = 0。沿壁面 ψ 保持常数，可取 ψ(x, 0) = 0。向外离开壁面时，ψᵧ 趋近外缘速度 Uₑ(x)。</p>
-<p>两项对流分别乘着 u 和 v，在壁面同时消失。剩下的压力梯度与黏性力平衡。记下标 w 表示在 y = 0 处取值。</p>
+<p>两项对流分别乘着 u 和 v，在壁面同时消失。即使 uᵧ 很大，乘着它的 v 在壁面也恰好为零。剩下的压力梯度与黏性力平衡。记下标 w 表示在 y = 0 处取值。</p>
 <div class="g-math"><small>利用 μ = ρν</small><span class="math-display" data-tex="0=-\frac{p_e&#x27;}{\rho}+\nu\left.u_{yy}\right\rvert_w\quad\Rightarrow\quad\boxed{\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.\frac{\partial^2u}{\partial y^2}\right\rvert_{y=0}}">0 = −pₑ′/ρ + νuᵧᵧ(0) → pₑ′ = μuᵧᵧ(0)</span></div>
 <p>在<a href="./couette-poiseuille.html">充分发展的平行板流</a>中，这个平衡贯穿整个截面。这里我们只在壁面消去了对流项。</p>
 </section>
 <section class="g-section" id="profiles">
 <div class="g-section-head"><p class="g-eyebrow">03 / VELOCITY PROFILES</p><h2>压力梯度怎样改变近壁剖面？</h2></div>
-<p>固定 x，沿 y 观察 u。斜率 uᵧ 表示速度增长得多快，二阶导数 uᵧᵧ 表示斜率怎样变化。由于 μ 为正，壁面二阶导数和沿程压力梯度同号。</p>
+<p>固定 x，沿 y 观察 u。压力梯度给出的是壁面<strong>斜率的变化率</strong>。想知道壁面斜率本身，还要看流体到达这个截面前怎样运动。在 y = 0 处对速度做 Taylor 展开，就能把二者分开。</p>
+<div class="g-math"><small>在壁面展开，常数项 u(x, 0) 为零</small><span class="math-display" data-tex="u(x,y)=\left.u_y\right\rvert_w y+\frac{1}{2\mu}\frac{\mathrm dp_e}{\mathrm dx}y^2+O(y^3)">u(x,y) = uᵧ(x,0)y + pₑ′ y²/(2μ) + O(y³)</span></div>
+<p>一次项决定曲线离开原点的方向。二次项决定近壁曲线向哪边弯。两条曲线都能从零向上升，却有相反的弯曲方向。</p>
 <svg viewBox="0 0 350 184" role="img" aria-label="横轴为高度 y，纵轴为速度 u。顺压时近壁斜率递减，逆压时斜率先增后减，在 F 处出现拐点。" style="display:block;width:100%;max-width:570px;margin:18px auto;font:11px system-ui" fill="#c6d6e5">
 <path d="M37 18V154H329" fill="none" stroke="#90a5b7"/><path d="M37 38H315" stroke="#8ba1b7" stroke-dasharray="4 4"/>
 <text x="16" y="20">u</text><text x="14" y="42">Uₑ</text><text x="24" y="166">0</text><text x="322" y="170">y</text>
@@ -43,26 +46,29 @@
 <circle cx="159.35" cy="96.5" r="3.3" fill="#ffcd88"/><text x="166" y="108" fill="#ffcd88">F</text>
 <text x="64" y="65" fill="#77e4ce">顺压　pₑ′ &lt; 0</text><text x="194" y="126" fill="#ffcd88">逆压　pₑ′ &gt; 0</text>
 </svg>
-<strong>顺压梯度</strong>（favorevole）下，壁面二阶导数为负。沿 y 向外，速度仍可上升，只是近壁斜率逐渐减小。
-<strong>逆压梯度</strong>（avverso）下，壁面二阶导数为正。图中附着剖面的斜率起初增大，接近外缘又趋近于零。两段之间的 F 是拐点（flesso），uᵧᵧ 在此变号。
+<p><strong>顺压梯度</strong>（favorevole）下，壁面二阶导数为负。沿 y 向外，速度仍可上升，只是近壁斜率逐渐减小。</p>
+<p><strong>逆压梯度</strong>（avverso）下，壁面二阶导数为正。图中附着剖面的斜率起初增大，接近外缘又趋近于零。两段之间的 F 是拐点（flesso），uᵧᵧ 在此变号。</p>
 <h3>外流加速还是减速？</h3>
 <p>外缘沿程满足 Euler 方程。取 Uₑ &gt; 0，联立外流与壁面的两个关系。</p>
 <div class="g-math"><small>从外流速度读出壁面二阶导数</small><span class="math-display" data-tex="-\rho U_e\frac{\mathrm dU_e}{\mathrm dx}=\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.u_{yy}\right\rvert_w">−ρUₑUₑ′ = pₑ′ = μuᵧᵧ(0)</span></div>
-<p>外流加速时，压力沿程降低，近壁剖面向下弯。外流减速时，压力沿程升高，近壁剖面向上弯。这里的弯曲方向按图中横轴 y、纵轴 u 来读。</p>
+<p>外流加速时，压力沿程降低。外流减速时，压力沿程升高。逆压下，速度剖面已经可以出现拐点，壁面斜率却仍可能为正。</p>
+<div class="g-link-row"><a href="./boundary-lab.html#profile">实验 01 · 在拐点 F 和壁面之间移动探针 ↗</a></div>
 </section>
 <section class="g-section" id="separation">
 <div class="g-section-head"><p class="g-eyebrow">04 / SEPARATION</p><h2>为什么不能用 u = 0 找分离点？</h2></div>
-<p>静止壁面上每一点都满足黏附条件。区分附着与回流，要看从壁面向外走一小步时，速度变正还是变负。</p>
+<p>沿壁面换几个截面，每条剖面都从原点出发。近壁展开中，只要一次项系数不为零，足够靠近壁面时，它的符号就决定了流动方向。乘以正的黏度 μ，这个系数就给出壁面剪应力。</p>
 <div class="g-math"><small>壁面剪应力 · Sforzo di attrito a parete</small><span class="math-display" data-tex="\tau_w=\mu\left.\frac{\partial u}{\partial y}\right\rvert_{y=0}">τw = μ ∂u/∂y（y = 0）</span></div>
 <p>在平直壁面，v(x, 0) 恒为零，沿壁面求导也为零。因此完整剪应力 μ(uᵧ + vₓ) 在壁面只剩第一项。</p>
 <p>逆压梯度使压力作用指向上游。近壁流体速度低，持续减速时可能先出现回流。对典型二维定常分离，沿 x 观察到壁面剪应力从正变负，过零的位置 xₛ 就是分离点（punto di separazione）。</p>
 <div class="g-math"><small>沿壁面从附着走向回流</small><span class="math-display" data-tex="\tau_w&gt;0\quad\longrightarrow\quad\tau_w(x_s)=0\quad\longrightarrow\quad\tau_w&lt;0">附着 τw &gt; 0 → 分离 τw = 0 → 近壁回流 τw &lt; 0</span></div>
+<p>在典型逆压分离点，一次项消失，二次项为正，剖面从壁面近似按 y² 增长。继续向下游，若一次项变负，紧邻壁面的速度就先变成负值。</p>
+<div class="g-link-row"><a href="./boundary-lab.html#separation">对照临界分离和近壁回流 ↗</a></div>
 <details><summary>图中的 F 能标出分离位置吗？</summary><p>不能。F 是固定 x 后沿高度 y 找到的拐点，检查二阶导数。分离点沿壁面 x 寻找，检查壁面一阶导数是否由正变负。逆压梯度下仍可有附着流动。</p></details>
 </section>
 <section class="g-section" id="thickness">
 <div class="g-section-head"><p class="g-eyebrow">05 / DISPLACEMENT THICKNESS</p><h2>速度恢复了多少？流量少了多少？</h2></div>
-<strong>边界层厚度 δ₉₉</strong>（spessore di strato limite）回答第一个问题。速度渐近外缘值，很难指出精确交界。对通常的单调剖面，约定 u(x, δ₉₉) = 0.99 Uₑ(x)。
-<strong>位移厚度 δ*</strong>（spessore di spostamento）回答第二个问题。固定 x，将横轴换成速度 u，纵轴取高度 y。左图每一条水平色带的宽度是 Uₑ − u。把色带合成同面积的矩形，矩形高度就是 δ*。
+<p><strong>边界层厚度 δ₉₉</strong>（spessore di strato limite）回答第一个问题。速度渐近外缘值，很难指出精确交界。对通常的单调剖面，约定 u(x, δ₉₉) = 0.99 Uₑ(x)。</p>
+<p><strong>位移厚度 δ*</strong>（spessore di spostamento）回答第二个问题。固定 x，将横轴换成速度 u，纵轴取高度 y。左图每一条水平色带的宽度是 Uₑ − u。把色带合成同面积的矩形，矩形高度就是 δ*。</p>
 <svg viewBox="0 0 350 166" role="img" aria-label="左图抛物线剖面到外缘速度之间的流量亏损面积，等于右图宽 Uₑ、高 δ* 的矩形面积。" style="display:block;width:100%;max-width:590px;margin:18px auto;font:11px system-ui" fill="#c6d6e5">
 <path d="M23 130Q143 130 143 22V130Z M209 130V94H329V130Z" fill="#70ddc9" fill-opacity=".29"/>
 <path d="M23 15V130H155M209 15V130H341" stroke="#92acbf" fill="none"/><path d="M143 130V15M329 130V15" stroke="#9bb6cb" stroke-dasharray="4 3"/>
@@ -73,12 +79,35 @@
 </svg>
 <p>按单位展向宽度计算，高度 dy 内的流量亏损是 (Uₑ − u) dy。把壁面向外平移 δ*，均匀外流少通过的流量为 Uₑδ*。令两者的总亏损相同。</p>
 <div class="g-math"><small>固定截面，Uₑ 可以移出积分号</small><span class="math-display" data-tex="\begin{aligned}U_e\delta^*&amp;=\int_0^\infty(U_e-u)\,\mathrm dy\\\delta^*(x)&amp;=\int_0^\infty\left(1-\frac{u(x,y)}{U_e(x)}\right)\mathrm dy\end{aligned}">Uₑδ* = ∫₀^∞(Uₑ − u)dy，δ* = ∫₀^∞(1 − u/Uₑ)dy</span></div>
-<p>积分上限写到无穷远，表示一直累加到速度亏损可忽略。被积函数无量纲，乘 dy 后得到长度。</p>
+<p>积分上限写到无穷远，表示一直累加到速度亏损可忽略。乘以恒定密度 ρ，就得到单位展向宽度的质量流量亏损。</p>
+<div class="g-math"><small>等效剖面在 δ* 以下取零，以上取 Uₑ</small><span class="math-display" data-tex="\rho U_e\delta^*=\rho\int_0^\infty(U_e-u)\,\mathrm dy">ρUₑδ* = ρ∫₀^∞(Uₑ − u)dy</span></div>
+<div class="g-link-row"><a href="./boundary-lab.html#area">实验 02 · 把流量亏损换成等面积矩形 ↗</a></div>
+</section>
+<section class="g-section" id="momentum">
+<div class="g-section-head"><p class="g-eyebrow">06 / MOMENTUM THICKNESS</p><h2>为什么动量厚度要多乘一个速度比？</h2></div>
+<p>取厚度 dy、单位展向宽度的薄条。计算位移厚度时，比较同一面积内有多少流体通过。现在跟着<strong>实际通过这条薄带的流体</strong>，问它以 u 通过，跟以 Uₑ 通过相比，每秒少带走多少切向动量。</p>
+<div class="g-math"><small>实际质量流率 × 单位质量的动量差</small><span class="math-display" data-tex="\mathrm d\dot m'=\rho u\,\mathrm dy,\qquad \mathrm d\dot m'\,(U_e-u)=\rho u(U_e-u)\,\mathrm dy">dṁ′ = ρu dy，dṁ′(Uₑ − u) = ρu(Uₑ − u)dy</span></div>
+<p>把各层相加，再除以 ρUₑ²，得到<strong>动量厚度 θ</strong>（spessore di quantità di moto）。下式用 r = u/Uₑ 简写。</p>
+<div class="g-math"><small>单位展向宽度的动量亏损与等效厚度</small><span class="math-display" data-tex="\begin{aligned}\rho U_e^2\theta &amp;=\rho\int_0^\infty u(U_e-u)\,\mathrm dy\\ \theta &amp;=\int_0^\infty r(1-r)\,\mathrm dy\end{aligned}">ρUₑ²θ = ρ∫₀^∞ u(Uₑ − u)dy，θ = ∫₀^∞ r(1 − r)dy</span></div>
+<p>在壁面，速度亏损最大，但通过的质量流率为零。在外缘，质量流率大，速度亏损却趋于零。两者相乘，在 u = Uₑ/2 处权重最大。</p>
+<h3>形状因子 H · Fattore di forma</h3>
+<div class="g-math"><small>两个长度相除，H 无量纲</small><span class="math-display" data-tex="H=\frac{\delta^*}{\theta}=\frac{\int_0^\infty(1-r)\,\mathrm dy}{\int_0^\infty r(1-r)\,\mathrm dy}">H = δ*/θ = ∫(1 − r)dy / ∫r(1 − r)dy</span></div>
+<p>把同一个剖面沿 y 拉宽一倍，两种厚度都加倍，H 不变。若速度亏损更多地集中在低速区，分母受 r 的加权后相对更小，H 就更大。</p>
+<div class="g-two"><div class="g-card"><h3>零压梯度层流　H ≈ 2.6</h3><p>平板层流的近壁低速区在剖面中所占比例较大。</p></div><div class="g-card"><h3>零压梯度湍流　H ≈ 1.3</h3><p>典型湍流平均速度剖面更饱满，较靠近壁面就能达到较高的速度比。</p></div></div>
+<p>这些是零压梯度下的典型参考值。单凭一个 H 值不能确定转捩或分离位置。</p>
+</section>
+<section class="g-section" id="energy">
+<div class="g-section-head"><p class="g-eyebrow">07 / ENERGY THICKNESS</p><h2>同一股流体，每秒少带走多少动能？</h2></div>
+<p>仍用实际质量流率 ρu dy。把单位质量的动量差换成单位质量的切向动能差 (Uₑ² − u²)/2，就得到动能通量亏损。用外缘动能通量密度归一化，定义<strong>能量厚度 δ<sub>E</sub></strong>（spessore di energia）。</p>
+<div class="g-math"><small>两侧都有 1/2，约去后即为讲义写法</small><span class="math-display" data-tex="\begin{aligned}\tfrac12\rho U_e^3\delta_E &amp;=\tfrac12\rho\int_0^\infty u(U_e^2-u^2)\,\mathrm dy\\\delta_E &amp;=\int_0^\infty r(1-r^2)\,\mathrm dy\end{aligned}">½ρUₑ³δ<sub>E</sub> = ½ρ∫₀^∞ u(Uₑ² − u²)dy，δ<sub>E</sub> = ∫₀^∞ r(1 − r²)dy</span></div>
+<p>因为 r(1 − r²) = r(1 − r)(1 + r)，在 0 ≤ r ≤ 1 的附着剖面中，能量厚度介于 θ 和 2θ 之间。用这个范围可以快速检查积分结果。</p>
+<div class="g-link-row"><a href="./boundary-lab.html#integrals">实验 03 · 比较三种积分权重与 H ↗</a></div>
 </section>
 <section class="g-section" id="lesson-summary">
-<div class="g-section-head"><p class="g-eyebrow">06 / RECAP</p><h2>从一个剖面读出三个量</h2></div>
-<p>看壁面斜率，得到剪应力。看壁面二阶导数，得到沿程压力梯度。把整条剖面的相对速度亏损积分，得到位移厚度。</p>
+<div class="g-section-head"><p class="g-eyebrow">08 / RECAP</p><h2>用一条直线剖面检查三个积分</h2></div>
+<p>固定截面，看壁面一阶导数求剪应力，看二阶导数求压力梯度。换成整个剖面，只要记住 r = u/Uₑ，三个积分的权重就分别是 1 − r、r(1 − r) 和 r(1 − r²)。</p>
 <details><summary>速度在 10 mm 内线性升至 Uₑ，以上保持 Uₑ。两种厚度各是多少？</summary><p>达到 99% 的位置是 9.9 mm。流量亏损是底为 Uₑ、高为 10 mm 的三角形，换成同底矩形，高度只有 5 mm。因此 δ* = 5 mm。</p></details>
+<details><summary>沿用这条直线剖面，θ、H 和 δ<sub>E</sub> 是多少？</summary><p>令 h = 10 mm，r = y/h，所以 dy = h dr，积分范围从 0 到 1。动量厚度 θ = h(1/2 − 1/3) = h/6 ≈ 1.67 mm，形状因子 H = (h/2)/(h/6) = 3。能量厚度 δ<sub>E</sub> = h(1/2 − 1/4) = 2.5 mm。这里的线性剖面只用来练习积分。</p></details>
 </section>
 <nav class="g-link-row" aria-label="继续阅读"><a href="./boundary-layer.html">← 从雷诺数到边界层方程</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./study-notes.html">学习笔记 ↗</a></nav></div></div>
 <footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>
