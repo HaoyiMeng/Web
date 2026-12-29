@@ -1,0 +1,62 @@
+.poly, .poly-tip { --low:#8ce5c5; --high:#ffb589; font-variant-numeric:tabular-nums }
+.poly {
+  display:grid; grid-template-columns:45% 1fr; align-items:center;
+  border:1px solid #2c3949; border-radius:20px; background:#141e2a;
+  overflow:hidden; color:#f3f6fa; margin-top:20px;
+}
+.poly .transport,.poly .row,.poly .switch { display:flex; align-items:center; gap:12px }
+.poly .transport { grid-column:1/-1; padding:16px 26px; border-bottom:1px solid #2c3949 }
+.poly button {
+  cursor:pointer; padding:0; border-radius:9px; font:600 15px var(--hs-font);
+  min-width:0; height:42px; background:#202e3e; color:inherit; border:1px solid #354357;
+  touch-action:manipulation; box-shadow:none; letter-spacing:0;
+}
+.poly button:hover { border-color:currentColor }
+.poly #play { background:var(--low); color:#0a2b27; width:112px; border:none }
+#play::before { content:""; display:inline-block; border:6px solid transparent; border-left:10px solid; margin-right:4px }
+#play.playing::before { border:0; background:currentColor; width:11px; height:11px; margin-right:9px }
+#ratio { font-size:19px }
+.poly .switch { margin-left:auto; font-size:14px; cursor:pointer; gap:8px }
+#visual { appearance:none; margin:0; width:36px; height:22px; background:#465569; padding:3px; border:0; border-radius:20px; cursor:pointer }
+#visual::after { content:""; display:block; width:16px; height:16px; border-radius:50%; background:#fff }
+#visual:checked { background:var(--low) }
+#visual:checked::after { transform:translateX(14px); background:#10352d }
+#warning { grid-column:1/-1; padding:12px 24px; color:var(--high) }
+.poly figure { margin:0; padding:18px 0 24px; text-align:center }
+.poly svg { display:block; width:min(94%,400px); margin:auto; overflow:visible }
+#outer,#low { --voice:var(--low) }
+#inner,#high { --voice:var(--high) }
+.poly svg text { fill:#f2f6ff; font:700 33px var(--hs-font); text-anchor:middle }
+.poly #duration { font:500 13px var(--hs-font); fill:#b0bfd0 }
+.poly svg .segment { stroke:var(--voice); opacity:.19; stroke-width:21; fill:none }
+.poly svg .active .segment { opacity:.9 }
+.poly svg .mark { fill:var(--voice); stroke:#111d2a; stroke-width:2 }
+.poly svg .active .mark { fill:white }
+.poly svg .muted { opacity:.21 }
+.poly figcaption,.poly-tip { color:#b5c3d2; font-size:14px; line-height:1.6 }
+.poly-tip { margin:14px 0 }
+.poly .controls { min-width:0; padding:28px clamp(20px,3vw,44px); border-left:1px solid #2c3949 }
+.poly #display[hidden] ~ .controls { grid-column:1/-1; width:min(100%,650px); margin:auto; border:0 }
+.poly .part { margin-bottom:22px }
+.poly .row { justify-content:space-between; margin-bottom:10px; font-size:15px; font-weight:600 }
+.poly .row h2 { font-size:16px; margin:0; color:var(--voice); letter-spacing:0 }
+.poly small { font-size:13px; font-weight:400; margin-left:5px; color:#acbbcd }
+.poly .mute { font-size:13px; height:32px; padding:0 12px; color:#bbc8da; background:transparent }
+.poly .beats,#presets { display:grid; grid-template-columns:repeat(8,1fr); gap:6px }
+.poly .part [aria-pressed=true] { color:#10202a; background:var(--voice); border-color:var(--voice) }
+.poly #period { display:block; width:100%; margin:0 0 18px; padding:0; height:26px; accent-color:var(--low); cursor:pointer }
+#presets { grid-template-columns:repeat(5,1fr); border-top:1px solid #314052; padding-top:18px }
+#presets button { font-size:14px; height:36px; background:transparent; color:#c2cfe0 }
+#presets [aria-pressed=true] { color:var(--low); border-color:var(--low) }
+@media(max-width:820px) {
+  .poly { grid-template-columns:100% }
+  .poly .controls { border:0; padding:14px 16px 20px }
+  .poly .transport { padding:12px 16px }
+  .poly #play { width:88px }
+  .poly figure { padding:8px 0 4px }
+  .poly svg { width:min(77vw,32vh,320px) }
+  .poly .part { margin-bottom:14px }
+  .poly .beats { gap:4px }
+  .poly .row { margin-bottom:6px }
+  .poly .switch { font-size:13px; gap:5px }
+}
