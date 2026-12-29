@@ -15,8 +15,8 @@
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/inside.css?v=3">
-<link rel="stylesheet" href="./assets/polyrhythm.css?v=2">
-<script type="module" src="./js/polyrhythm.mjs?v=2"></script>
+<link rel="stylesheet" href="./assets/polyrhythm.css?v=3">
+<script type="module" src="./js/polyrhythm.mjs?v=3"></script>
 </head>
 <body class="workspace-page poly-page" data-area="music" data-page="polyrhythm">
 <div class="site-shell workspace-shell">
@@ -67,6 +67,11 @@
       </button>
     </div>
     <p id="guide">预备 4 拍后双手齐击。左侧是抢拍，右侧是拖拍。大点是这一次，小点是前几次。</p>
+    <div id="recap" hidden>
+      <p>最近 8 次按键（ms） · 最新一次在末尾。负数抢拍，正数拖拍，× 表示多按。</p>
+      <div><b>左手</b><ol id="left-history" aria-label="左手最近按键误差"></ol></div>
+      <div><b>右手</b><ol id="right-history" aria-label="右手最近按键误差"></ol></div>
+    </div>
   </section>
   <figure id="display">
     <svg viewBox="-180 -180 360 360" role="img" aria-labelledby="dial-title">

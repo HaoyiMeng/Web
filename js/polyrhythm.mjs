@@ -8,7 +8,7 @@ const speed = $('#speed');
 const bpm = $('#bpm');
 const parts = ['low', 'high'].map((name, i) => ({
   panel: $('#' + name), ring: i ? $('#inner') : $('#outer'),
-  pad: i ? $('#right') : $('#left'), key: i ? '0' : '1',
+  pad: i ? $('#right') : $('#left'), recent: [], key: i ? '0' : '1',
   count: i ? 4 : 3, frequency: i ? 1360 : 490, muted: false, active: -1
 }));
 let audio, loop, frame, starting = false, practice = false;
@@ -88,6 +88,7 @@ function stop() {
     expire(elapsed());
     lockSettings(false);
     $('#state').textContent = '本次结束';
+    showRecap();
     $('#combo').textContent = '最高 ' + best + ' 连击';
   }
   silence();
@@ -187,7 +188,10 @@ function resetPractice() {
   $('#state').textContent = '准备';
   $('#combo').textContent = '0 连击';
   $('#total').textContent = '命中 0　精准 0　漏拍 0　多按 0';
-  for (const {pad, key} of parts) {
+  $('#recap').hidden = true;
+  $('#guide').hidden = false;
+  for (const {pad, key, recent} of parts) {
+    recent.length = 0;
     pad.querySelector('.result').textContent = '待击打';
     pad.querySelector('.record').textContent = '按 ' + key + ' 或点这里';
     pad.querySelector('i').hidden = true;
@@ -235,6 +239,23 @@ function expire(ms) {
   if (changed) report();
 }
 
+function showRecap() {
+  if (!parts.some(p => p.recent.length)) return;
+  for (const {pad, recent} of parts) {
+    const list = $('#' + pad.id + '-history');
+    list.replaceChildren();
+    for (const {value, hit} of recent) {
+      const entry = document.createElement('li');
+      entry.textContent = (hit ? '' : '× ') + value;
+      if (!hit) entry.className = 'extra';
+      list.append(entry);
+    }
+    if (!recent.length) list.textContent = '未按键';
+  }
+  $('#guide').hidden = true;
+  $('#recap').hidden = false;
+}
+
 function showOffset(pad, offset) {
   const scale = pad.querySelector('.scale');
   const marker = pad.querySelector('i');
@@ -263,7 +284,10 @@ function strike(part, stamp) {
   if (result.hit && Math.abs(n) <= 30) precise++;
   const sign = n > 0 ? '+' : n < 0 ? '−' : '';
   const label = !result.hit ? '多按' : n < 0 ? '抢拍' : n > 0 ? '拖拍' : '正中';
-  pad.querySelector('.result').textContent = label + ' ' + sign + Math.abs(n) + ' ms';
+  const value = sign + Math.abs(n);
+  part.recent.push({value, hit:result.hit});
+  if (part.recent.length > 8) part.recent.shift();
+  pad.querySelector('.result').textContent = label + ' ' + value + ' ms';
   pad.classList.toggle('off', !result.hit);
   showOffset(pad, result.delta / lane.window);
   const flash = !result.hit ? '#753541' : Math.abs(n) <= 30 ? '#33604f' : '#514338';

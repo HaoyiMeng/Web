@@ -168,3 +168,18 @@
   .poly .pads { gap:6px }
   .poly .switches { gap:6px }
 }
+#recap { font-size:13px; color:#b5c3d2 }
+#recap p { margin:12px 0 8px; line-height:1.55 }
+#recap div { display:grid; grid-template-columns:3em 1fr; align-items:baseline; margin-top:5px }
+#recap ol {
+  margin:0; padding:0; list-style:none; display:grid;
+  grid-template-columns:repeat(8, minmax(0, 1fr)); gap:5px;
+}
+#recap li { padding:4px 0; text-align:center; background:#1b2938; border-radius:5px; white-space:nowrap }
+#left-history { color:var(--low) }
+#right-history { color:var(--high) }
+#recap li.extra { color:#ffa1aa }
+@media(max-width:670px) {
+  #recap ol { grid-template-columns:repeat(4, minmax(0, 1fr)) }
+  #recap { font-size:12px }
+}
