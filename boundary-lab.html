@@ -3,8 +3,8 @@
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/viscous.css">
 
-<link rel="stylesheet" href="./assets/boundary-lab.css">
-<script type="module" src="./js/boundary-lab.mjs"></script>
+<link rel="stylesheet" href="./assets/boundary-lab.css?v=2">
+<script type="module" src="./js/boundary-lab.mjs?v=2"></script>
 </head><body data-area="physics" data-page="boundary-lab"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
 <a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
 <nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics" aria-current="true">物理</a><a href="./library.html" data-area="library">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
@@ -23,13 +23,34 @@
 </div>
 <div class="view">
 <div class="read"><div><span class="kicker" id="state"></span><h2 id="question"></h2></div><button id="reset">重置 ↺</button></div>
-<div id="plots"></div>
+<p class="legend" id="legend"></p>
+<div id="plots">
+<div class="plot"><header><strong></strong><output></output></header><svg role="img"></svg>
+<div class="caption" data-view="profile"><span class="math-display" data-tex="u(x,0)=0,\quad u(x,D)=U_e">u(x,0) = 0，u(x,D) = Uₑ</span><p>壁面取 y = 0。沿横轴向右离开壁面，速度逐渐过渡到外缘速度 Uₑ。</p></div>
+<div class="caption" data-view="area" hidden><span class="math-display" data-tex="\Delta Q=\int_0^\infty (U_e-u)\,\mathrm dy">ΔQ = ∫₀^∞ (Uₑ − u) dy</span><p>每根绿色竖线的长度是速度亏损。沿 y 累加，得到单位宽度的体积流量亏损 ΔQ。</p></div>
+<div class="caption" data-view="integrals" hidden><span class="math-display" data-tex="\delta^*=\int_0^\infty (1-r)\,\mathrm dy">δ* = ∫₀^∞ (1 − r) dy</span><p>位移厚度衡量流量亏损。壁面处 r = 0，单位高度贡献为 1。</p></div>
+</div>
+<div class="plot"><header><strong></strong><output></output></header><svg role="img"></svg>
+<div class="caption" data-view="profile"><span class="math-display" data-tex="\tau_w=\mu\left.\frac{\partial u}{\partial y}\right|_{y=0}">τw = μ uᵧ(0)</span><p>曲线给出各高度的速度斜率。取最左端的值乘动力黏度 μ，得到壁面剪应力。</p></div>
+<div class="caption" data-view="area" hidden><span class="math-display" data-tex="\delta^*=\frac{\Delta Q}{U_e}=\int_0^\infty\!\left(1-\frac{u}{U_e}\right)\mathrm dy">δ* = ΔQ/Uₑ = ∫₀^∞ (1 − u/Uₑ) dy</span><p>令蓝色矩形与绿色区域等面积。矩形高为 Uₑ，因此它的宽度就是位移厚度 δ*。</p></div>
+<div class="caption" data-view="integrals" hidden><span class="math-display" data-tex="\theta=\int_0^\infty r(1-r)\,\mathrm dy">θ = ∫₀^∞ r(1 − r) dy</span><p>动量亏损还取决于实际通过的质量流率，所以要乘 r。速度达到 Uₑ 的一半时贡献最大。</p></div>
+</div>
+<div class="plot"><header><strong></strong><output></output></header><svg role="img"></svg>
+<div class="caption" data-view="profile"><span class="math-display" data-tex="\frac{\mathrm dp_e}{\mathrm dx}=\mu\left.\frac{\partial^2u}{\partial y^2}\right|_{y=0}">dpₑ/dx = μ uᵧᵧ(0)</span><p>压力梯度决定最左端的二阶导数。曲线在层内穿过零轴时，速度剖面出现拐点 F。</p></div>
+<div class="caption" data-view="integrals" hidden><span class="math-display" data-tex="\delta_E=\int_0^\infty r(1-r^2)\,\mathrm dy">δE = ∫₀^∞ r(1 − r²) dy</span><p>单位质量的动能与速度平方成正比。把速度差换成平方差，得到能量厚度。</p></div>
+</div>
+</div>
 <div class="probe">
 <label for="height">探针 y　<output id="position" for="height"></output></label>
 <input id="height" type="range" min="0" max="1000" value="250" step="1" aria-label="探针高度">
 <button id="wall">到壁面</button><button id="inflect">到拐点 F</button>
 </div>
 <div class="metrics" id="metrics"></div>
+<div class="substitution">
+<div data-view="profile"><span class="math-display" data-tex="U_e\frac{\mathrm dU_e}{\mathrm dx}=-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}">Uₑ dUₑ/dx = −(dpₑ/dx)/ρ</span><p>沿 x 看外流，压力升高时外流减速。沿 y 看近壁剖面，一阶导数决定摩擦，二阶导数反映压力梯度。</p></div>
+<div data-view="area" hidden><span class="math-display" data-tex="u(x,\delta_{99})=0.99\,U_e">u(x,δ₉₉) = 0.99 Uₑ</span><p>δ₉₉ 只看速度第一次达到外缘值 99% 的位置。δ* 要把整个剖面的速度亏损累加起来。</p></div>
+<div data-view="integrals" hidden><span class="math-display" data-tex="H=\frac{\delta^*}{\theta}">H = δ*/θ</span><p>形状因子比较位移厚度和动量厚度。把剖面沿 y 等比例拉宽，两种厚度一起增加，H 保持不变。</p></div>
+</div>
 <p class="explain" id="explain" aria-live="polite"></p>
 </div>
 </section>
@@ -38,10 +59,10 @@
 <p id="guideText"></p><a id="lesson" href="./boundary-profiles.html#profiles">回到 5.3 的推导 ↗</a></div>
 <div><div class="kicker">LOCAL PROFILE　/　POHLHAUSEN</div><h2>这个模型能说明什么？</h2>
 <p>固定外缘速度 Uₑ = 10 m/s、匹配高度 D = 5 mm、动力黏度 μ = 1.8 × 10⁻⁵ Pa·s。每次调节都在比较同一截面的假设剖面。真实壁面剪应力还受上游流动影响。</p>
-<details><summary>查看四次剖面、单位与适用范围</summary>
+
 <p>用 η = y/D 表示高度，g = D²(dpₑ/dx)/(μUₑ) 表示压力梯度，符号与常用的 Pohlhausen 参数 Λ 相反。0 ≤ η ≤ 1 时取</p>
 <div class="g-math"><span class="math-display" data-tex="\frac{u}{U_e}=2\eta-2\eta^3+\eta^4-\frac{g}{6}\eta(1-\eta)^3">u/Uₑ = 2η − 2η³ + η⁴ − (g/6)η(1−η)³</span></div>
-<p>在 D 处速度达到 Uₑ，一阶、二阶导数为零。D 以外延用 Uₑ。图中 δ₉₉ 是第一次达到 0.99 Uₑ 的高度。对剖面积分得到 δ*/D = 3/10 + g/120。</p>
+<details><summary>模型边界与适用范围</summary><p>在 D 处速度达到 Uₑ，一阶、二阶导数为零。D 以外延用 Uₑ。图中 δ₉₉ 是第一次达到 0.99 Uₑ 的高度。对剖面积分得到 δ*/D = 3/10 + g/120。</p>
 <p>壁面满足 μuᵧᵧ = dpₑ/dx。对剖面求导得 τw = (μUₑ/D)(2 − g/6)。g = 12 时壁面斜率为零。g &gt; 12 仅作近壁反向速度的数学延拓，无法预测分离位置或分离后的流场。</p>
 </details></div>
 </div>

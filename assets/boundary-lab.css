@@ -78,3 +78,20 @@ body{margin:0}
   .plot header{font-size:13px}
 }
 @media(max-width:390px){#modes a{font-size:12px}.setting{font-size:13px;gap:4px}}
+
+.bl .legend,.caption p,.substitution p{font-size:14px;line-height:1.75;color:#b9ccdb}
+.bl .legend{margin-top:8px}
+.bl #plots{margin-top:14px}
+.caption{margin:10px 6px 0;padding:10px 1px 14px;border-top:1px solid var(--edge)}
+.caption .math-display,.substitution .math-display{color:var(--ink,var(--mint));font-size:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.caption .math-display{display:grid;align-items:center;min-height:66px}
+.caption mjx-container[display],.substitution mjx-container[display]{min-width:max-content;padding:3px 1px}
+.substitution>div{display:grid;grid-template-columns:minmax(170px,24%) 1fr;align-items:center;gap:18px;border-top:1px solid var(--edge);padding:10px 0}
+.bl .explain{font-variant-numeric:tabular-nums}
+@media(max-width:1020px){
+  .caption .math-display{font-size:14px}
+}
+@media(max-width:760px){
+  .caption .math-display{font-size:16px}
+  .substitution>div{grid-template-columns:100%;gap:4px;padding-bottom:15px}
+}

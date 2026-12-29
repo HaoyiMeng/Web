@@ -1,4 +1,4 @@
-import {sample,profile,integrals,weights,D,U} from './boundary-profile-model.mjs';
+import {sample,profile,integrals,weights,D,U,mu} from './boundary-profile-model.mjs';
 
 const $ = id=>document.getElementById(id);
 const presets=[...document.querySelectorAll('[data-g]')];
@@ -108,7 +108,7 @@ function render(){
   $('wall').setAttribute('aria-pressed',probe===0);
   $('state').textContent=g<0?'顺压 · 外流加速':g===0?'零压梯度 · 外流匀速':g<12?'逆压 · 仍然附着':g===12?'逆压 · 临界分离':'逆压 · 回流示意';
   $('question').textContent=integral?'同一高度，对三种厚度的贡献一样吗？':area?'同样的流量亏损，等效壁面抬高多少？':g<0?'速度在增加，为什么斜率在减小？':g===0?'壁面二阶导数为零，摩擦也为零吗？':g<12?'剖面已经有拐点，流动分离了吗？':g===12?'壁面切线变平，剪应力是多少？':'近壁速度在哪一段变成负值？';
-  [...$('plots').children].forEach((el,i)=>draw(el,i,m));
+  [...$('plots').children].filter(el=>!el.hidden).forEach((el,i)=>draw(el,i,m));
   const sums=integrals(g);
   const metrics=integral?[
     ['位移厚度 δ*',mm(sums.displacement/D)],['动量厚度 θ',mm(sums.theta/D)],['能量厚度 δᴇ',mm(sums.energy/D)]
@@ -119,7 +119,12 @@ function render(){
   ];
   $('metrics').innerHTML=metrics.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   const context=g<0?'近壁速度增长很快，斜率从壁面向外减小。压力沿程降低，壁面二阶导数为负。':g===0?'壁面二阶导数为零，但一阶导数仍为正。切换到壁面，比较第二、三幅图的读数。':g<12?'F 处二阶导数变号，一阶导数达到峰值。壁面斜率仍为正，近壁流体仍在向前运动。':g===12?'壁面速度和斜率同时为零。此时拐点 F 仍在壁面上方，两个判据对应不同位置。':'壁面剪应力变为负值，靠近壁面的流体反向运动。这里只延拓多项式来示意回流，不能用于分离后的定量预测。';
-  $('explain').textContent=integral?`形状因子 H = δ*/θ = ${fmt(sums.H,3)}。探针处 r = u/Uₑ = ${fmt(sample(probe,g)[0]/U,3)}。壁面速度为零，位移权重最大（附着剖面），动量与能量权重为零。${g>12?' 回流示意段按带符号积分计算，不用于流态判断。':''}`:area?'绿色面积按高度累加 Uₑ − u。蓝色矩形的高为 Uₑ，宽为 δ*。两者面积相等，虚线 δ₉₉ 只标记速度恢复到 99% 的位置。'+(g>12?' 当前为剖面延拓示意。':''):context;
+  const numeric=integral
+    ? 'H = '+fmt(sums.displacement*1000,3)+' mm ÷ '+fmt(sums.theta*1000,3)+' mm ≈ '+fmt(sums.H,2)+'。探针处 r = '+fmt(sample(probe,g)[0]/U,3)+'。'
+    :area
+      ? 'δ* = '+fmt(U*m.displacement*1000,3)+' × 10⁻³ m²/s ÷ '+U+' m/s ≈ '+fmt(m.displacement*1000,3)+' mm。'
+      : 'τw = '+fmt(mu*1e5,1)+' × 10⁻⁵ Pa·s × ('+fmt(m.wall[1],1)+' s⁻¹) ≈ '+fmt(m.shear*1000,2)+' mPa。';
+  $('explain').textContent=numeric+(integral||area?(g>12?' 回流段仅作数学延拓示意。':''):context);
 }
 function mode(reset=false){
   integral=location.hash==='#integrals';
@@ -130,8 +135,12 @@ function mode(reset=false){
     else a.removeAttribute('aria-current');
   }
   $('plots').classList.toggle('area',area);
-  $('plots').innerHTML='<div class="plot"><header><strong></strong><output></output></header><svg role="img"></svg></div>'.repeat(area?2:3);
-  $('guideText').textContent=integral?'令 r = u/Uₑ，图上方的数字是探针处的权重，曲线与零轴之间的带符号面积才是厚度。动量权重在 r = 0.5 时最大，能量权重在 r = 1/√3 时最大。零压梯度下本近似给出 H ≈ 2.55，讲义的层流参考值约为 2.6。':area?'横轴 y 从壁面向外，纵轴是速度。拖动探针，观察绿色竖线的长度。再提高逆压梯度，比较蓝色矩形的宽度与 δ₉₉ 的变化。':'三图共用高度 y。点按或拖动图上的白点，白色短线给出速度曲线的切线。先找拐点 F，再回到壁面比较斜率。调节压力梯度时，观察 τw 何时变号。';
+  const view=integral?'integrals':area?'area':'profile';
+  // Keep the typeset equations mounted while switching views or sampling.
+  $('plots').lastElementChild.hidden=area;
+  for(const el of document.querySelectorAll('.bl [data-view]'))el.hidden=el.dataset.view!==view;
+  $('legend').textContent=integral?'r = u/Uₑ 是当地速度比。图上方读探针处的权重，曲线与零轴之间的带符号面积给出厚度。':area?'横轴 y 是离壁高度，纵轴 u 是速度。外缘速度 Uₑ = 10 m/s，两块着色区域等面积。':'横轴 y 是离壁高度，纵轴依次是速度、斜率和斜率的变化率。白点是同一高度的读数，壁面在最左端。';
+  $('guideText').textContent=integral?'先把探针移到壁面，再往外拖。动量权重在 r = 0.5 时最大，能量权重在 r = 1/√3 时最大。零压梯度下本近似给出 H ≈ 2.55，讲义的层流参考值约为 2.6。':area?'拖动探针，观察绿色竖线的长度。再提高逆压梯度，比较蓝色矩形的宽度与 δ₉₉ 的变化。':'点按或拖动图上的白点，白色短线给出速度曲线的切线。先找拐点 F，再回到壁面比较斜率。调节压力梯度时，观察 τw 何时变号。';
   $('lesson').href='./boundary-profiles.html#'+(integral?'momentum':area?'thickness':g===12?'separation':'profiles');
   if(reset)setProbe(g===12?0:integral ? .25 : .1);
   else render();
