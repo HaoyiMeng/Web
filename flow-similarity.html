@@ -72,10 +72,10 @@
 <p>每个有量纲速度梯度都等于 (V/L)Aᵢⱼ。无论是平方项还是交叉项，两个梯度相乘都会带出 (V/L)²。</p></details>
 <h3>匹配 Re 之后，还剩哪些系数？</h3>
 <p>和动量方程一样，把整条等式同除以左边的系数 ρcVΔT/L。左边的系数变为 1，右边两项都可以提出熟悉的 μ/(ρVL)，也就是 1/Re。</p>
-<div class="g-math"><small>黏性耗散项还剩一个与温差有关的比值</small><span class="math-display" data-tex="\frac{\mu V^2/L^2}{\rho cV\Delta T/L}=\frac{\mu}{\rho VL}\cdot\frac{V^2}{c\Delta T}=\frac{\mathrm{Ec}}{\mathrm{Re}}">(μV²/L²)/(ρcVΔT/L) = [μ/(ρVL)]·[V²/(cΔT)] = Ec/Re</span>
-<small>导热项的 ΔT 约掉了，剩下的比值只与物性有关</small><span class="math-display" data-tex="\frac{k\Delta T/L^2}{\rho cV\Delta T/L}=\frac{\mu}{\rho VL}\cdot\frac{k}{\mu c}=\frac1{\mathrm{Re}\,\mathrm{Pr}}">(kΔT/L²)/(ρcVΔT/L) = [μ/(ρVL)]·[k/(μc)] = 1/(Re Pr)</span></div>
-<p>第一个比值 V²/(cΔT) 称为<strong>埃克特数 Ec</strong>，比较动能与显热变化的尺度。第二个比值 k/(μc) 是<strong>普朗特数 Pr 的倒数</strong>。Pr = μc/k = ν/α，比较动量扩散率 ν 与热扩散率 α = k/(ρc)。</p>
-<div class="g-math"><small>无量纲温度方程</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac{\mathrm{Ec}}{\mathrm{Re}}\tilde\Phi+\frac1{\mathrm{Re}\,\mathrm{Pr}}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (Ec/Re)Φ̃ + ∇̃²T̃/(Re Pr)</span></div>
+<div class="g-math"><small>同除并提出 1/Re，保留其余系数</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac1{\mathrm{Re}}\frac{V^2}{c\Delta T}\tilde\Phi+\frac1{\mathrm{Re}}\frac{k}{\mu c}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (1/Re)[V²/(cΔT)]Φ̃ + (1/Re)[k/(μc)]∇̃²T̃</span></div>
+<div class="g-math"><small>定义两个无量纲数：埃克特数 Ec 和普朗特数 Pr</small><span class="math-display" data-tex="\mathrm{Ec}\equiv\frac{V^2}{c\Delta T},\qquad\mathrm{Pr}\equiv\frac{\mu c}{k}=\frac{\nu}{\alpha},\quad\alpha=\frac{k}{\rho c}">Ec ≡ V²/(cΔT)，Pr ≡ μc/k = ν/α，α = k/(ρc)</span></div>
+<p>Ec 比较动能与显热变化的尺度，Pr 比较动量扩散率 ν 与热扩散率 α。对照上式，耗散项中的 V²/(cΔT) 就是 Ec，导热项中的 k/(μc) 恰好是 Pr 的倒数。</p>
+<div class="g-math"><small>代入 Ec 和 1/Pr，原式简写为</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac{\mathrm{Ec}}{\mathrm{Re}}\tilde\Phi+\frac1{\mathrm{Re}\,\mathrm{Pr}}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (Ec/Re)Φ̃ + ∇̃²T̃/(Re Pr)</span></div>
 <p>回到风洞。Re 已经匹配，流体物性相同，Pr 也相同，所以导热项的系数已经一致。要让黏性耗散项的系数也一致，还要保持 Ec 不变。</p>
 <div class="g-math"><small>比热容相同，风速加倍，温差就要变为原来的四倍</small><span class="math-display" data-tex="\frac{V_1^2}{c\Delta T_1}=\frac{V_2^2}{c\Delta T_2}\quad\Rightarrow\quad\frac{\Delta T_2}{\Delta T_1}=\left(\frac{V_2}{V_1}\right)^2=4">V₁²/(cΔT₁) = V₂²/(cΔT₂) ⇒ ΔT₂/ΔT₁ = (V₂/V₁)² = 4</span></div>
 <p>这个四倍关系来自黏性耗散项。若耗散可以忽略，温度方程中就不再出现 Ec，也就没有这条温差要求。</p>
