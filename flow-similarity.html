@@ -27,45 +27,14 @@
 <div class="g-math"><small>同样处理时间与空间微分</small><span class="math-display" data-tex="\partial_t=\frac{V}{L}\partial_{\tilde t},\quad\nabla=\frac1L\tilde\nabla,\quad\nabla^2=\frac1{L^2}\tilde\nabla^2">∂ₜ = (V/L)∂ₜ̃，∇ = ∇̃/L，∇² = ∇̃²/L²</span></div>
 </section>
 <section class="g-section" id="momentum">
-<div class="g-section-head"><p class="g-eyebrow">02 / MOMENTUM</p><h2>动量方程无量纲化后，为什么只剩 1/Re？</h2></div>
-<p>从第 4 章的方程出发。先用无量纲变量重写每一项，再将动量方程两边同除以一个加速度尺度。</p>
-<div class="g-math"><small>有量纲的连续性方程与动量方程，ν = μ/ρ</small>
-<span class="math-display" data-tex="\nabla\cdot\boldsymbol u=0">∇·u = 0</span>
-<span class="math-display" data-tex="\frac{\partial\boldsymbol u}{\partial t}+(\boldsymbol u\cdot\nabla)\boldsymbol u=-\frac1\rho\nabla p+\nu\nabla^2\boldsymbol u">∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u</span></div>
-
-<h3>第一步　把无量纲变量代回原式</h3>
-<p>把前面的定义反过来写。L 和 V 是常数，可以移到微分号外。</p>
-<div class="g-math"><small>时间导数带出 V/L，空间导数每求一次带出 1/L</small>
-<span class="math-display" data-tex="\boldsymbol x=L\tilde{\boldsymbol x},\qquad t=\frac LV\tilde t,\qquad \boldsymbol u=V\tilde{\boldsymbol u}">x = Lx̃，t = (L/V)t̃，u = Vũ</span>
-<span class="math-display" data-tex="\partial_t=\frac VL\partial_{\tilde t},\quad \nabla=\frac1L\tilde\nabla,\quad \nabla^2=\frac1{L^2}\tilde\nabla^2">∂/∂t = (V/L)∂/∂t̃，∇ = ∇̃/L，∇² = ∇̃²/L²</span></div>
-<div class="g-math"><small>连续性方程只有一个公因子 V/L，两边同除即可</small>
-<span class="math-display" data-tex="\begin{aligned}\nabla\cdot\boldsymbol u=0 &amp;\ \Rightarrow\ \frac1L\tilde\nabla\cdot(V\tilde{\boldsymbol u})=0\\ &amp;\ \Rightarrow\ \frac VL\tilde\nabla\cdot\tilde{\boldsymbol u}=0\\ &amp;\ \Rightarrow\ \tilde\nabla\cdot\tilde{\boldsymbol u}=0\end{aligned}">∇·u = 0 ⇒ (1/L)∇̃·(Vũ) = 0 ⇒ (V/L)∇̃·ũ = 0 ⇒ ∇̃·ũ = 0</span></div>
-
-<h3>第二步　逐项提出动量方程里的常数</h3>
-<p>先看等号左边。局部加速度里，一个 V 来自速度，另一个来自时间导数。对流加速度里，两个 V 分别来自两个速度因子。</p>
-<div class="g-math"><small>局部加速度与对流加速度都带出 V²/L</small>
-<span class="math-display" data-tex="\begin{aligned}\frac{\partial\boldsymbol u}{\partial t}&amp;=\frac VL\frac{\partial}{\partial\tilde t}(V\tilde{\boldsymbol u})\\ &amp;=\frac{V^2}{L}\frac{\partial\tilde{\boldsymbol u}}{\partial\tilde t}\\[6pt](\boldsymbol u\cdot\nabla)\boldsymbol u &amp;=\left(V\tilde{\boldsymbol u}\cdot\frac1L\tilde\nabla\right)(V\tilde{\boldsymbol u})\\ &amp;=\frac{V^2}{L}(\tilde{\boldsymbol u}\cdot\tilde\nabla)\tilde{\boldsymbol u}\end{aligned}">∂u/∂t = (V/L)∂(Vũ)/∂t̃ = (V²/L)∂ũ/∂t̃。 (u·∇)u = (Vũ·∇̃/L)(Vũ) = (V²/L)(ũ·∇̃)ũ。</span></div>
-<p>再看压力项。设压差的参考尺度为 P，压力梯度项就带出 P/(ρL)。为了让它与左边有相同的系数，令 P/(ρL) = V²/L。</p>
-<div class="g-math"><small>解出压力尺度 P，再写出压力的代换式</small>
-<span class="math-display" data-tex="\frac P{\rho L}=\frac{V^2}{L}\quad\Rightarrow\quad P=\rho V^2">P/(ρL) = V²/L ⇒ P = ρV²</span>
-<span class="math-display" data-tex="\tilde p=\frac{p-p_0}{\rho V^2}\quad\Rightarrow\quad p=p_0+\rho V^2\tilde p">p̃ = (p − p₀)/(ρV²) ⇒ p = p₀ + ρV²p̃</span></div>
-<p>参考压力 p₀ 是常数，求梯度后为零。剩下的 ρV² 与分母中的 ρ 约分。黏性项有两次空间求导，却只有一个速度因子，因此带出 νV/L²。</p>
-<div class="g-math"><small>压力梯度项与黏性项</small>
-<span class="math-display" data-tex="\begin{aligned}-\frac1\rho\nabla p &amp;=-\frac1{\rho L}\tilde\nabla(p_0+\rho V^2\tilde p)\\ &amp;=-\frac{\rho V^2}{\rho L}\tilde\nabla\tilde p=-\frac{V^2}{L}\tilde\nabla\tilde p\\[6pt]\nu\nabla^2\boldsymbol u &amp;=\frac{\nu}{L^2}\tilde\nabla^2(V\tilde{\boldsymbol u})\\ &amp;=\frac{\nu V}{L^2}\tilde\nabla^2\tilde{\boldsymbol u}\end{aligned}">−∇p/ρ = −∇̃(p₀ + ρV²p̃)/(ρL) = −(ρV²/ρL)∇̃p̃ = −(V²/L)∇̃p̃。 ν∇²u = (ν/L²)∇̃²(Vũ) = (νV/L²)∇̃²ũ。</span></div>
-
-<h3>第三步　把四项放回同一个方程</h3>
-<p>此时带波浪号的量都已无量纲化，四项前面的系数仍有加速度的单位。先保留这些系数。</p>
-<div class="g-math"><small>代入后，尚未同除</small>
+<div class="g-section-head"><p class="g-eyebrow">02 / MOMENTUM</p><h2>四项加速度，为什么只剩一个系数？</h2></div>
+<p>连续性方程两边约去 V/L，形式不变。动量方程中，局部加速度的尺度为 V/(L/V)，对流加速度的尺度为 V·V/L，两者都等于 V²/L。</p>
+<div class="g-math"><small>有量纲动量方程，ν = μ/ρ</small><span class="math-display" data-tex="\frac{\partial\boldsymbol u}{\partial t}+(\boldsymbol u\cdot\nabla)\boldsymbol u=-\frac1\rho\nabla p+\nu\nabla^2\boldsymbol u">∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u</span></div>
+<p>压力差 Δp 在距离 L 上产生的加速度约为 Δp/(ρL)。让它也取 V²/L，得到压力尺度 ρV²。取常数参考压力 p₀，令 p̃ = (p − p₀)/(ρV²)。</p>
+<div class="g-math"><small>代入无量纲变量，保留各项的尺度系数</small>
 <span class="math-display" data-tex="\begin{aligned}&amp;\frac{V^2}{L}\frac{\partial\tilde{\boldsymbol u}}{\partial\tilde t}+\frac{V^2}{L}(\tilde{\boldsymbol u}\cdot\tilde\nabla)\tilde{\boldsymbol u}\\[4pt]&amp;\quad=-\frac{V^2}{L}\tilde\nabla\tilde p+\frac{\nu V}{L^2}\tilde\nabla^2\tilde{\boldsymbol u}\end{aligned}">(V²/L)∂ũ/∂t̃ + (V²/L)(ũ·∇̃)ũ = −(V²/L)∇̃p̃ + (νV/L²)∇̃²ũ</span></div>
-
-<h3>第四步　等式两边同除以 V²/L</h3>
-<p>局部加速度、对流加速度和压力项的系数大小都是 V²/L。选它作为除数，等号两边的四项都要除。</p>
-<div class="g-math"><small>四项都除以同一个加速度尺度</small>
-<span class="math-display" data-tex="\begin{aligned}&amp;\frac{V^2/L}{V^2/L}\frac{\partial\tilde{\boldsymbol u}}{\partial\tilde t}+\frac{V^2/L}{V^2/L}(\tilde{\boldsymbol u}\cdot\tilde\nabla)\tilde{\boldsymbol u}\\[5pt]&amp;\quad=-\frac{V^2/L}{V^2/L}\tilde\nabla\tilde p+\frac{\nu V/L^2}{V^2/L}\tilde\nabla^2\tilde{\boldsymbol u}\end{aligned}">[(V²/L)/(V²/L)]∂ũ/∂t̃ + [(V²/L)/(V²/L)](ũ·∇̃)ũ = −[(V²/L)/(V²/L)]∇̃p̃ + [(νV/L²)/(V²/L)]∇̃²ũ</span></div>
-<p>前三个比值都等于 1，压力项保留原来的负号。黏性项的分子不同，约分后还剩一个无量纲系数。</p>
-<div class="g-math"><small>把除法改写成乘以倒数，再代入 ν = μ/ρ</small>
-<span class="math-display" data-tex="\begin{aligned}\frac{\nu V/L^2}{V^2/L}&amp;=\frac{\nu V}{L^2}\cdot\frac{L}{V^2}=\frac{\nu}{VL}\\[4pt]&amp;=\frac{\mu}{\rho VL}=\frac1{\mathrm{Re}}\end{aligned}">(νV/L²)/(V²/L) = (νV/L²)·(L/V²) = ν/(VL) = μ/(ρVL) = 1/Re</span>
-<span class="math-display" data-tex="\mathrm{Re}=\frac{VL}{\nu}=\frac{\rho VL}{\mu}">Re = VL/ν = ρVL/μ</span></div>
+<p>等式两边同除以 V²/L，前三项的尺度因子约去，黏性项的系数化简如下。</p>
+<div class="g-math"><small>黏性加速度除以惯性加速度尺度</small><span class="math-display" data-tex="\frac{\nu V/L^2}{V^2/L}=\frac{\nu}{VL}=\frac1{\mathrm{Re}},\qquad \mathrm{Re}=\frac{\rho VL}{\mu}">(νV/L²)/(V²/L) = ν/(VL) = 1/Re，Re = ρVL/μ</span></div>
 <div class="g-math"><small>无量纲控制方程</small><span class="math-display" data-tex="\begin{aligned}\tilde\nabla\cdot\tilde{\boldsymbol u}&amp;=0\\\frac{\partial\tilde{\boldsymbol u}}{\partial\tilde t}+(\tilde{\boldsymbol u}\cdot\tilde\nabla)\tilde{\boldsymbol u}&amp;=-\tilde\nabla\tilde p+\frac1{\mathrm{Re}}\tilde\nabla^2\tilde{\boldsymbol u}\end{aligned}">∇̃·ũ = 0，∂ũ/∂t̃ + (ũ·∇̃)ũ = −∇̃p̃ + ∇̃²ũ/Re</span></div>
 <p><a href="./numbers.html#reynolds">雷诺数</a>衡量惯性与黏性的相对强弱。它比较的是特征尺度，具体位置的黏性项还取决于速度的二阶导数。</p>
 </section>
