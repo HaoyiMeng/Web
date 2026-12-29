@@ -1,3 +1,4 @@
+import {chapterFive,withScaledBalance} from './formulas-similarity.mjs';
 import {parallelFlowFormula} from './formulas-parallel-flow.mjs';
 import {v,b,o,n,t,row,sub,sup,frac,eq,plus,par,dot,grad,div,dt,pt,integral,surface,equation} from './formula-math.mjs';
 import {energyFormulas} from './formulas-energy.mjs';
@@ -137,8 +138,8 @@ export const formulaGroups = [
   {id:'kinematics',label:'流体微元与应力',description:'从局部速度梯度、变形与旋转到应力散度。'},
   {id:'operations',label:'基础运算规则',description:'按 nabla 算子整理定义、输入输出和乘积规则。'},
   {id:'theorems',label:'积分与输运定理',description:'连接局部与整体，以及物质系统与控制体。'},
-  {id:'balance',label:'平衡方程',description:'对质量、动量、能量和熵逐项记账。'},
-  {id:'models',label:'闭合与模型',description:'用材料和热力学关系补全可求解的方程组。'},
+  {id:'balance',label:'平衡方程',description:'对照一般平衡式、质量、动量、能量和熵的有量纲与无量纲形式。'},
+  {id:'models',label:'闭合与模型',description:'从物性关系和精确解，到动力相似、热相似与边界层方程。'},
 ];
 
 export const formulas = [
@@ -147,11 +148,12 @@ export const formulas = [
   ...energyFormulas.filter(item=>item.id!=='entropy'),
   {...navierStokesFormula,related:[...navierStokesFormula.related,'parallel-flow']},
   parallelFlowFormula,
+  ...chapterFive,
   thinAirfoilFormula,
   {...glauertFormula,related:[...glauertFormula.related,'glauert-integral']},
   ...energyFormulas.filter(item=>item.id==='entropy'),
   vectorToolsFormula,
   ...theoremFormulas,
   glauertIntegralFormula,
-].map(item=>({...item,group:item.group || (item.id==='vector-tools'?'operations':item.id==='navier-stokes'?'models':theoremFormulas.some(theorem=>theorem.id===item.id)?'theorems':'balance')}));
+].map(withScaledBalance).map(item=>({...item,group:item.group || (item.id==='vector-tools'?'operations':item.id==='navier-stokes'?'models':theoremFormulas.some(theorem=>theorem.id===item.id)?'theorems':'balance')}));
 
