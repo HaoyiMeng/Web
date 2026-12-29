@@ -1,6 +1,6 @@
 // Self-contained learning notes. α is thermal diffusivity; k is conductivity.
 const row = (...items) => `<mrow>${items.join('')}</mrow>`;
-const uprightSymbols = new Set(['Re','Ma','Eu','Pr','Pe','Nu','Gr','St','Fr','We','Bi','Fo']);
+const uprightSymbols = new Set(['Re','Ma','Eu','Pr','Ec','Pe','Nu','Gr','St','Fr','We','Bi','Fo']);
 const v = (s) => `<mi${uprightSymbols.has(s)?' mathvariant="normal"':''}>${s}</mi>`;
 const n = (s) => `<mn>${s}</mn>`;
 const op = (s) => `<mo>${s}</mo>`;
@@ -75,7 +75,19 @@ export const numbers = [
     applications: ['比较空气、水、油和液态金属的传热特性。', '与 Re 一起用于强制对流换热的 Nu 关联式。'],
     example: '取空气 ν = 1.5 × 10⁻⁵ m²/s、α = 2.2 × 10⁻⁵ m²/s，则 Pr ≈ 0.68。',
     caution: 'Pr 由物性决定，仍会随温度和压力变化。部分讲义将热扩散率写成 k = λ/(ρc_p)；本页统一用 α 表示热扩散率，k_f 表示流体导热系数。',
-    related: ['peclet', 'nusselt', 'reynolds'], sources: [mit],
+    related: ['peclet', 'nusselt', 'reynolds', 'eckert'], sources: [mit],
+  },
+  {
+    id: 'eckert', symbol: 'Ec', name: '埃克特数', english: 'Eckert number', italian: 'Numero di Eckert', category: 'heat',
+    summary: '比较速度平方与温差对应的比焓变化尺度。',
+    formula: math(eq(v('Ec'), frac(pow(v('U'),2),row(sub('c','p'),v('Δ'),v('T'))))),
+    formulaText: 'Ec = U²/(c_p ΔT)',
+    meaning: '流速越大或所选温差越小，动能转为内能对温度的影响就越值得检查。第 5 章用 V 和 c 表示这里的 U 和 c_p。',
+    variables: [['U','参考速度，m/s'],['c_p','定压比热容，J/(kg·K)'],['ΔT','正的特征温差，K']],
+    applications: ['估算无量纲温度方程中的耗散系数 Ec/Re。','保留耗散时，结合 Re 和 Pr 匹配模型的温度场。'],
+    example: 'U = 100 m/s，c_p = 1000 J/(kg·K)，ΔT = 10 K 时 Ec = 1。若速度加倍，保持 Ec 所需的温差为 40 K。',
+    caution: '实际耗散还取决于速度梯度。温差尺度须大于零，不能直接使用绝对温度。',
+    related: ['reynolds','prandtl','peclet'], sources: [{title:'5.1 · 温度方程与热相似',url:'./flow-similarity.html#thermal'},{title:'AUB · The Conservation Equations',url:'https://www.aub.edu/msfea/research/Documents/CFD-Chapter03TheConservationEquations.pdf'}],
   },
   {
     id: 'peclet', symbol: 'Pe', name: '佩克莱数', english: 'Péclet number', italian: 'Numero di Péclet', category: 'heat',
