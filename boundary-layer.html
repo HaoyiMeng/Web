@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="先比较 Euler 与 Stokes 的近似，再沿壁面和垂直壁面分别估计每一项。"><title>从雷诺数到边界层方程 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-layer.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="从完整的动量方程出发，用数量级分析判断哪些项可以忽略，推导 Prandtl 边界层方程。"><title>从雷诺数到边界层方程 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/boundary-layer.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
 <script type="module" src="./js/site.mjs?v=studio2"></script>
 <script type="module" src="./js/studio.mjs?v=3"></script>
 <link rel="stylesheet" href="./assets/viscous.css">
@@ -27,7 +27,7 @@
 <aside class="g-hero-note"><p class="g-eyebrow">5.2 / 边界层方程</p><strong>雷诺数很大，为什么贴近壁面时还得保留黏性项？</strong><p>先比较 Euler 与 Stokes 的近似，再沿壁面和垂直壁面分别估计每一项。</p></aside>
 </section>
 <div class="g-main-grid">
-<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#limits">01 · 两种极限</a><a href="#thin">02 · 两个长度尺度</a><a href="#continuity">03 · 法向速度</a><a href="#tangential">04 · 切向动量</a><a href="#pressure">05 · 跨层压力差</a><a href="#lesson-summary">06 · 外流给出压力梯度</a></aside>
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong><a href="#limits">01 · 两种极限</a><a href="#thin">02 · 数量级分析</a><a href="#continuity">03 · 比较对流项</a><a href="#tangential">04 · 比较黏性项</a><a href="#pressure">05 · 跨层压力差</a><a href="#lesson-summary">06 · 外流给出压力梯度</a></aside>
 <div class="g-content">
 <section class="g-section" id="limits">
 <div class="g-section-head"><p class="g-eyebrow">01 / EULER AND STOKES</p><h2>雷诺数改变时，哪两种作用相互平衡？</h2></div>
@@ -63,42 +63,55 @@
 <details><summary>第四章的平行板流也满足压力与黏性平衡，必须是低 Re 吗？</summary><p>定常充分发展平行流中，u 不随 x 变化，v 为零。对流项恰好为零，无需用小 Re 来删去它。</p></details>
 </section>
 <section class="g-section" id="thin">
-<div class="g-section-head"><p class="g-eyebrow">02 / THIN LAYER</p><h2>外流允许滑动，空气如何在壁面停下来？</h2></div>
-<p>回到高 Re。静止壁面要求 u = v = 0，而外流给出切向速度 Uₑ(x)。两者之间有一层很薄的流体，切向速度在其中从零过渡到接近 Uₑ。</p>
-<div class="g-math"><small>边界层假设 · Ipotesi di strato limite</small><span class="math-display" data-tex="\delta\ll L,\qquad x\sim L,\quad y\sim\delta,\quad u\sim U">δ ≪ L，x ~ L，y ~ δ，u ~ U</span></div>
-<p>取局部平直的壁面，x 沿壁面，y 垂直向外。L 是沿程变化尺度，δ 是边界层厚度，U 是外缘速度的代表值。符号 ∼ 表示数量级。以下回到有量纲的二维定常不可压缩流动，变量下标 x、y 表示偏导。</p>
-<div class="g-math"><small>先写全两个方向的动量方程</small><span class="math-display" data-tex="\begin{aligned}u u_x+v u_y&amp;=-p_x/\rho+\nu(u_{xx}+u_{yy})\\u v_x+v v_y&amp;=-p_y/\rho+\nu(v_{xx}+v_{yy})\end{aligned}">u uₓ + v uᵧ = −pₓ/ρ + ν(uₓₓ + uᵧᵧ)，u vₓ + v vᵧ = −pᵧ/ρ + ν(vₓₓ + vᵧᵧ)</span></div>
+<div class="g-section-head"><p class="g-eyebrow">02 / ORDER OF MAGNITUDE</p><h2>数量级分析：靠近壁面，哪些项还能忽略？</h2></div>
+<p>前面用 Euler 方程描述高雷诺数外流，允许流体沿壁面滑动。可真实的黏性流体紧贴静止壁面时，速度必须为零。从壁面到外流，切向速度在很薄的一层里就从 0 增至接近 Uₑ(x)。这就是<strong>边界层</strong>。</p>
+<p>这里速度变化得很快，光看 1/Re 很小，无法判断整个黏性项有多小。我们要做<strong>数量级分析</strong>，先估算方程中每一项有多大，再比较同一方程里的各项，只略去比主要项小得多的项。</p>
+<h3>先写出要简化的方程</h3>
+<p>考虑平直静止壁面上的二维、定常、不可压缩层流。x 沿壁面，y 垂直壁面，u、v 是对应的速度分量。以下用有量纲变量，下标表示偏导，例如 uᵧ 表示 ∂u/∂y。</p>
+<div class="g-math"><small>连续性方程、x 方向动量方程、y 方向动量方程</small><span class="math-display" data-tex="u_x+v_y=0">uₓ + vᵧ = 0</span><span class="math-display" data-tex="u u_x+v u_y=-\frac{p_x}{\rho}+\nu u_{xx}+\nu u_{yy}">u uₓ + v uᵧ = −pₓ/ρ + νuₓₓ + νuᵧᵧ</span><span class="math-display" data-tex="u v_x+v v_y=-\frac{p_y}{\rho}+\nu v_{xx}+\nu v_{yy}">u vₓ + v vᵧ = −pᵧ/ρ + νvₓₓ + νvᵧᵧ</span></div>
+<h3>还不知道速度分布，怎么估算导数？</h3>
+<p>用变化量除以发生变化的距离。沿壁面看，切向速度在长度 L 上发生明显变化。垂直壁面看，同样大小的速度变化只需跨过厚度 δ。用 U 表示外缘速度的典型大小，ε 表示厚度与长度之比。</p>
+<div class="g-math"><small>∼ 表示同一数量级，不表示逐点相等</small><span class="math-display" data-tex="\varepsilon=\frac{\delta}{L}\ll 1,\qquad u\sim U,\qquad u_x\sim\frac UL,\qquad u_y\sim\frac U\delta">ε = δ/L ≪ 1，u ∼ U，uₓ ∼ U/L，uᵧ ∼ U/δ</span></div>
+<p>例如 δ 只有 L 的 1%，那么 uᵧ 的典型大小就是 uₓ 的 100 倍。要判断它所在的项 v uᵧ 有多大，还得先求出 v 的数量级。</p>
 </section>
 <section class="g-section" id="continuity">
-<div class="g-section-head"><p class="g-eyebrow">03 / CONTINUITY</p><h2>法向速度小，能删掉它吗？</h2></div>
-<p>连续性要求 uₓ + vᵧ = 0。估算梯度时，把速度变化量分别除以沿程距离 L 和法向距离 δ。两个导数大小相同，法向速度的尺度就确定了。</p>
-<div class="g-math"><small>用 ε 表示厚度与长度之比</small><span class="math-display" data-tex="\frac{U}{L}\sim\frac{\lvert v\rvert}{\delta}\quad\Rightarrow\quad\lvert v\rvert\sim\varepsilon U,\qquad\varepsilon=\frac{\delta}{L}\ll1">U/L ~ |v|/δ → |v| ~ εU，ε = δ/L ≪ 1</span></div>
-<p>薄层使 v 变小，也使 uᵧ 变大。两者相乘，δ 恰好约掉。</p>
+<div class="g-section-head"><p class="g-eyebrow">03 / CONTINUITY</p><h2>法向速度 v 很小，能忽略 v uᵧ 吗？</h2></div>
+<p>先用连续性方程。由 uₓ + vᵧ = 0 可知，vᵧ 和 uₓ 大小相等、符号相反。壁面上 v = 0，跨过厚度 δ 后，v 的典型大小约为法向梯度的大小乘以 δ。</p>
+<div class="g-math"><small>从连续性方程估算法向速度</small><span class="math-display" data-tex="\lvert v_y\rvert=\lvert u_x\rvert\sim\frac UL\quad\Rightarrow\quad\lvert v\rvert\sim\delta\,\frac UL=\varepsilon U">|vᵧ| = |uₓ| ∼ U/L ⇒ |v| ∼ δU/L = εU</span></div>
+<p>再看 x 方向动量方程左边。v 比 u 小，但它乘的是更大的梯度 uᵧ。分别估算这两个乘积。</p>
 <div class="g-math"><small>切向动量的两项对流必须同时保留</small><span class="math-display" data-tex="u u_x\sim\frac{U^2}{L},\qquad v u_y\sim\frac{U\delta}{L}\frac{U}{\delta}=\frac{U^2}{L}">u uₓ ~ U²/L，v uᵧ ~ (Uδ/L)(U/δ) = U²/L</span></div>
+<p><strong>两个对流项都保留。</strong> 当 δ/L = 0.01 时，速度小到百分之一，梯度却大到 100 倍，两个因子正好抵消。接下来用 U²/L 衡量黏性项有多大。</p>
 </section>
 <section class="g-section" id="tangential">
-<div class="g-section-head"><p class="g-eyebrow">04 / STREAMWISE BALANCE</p><h2>两个黏性项，为什么只保留一个？</h2></div>
-<p>二阶导数要除以长度尺度的平方。相同量级的速度变化，发生在 δ 内和发生在 L 内，差别会被放大。</p>
-<div class="g-math"><small>沿程扩散与法向扩散之比</small><span class="math-display" data-tex="u_{xx}\sim\frac{U}{L^2},\quad u_{yy}\sim\frac{U}{\delta^2},\quad\frac{\nu U/L^2}{\nu U/\delta^2}=\varepsilon^2">uₓₓ ~ U/L²，uᵧᵧ ~ U/δ²，扩散项尺度比为 (δ/L)²</span></div>
-<p>若 δ/L = 0.01，沿程黏性扩散的尺度只有法向的万分之一。略去 νuₓₓ，保留沿程压力梯度和 νuᵧᵧ。</p>
+<div class="g-section-head"><p class="g-eyebrow">04 / STREAMWISE BALANCE</p><h2>沿壁面和垂直壁面的黏性扩散，哪一项能忽略？</h2></div>
+<p>看 x 方向动量方程右边的 νuₓₓ 和 νuᵧᵧ。它们描述的都是切向速度 u 的扩散，区别在于沿哪个方向求导。每多求一次导，就再除以该方向的长度尺度。</p>
+<div class="g-math"><small>先比较两个黏性项</small><span class="math-display" data-tex="\nu u_{xx}\sim\frac{\nu U}{L^2},\qquad \nu u_{yy}\sim\frac{\nu U}{\delta^2}">νuₓₓ ∼ νU/L²，νuᵧᵧ ∼ νU/δ²</span><span class="math-display" data-tex="\frac{\nu U/L^2}{\nu U/\delta^2}=\left(\frac{\delta}{L}\right)^2=\varepsilon^2\ll1">(νU/L²)/(νU/δ²) = (δ/L)² = ε² ≪ 1</span></div>
+<p>当 δ/L = 0.01 时，沿程扩散只有法向扩散的万分之一，可以略去 νuₓₓ。但这只说明两者谁更小。<strong>剩下的 νuᵧᵧ 和对流项相比呢？</strong></p>
+<div class="g-math"><small>再与对流项比较，取 Re = UL/ν</small><span class="math-display" data-tex="\frac{\nu U/\delta^2}{U^2/L}=\frac{1}{\mathrm{Re}}\left(\frac L\delta\right)^2=\frac{1}{\mathrm{Re}\,\varepsilon^2}">(νU/δ²)/(U²/L) = (L/δ)²/Re = 1/(Re ε²)</span></div>
+<p>例如 Re = 10⁴、δ/L = 0.01 时，这个比值恰好是 1。即使 Re 很大，薄层内很大的二阶导数 uᵧᵧ 也能使黏性扩散和对流一样重要。经典层流边界层正是按这两项同阶来估算厚度的。</p>
+<div class="g-math"><small>令两项的尺度相当，得到边界层的厚度尺度</small><span class="math-display" data-tex="\frac{\nu U}{\delta^2}\sim\frac{U^2}{L}\quad\Rightarrow\quad\frac{\delta}{L}\sim\frac{1}{\sqrt{\mathrm{Re}}}">νU/δ² ∼ U²/L ⇒ δ/L ∼ 1/√Re</span></div>
+<p><strong>切向动量方程只略去 νuₓₓ。</strong> 外流可能沿程加速或减速，所以先保留压力梯度。</p>
 <div class="g-math"><small>切向动量方程</small><span class="math-display" data-tex="u u_x+v u_y=-\frac{1}{\rho}p_x+\nu u_{yy}">u uₓ + v uᵧ = −pₓ/ρ + νuᵧᵧ</span></div>
-<p>在这层流体里，法向黏性扩散与对流同阶。把这个平衡写成 ν 的尺度，下一步就能估算法向动量中的黏性项。</p>
-<div class="g-math"><small>供法向动量估算使用</small><span class="math-display" data-tex="\nu\frac{U}{\delta^2}\sim\frac{U^2}{L}\quad\Rightarrow\quad\nu\sim\frac{U\delta^2}{L}">νU/δ² ~ U²/L → ν ~ Uδ²/L</span></div>
+<p>要用这条方程求速度，还得知道 pₓ。能不能直接用外流的压力？这取决于从壁面到外缘，压力究竟变了多少。</p>
 </section>
 <section class="g-section" id="pressure">
-<div class="g-section-head"><p class="g-eyebrow">05 / NORMAL BALANCE</p><h2>速度变化很大，压力为什么几乎不变？</h2></div>
-<p>法向速度尺度只有 εU。法向动量方程中，νvₓₓ 同样比 νvᵧᵧ 小 ε² 倍。将上一步得到的尺度代入其余三项。</p>
-<div class="g-math"><small>法向加速度比切向小一个 ε</small><span class="math-display" data-tex="\begin{aligned}u v_x&amp;\sim U\frac{\varepsilon U}{L}\\v v_y&amp;\sim\varepsilon U\frac{\varepsilon U}{\delta}\\\nu v_{yy}&amp;\sim\frac{U\delta^2}{L}\frac{\varepsilon U}{\delta^2}\end{aligned}\quad\Rightarrow\quad\frac{\varepsilon U^2}{L}">u vₓ、v vᵧ、νvᵧᵧ 的尺度都是 εU²/L</span></div>
-<p>压力梯度要与这些小量平衡。用法向压力梯度乘以厚度 δ，就能估算从壁面到外缘的压力差。</p>
-<div class="g-math"><small>跨层压力差相对于 ρU² 很小</small><span class="math-display" data-tex="\frac{\lvert p_y\rvert}{\rho}\sim\frac{\varepsilon U^2}{L},\qquad\frac{\lvert\Delta p_y\rvert}{\rho U^2}\sim\varepsilon^2">法向压力梯度尺度为 ρεU²/L，跨层压差约为 ε²ρU²</span></div>
-<strong>主阶近似取 pᵧ = 0。</strong> 固定 x，从壁面到外缘使用同一个压力 pₑ(x)。沿 x 仍可有压力变化。
+<div class="g-section-head"><p class="g-eyebrow">05 / NORMAL BALANCE</p><h2>从壁面到外缘，压力能变多少？</h2></div>
+<p>现在看 y 方向动量方程。把压力梯度单独放在左边，就能根据右边各项的大小估算它。</p>
+<div class="g-math"><small>用法向动量方程估算压力梯度</small><span class="math-display" data-tex="\frac{p_y}{\rho}=-u v_x-v v_y+\nu v_{xx}+\nu v_{yy}">pᵧ/ρ = −u vₓ − v vᵧ + νvₓₓ + νvᵧᵧ</span></div>
+<p>和上一节一样，νvₓₓ 的尺度只有 νvᵧᵧ 的 ε² 倍，可以略去。其余三项与切向方程逐一对应，只是被求导的速度从 u 换成了 v。由于 v 的尺度是 εU，每一项都比对应的切向项小一个因子 ε。</p>
+<div class="g-math"><small>代入 δ = εL 和上一节的平衡关系 νU/δ² ∼ U²/L</small><span class="math-display" data-tex="u v_x\sim U\frac{\varepsilon U}{L}=\varepsilon\frac{U^2}{L}">u vₓ ∼ U(εU/L) = εU²/L</span><span class="math-display" data-tex="v v_y\sim\varepsilon U\frac{\varepsilon U}{\delta}=\varepsilon\frac{U^2}{L}">v vᵧ ∼ εU(εU/δ) = εU²/L</span><span class="math-display" data-tex="\nu v_{yy}\sim\varepsilon\frac{\nu U}{\delta^2}\sim\varepsilon\frac{U^2}{L}">νvᵧᵧ ∼ ενU/δ² ∼ εU²/L</span></div>
+<p>因此，pᵧ 的典型大小至多为 ρεU²/L 这个量级。要求从壁面到外缘的压差，还要把梯度乘以厚度 δ。这里又多出一个小因子 δ/L。</p>
+<div class="g-math"><small>固定 x，比较壁面压力和外缘压力。O(ε²) 表示至多为 ε² 量级</small><span class="math-display" data-tex="\frac{|p(x,0)-p_e(x)|}{\rho U^2}=O\!\left(\varepsilon\frac{\delta}{L}\right)=O(\varepsilon^2)">|p(x,0) − pₑ(x)|/(ρU²) = O(εδ/L) = O(ε²)</span></div>
+<p>仍取 δ/L = 0.01，跨层压差相对于 ρU² 只有万分之一量级或更小。<strong>忽略这点压差，同一 x 处整层都可以用外缘压力。</strong></p>
+<div class="g-math"><small>只忽略沿 y 的压力变化，沿 x 的压力变化仍要保留</small><span class="math-display" data-tex="p_y\simeq 0\quad\Rightarrow\quad p(x,y)\simeq p_e(x),\qquad p_x\simeq\frac{\mathrm dp_e}{\mathrm dx}">pᵧ ≈ 0 ⇒ p(x,y) ≈ pₑ(x)，pₓ ≈ dpₑ/dx</span></div>
 </section>
 <section class="g-section" id="lesson-summary">
-<div class="g-section-head"><p class="g-eyebrow">06 / MATCHING</p><h2>已知外缘速度，怎样求边界层内的速度？</h2></div>
-<p>外流满足 Euler 方程。沿壁面的外流流线取切向分量，外缘速度 Uₑ(x) 就给出了压力梯度。撇号表示对 x 求导。</p>
+<div class="g-section-head"><p class="g-eyebrow">06 / MATCHING</p><h2>把外流给出的压力梯度代回切向方程</h2></div>
+<p>现在只需要知道外缘压力沿 x 怎样变化。外缘处可以用 Euler 方程，沿流线的加速度由外缘速度 Uₑ(x) 决定，因此已知 Uₑ(x) 就能求出所需的压力梯度。</p>
 <div class="g-math"><small>外流与边界层共用的压力梯度</small><span class="math-display" data-tex="-\frac{1}{\rho}\frac{\mathrm dp_e}{\mathrm dx}=U_e\frac{\mathrm dU_e}{\mathrm dx}">−pₑ′/ρ = UₑUₑ′</span></div>
-<div class="g-math"><small>代入得到 Prandtl 边界层方程</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y&amp;=0\\u u_x+v u_y&amp;=U_e U_e&#x27;+\nu u_{yy}\end{aligned}">uₓ + vᵧ = 0，u uₓ + v uᵧ = UₑUₑ′ + νuᵧᵧ</span></div>
-<p>外流提供 Uₑ(x)。静止壁面取 u = v = 0，离开壁面时 u 趋近 Uₑ。给定合适的上游剖面，就能研究 u、v 如何沿程变化。</p>
+<p>用右边的速度项替换切向方程中的 −pₓ/ρ，再配上连续性方程，就得到求解 u 和 v 的两条方程。撇号表示对 x 求导。</p>
+<div class="g-math"><small>代入得到 Prandtl 边界层方程</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y&amp;=0\\u u_x+v u_y&amp;=U_e U_e^{\prime}+\nu u_{yy}\end{aligned}">uₓ + vᵧ = 0，u uₓ + v uᵧ = UₑUₑ′ + νuᵧᵧ</span></div>
+<p>静止壁面取 u = v = 0，离开壁面时 u 趋近 Uₑ。给定合适的上游剖面，就能研究 u、v 如何沿程变化。</p>
 <details><summary>外缘速度恒定，哪些项会消失？</summary><p>Uₑ′ = 0，压力梯度项随之为零。边界层仍可沿程发展，因此 uₓ、v 和 νuᵧᵧ 都可能非零。</p></details>
 <p>下一节把方程直接用在 y = 0 处，观察压力梯度如何改变近壁速度剖面。</p>
 </section>
