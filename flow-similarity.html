@@ -60,14 +60,25 @@
 </section>
 <section class="g-section" id="thermal">
 <div class="g-section-head"><p class="g-eyebrow">05 / THERMAL SIMILARITY</p><h2>匹配 Re 以后，温差还要调吗？</h2></div>
-<p>取正的特征温差 ΔT，令 T̃ = (T − T₀)/ΔT。左侧随流温度变化的功率密度尺度为 ρcVΔT/L。耗散含两个速度梯度，导热含温度的二阶导数。分别除以左侧尺度。</p>
-<div class="g-math"><small>两个系数来自不同的传热过程</small><span class="math-display" data-tex="\begin{aligned}\frac{\mu V^2/L^2}{\rho cV\Delta T/L}&amp;=\frac{\mathrm{Ec}}{\mathrm{Re}}\\\frac{k\Delta T/L^2}{\rho cV\Delta T/L}&amp;=\frac1{\mathrm{Re}\,\mathrm{Pr}}\end{aligned}">耗散系数 = μV/(ρcLΔT) = Ec/Re，导热系数 = k/(ρcVL) = 1/(Re Pr)</span></div>
-<div class="g-math"><small>普朗特数与埃克特数</small><span class="math-display" data-tex="\mathrm{Pr}=\frac{\mu c}{k}=\frac{\nu}{\alpha},\quad\alpha=\frac{k}{\rho c},\qquad\mathrm{Ec}=\frac{V^2}{c\Delta T}">Pr = μc/k = ν/α，α = k/(ρc)，Ec = V²/(cΔT)</span></div>
-<p>Pr 比较动量与热量的扩散率。Ec 比较速度对应的动能尺度与显热变化尺度。</p>
-<div class="g-math"><small>无量纲温度方程</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac{\mathrm{Ec}}{\mathrm{Re}}\tilde\Phi+\frac1{\mathrm{Re}\,\mathrm{Pr}}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (Ec/Re)Φ̃ + ∇̃²T̃/(Re Pr)</span></div>
-<h3>怎样读讲义里的耗散项？</h3>
+<p>风洞模型的弦长减半，风速从 30 m/s 提到 60 m/s，Re 就与原型相同了。可上一节的剪切流告诉我们，<strong>黏性发热与速度梯度的平方成正比</strong>。风速变了、尺寸也变了，原来的壁面与来流温差还能照用吗？</p>
+<h3>把上一节的温度方程无量纲化</h3>
+<p>仍用 L、V 和 L/V 作为长度、速度和时间尺度。再取恒定的来流温度 T₀ 为参考温度，用壁面与来流的温差大小 ΔT 作温度尺度。</p>
+<div class="g-math"><small>把温度写成参考值加上温度变化量</small><span class="math-display" data-tex="\tilde T=\frac{T-T_0}{\Delta T}\qquad\Rightarrow\qquad T=T_0+\Delta T\,\tilde T">T̃ = (T − T₀)/ΔT ⇒ T = T₀ + ΔT T̃</span></div>
+<p>左边的随流温度变化率带出 ΔT/(L/V)。右边，耗散项中的两个速度梯度各带出 V/L，导热项对温度求两次空间导数，带出 ΔT/L²。</p>
+<div class="g-math"><small>代入后，三项依次是随流内能变化、黏性耗散和净热传导</small><span class="math-display" data-tex="\frac{\rho cV\Delta T}{L}\left(\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T\right)=\frac{\mu V^2}{L^2}\tilde\Phi+\frac{k\Delta T}{L^2}\tilde\nabla^2\tilde T">(ρcVΔT/L)(∂T̃/∂t̃ + ũ·∇̃T̃) = (μV²/L²)Φ̃ + (kΔT/L²)∇̃²T̃</span></div>
+<details><summary>为什么耗散项带出 (V/L)²？</summary>
 <p>令 Aᵢⱼ 表示无量纲速度分量 i 对坐标 j 的偏导。牛顿流体的黏性应力用到 Aᵢⱼ 与 Aⱼᵢ 的和。将它乘回 Aᵢⱼ，再对所有分量求和。</p>
 <div class="g-math"><small>平方项与交叉项来自同一个乘积</small><span class="math-display" data-tex="A_{ij}=\frac{\partial\tilde u_i}{\partial\tilde x_j},\qquad\tilde\Phi=\sum_{i,j=1}^3(A_{ij}^2+A_{ij}A_{ji})">Aᵢⱼ = ∂ũᵢ/∂x̃ⱼ，Φ̃ = Σᵢⱼ (Aᵢⱼ² + AᵢⱼAⱼᵢ)</span></div>
+<p>每个有量纲速度梯度都等于 (V/L)Aᵢⱼ。无论是平方项还是交叉项，两个梯度相乘都会带出 (V/L)²。</p></details>
+<h3>匹配 Re 之后，还剩哪些系数？</h3>
+<p>和动量方程一样，把整条等式同除以左边的系数 ρcVΔT/L。左边的系数变为 1，右边两项都可以提出熟悉的 μ/(ρVL)，也就是 1/Re。</p>
+<div class="g-math"><small>黏性耗散项还剩一个与温差有关的比值</small><span class="math-display" data-tex="\frac{\mu V^2/L^2}{\rho cV\Delta T/L}=\frac{\mu}{\rho VL}\cdot\frac{V^2}{c\Delta T}=\frac{\mathrm{Ec}}{\mathrm{Re}}">(μV²/L²)/(ρcVΔT/L) = [μ/(ρVL)]·[V²/(cΔT)] = Ec/Re</span>
+<small>导热项的 ΔT 约掉了，剩下的比值只与物性有关</small><span class="math-display" data-tex="\frac{k\Delta T/L^2}{\rho cV\Delta T/L}=\frac{\mu}{\rho VL}\cdot\frac{k}{\mu c}=\frac1{\mathrm{Re}\,\mathrm{Pr}}">(kΔT/L²)/(ρcVΔT/L) = [μ/(ρVL)]·[k/(μc)] = 1/(Re Pr)</span></div>
+<p>第一个比值 V²/(cΔT) 称为<strong>埃克特数 Ec</strong>，比较动能与显热变化的尺度。第二个比值 k/(μc) 是<strong>普朗特数 Pr 的倒数</strong>。Pr = μc/k = ν/α，比较动量扩散率 ν 与热扩散率 α = k/(ρc)。</p>
+<div class="g-math"><small>无量纲温度方程</small><span class="math-display" data-tex="\frac{\partial\tilde T}{\partial\tilde t}+\tilde{\boldsymbol u}\cdot\tilde\nabla\tilde T=\frac{\mathrm{Ec}}{\mathrm{Re}}\tilde\Phi+\frac1{\mathrm{Re}\,\mathrm{Pr}}\tilde\nabla^2\tilde T">∂T̃/∂t̃ + ũ·∇̃T̃ = (Ec/Re)Φ̃ + ∇̃²T̃/(Re Pr)</span></div>
+<p>回到风洞。Re 已经匹配，流体物性相同，Pr 也相同，所以导热项的系数已经一致。要让黏性耗散项的系数也一致，还要保持 Ec 不变。</p>
+<div class="g-math"><small>比热容相同，风速加倍，温差就要变为原来的四倍</small><span class="math-display" data-tex="\frac{V_1^2}{c\Delta T_1}=\frac{V_2^2}{c\Delta T_2}\quad\Rightarrow\quad\frac{\Delta T_2}{\Delta T_1}=\left(\frac{V_2}{V_1}\right)^2=4">V₁²/(cΔT₁) = V₂²/(cΔT₂) ⇒ ΔT₂/ΔT₁ = (V₂/V₁)² = 4</span></div>
+<p>这个四倍关系来自黏性耗散项。若耗散可以忽略，温度方程中就不再出现 Ec，也就没有这条温差要求。</p>
 </section>
 <section class="g-section" id="lesson-summary">
 <div class="g-section-head"><p class="g-eyebrow">06 / RECAP</p><h2>回到缩比风洞</h2></div>
