@@ -55,7 +55,9 @@
 <div class="g-section-head"><p class="g-eyebrow">03 / EQUAZIONE DI BLASIUS</p><h2>把两个速度分量写成一个函数</h2></div>
 <p>令 u = ψᵧ、v = −ψₓ。混合偏导相等，连续性方程自动满足。把这两个速度代入动量方程，未知量就只剩流函数 ψ。</p>
 <div class="g-math"><small>流函数形式</small><span class="math-display" data-tex="\psi_y\psi_{xy}-\psi_x\psi_{yy}=\nu\psi_{yyy}">ψᵧψₓᵧ − ψₓψᵧᵧ = νψᵧᵧᵧ</span></div>
-<p>取 ψ(x,0) = 0，ψ 就是从壁面到高度 y 的单位宽度体积流量。用 U∞ 乘上刚才选的高度尺度，就得到 ψ 的尺度。把剩下的无量纲函数记为 f，撇号表示对 η 求导。</p>
+<p>取 ψ(x,0) = 0。固定 x，将 dψ = u dy 从壁面积到高度 y，就得到单位宽度体积流量。用 η 换元时，dy = √2 ℓ(x) dη。</p>
+<div class="g-math"><small>流函数尺度 = 速度尺度 × 高度尺度</small><span class="math-display" data-tex="\psi(x,y)=\int_0^y u(x,s)\,ds=\underbrace{U_\infty\sqrt{2}\,\ell(x)}_{\sqrt{2\nu xU_\infty}}\,\underbrace{\int_0^\eta g(t)\,dt}_{f(\eta)}">ψ(x,y) = ∫₀ʸ u(x,s) ds = U∞ √2 ℓ(x) ∫₀η g(t) dt</span></div>
+<p>把无量纲积分记为 f(η)，撇号表示对 η 求导。</p>
 <div class="g-math"><small>固定 x 对 y 求导，根号因子正好消去</small><span class="math-display" data-tex="\begin{aligned}\psi&amp;=\sqrt{2\nu xU_\infty}\,f(\eta)\\u=\psi_y&amp;=U_\infty f'(\eta)\end{aligned}">ψ = √(2νxU∞) f(η)，u = U∞ f′(η)</span></div>
 <p>因此速度剖面由 f′ 给出，即 g = f′。求 v 时要固定 y，根号中的 x 和 f 里的 η 都会变化。</p>
 <div class="g-math"><small>乘积求导得到法向速度</small><span class="math-display" data-tex="v=-\psi_x=\sqrt{\frac{\nu U_\infty}{2x}}\,[\eta f'(\eta)-f(\eta)]">v = −ψₓ = √(νU∞/(2x)) [ηf′ − f]</span></div>
