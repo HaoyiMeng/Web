@@ -8,7 +8,7 @@
 /* MathJax radicals can extend the scroll area beyond their visible ink. */
 .g-page .g-math { overflow-y: hidden; }
 </style>
-<script type="module" src="./js/blasius.mjs"></script>
+<script type="module" src="./js/blasius.mjs?v=profiles2"></script>
 </head><body data-area="library" data-page="blasius"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
 <a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
 <nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
@@ -47,14 +47,9 @@
 <div class="g-math"><small>ℓ 表示长度尺度，具体厚度还取决于定义</small><span class="math-display" data-tex="\frac{U_\infty^2}{x}\sim\frac{\nu U_\infty}{\ell^2}\quad\Rightarrow\quad\ell(x)=\sqrt{\frac{\nu x}{U_\infty}}">U∞²/x ∼ νU∞/ℓ² ⇒ ℓ(x) = √(νx/U∞)</span></div>
 <p>沿板走到原来四倍远的位置，ℓ 变成两倍。假设速度剖面也只沿高度拉伸两倍，那么在第一个截面高 1 mm 和第二个截面高 2 mm 处，速度比就相同。这种缩放后形状不变的性质叫<strong>自相似</strong>。</p>
 <div class="g-math"><small>这里定义相似坐标 η。人为引入 √2 是为了简化后续方程的系数。</small><span class="math-display" data-tex="\eta=\frac{y}{\sqrt{2}\,\ell(x)}=y\sqrt{\frac{U_\infty}{2\nu x}},\qquad \frac{u}{U_\infty}=g(\eta)">η = y/(√2 ℓ) = y√(U∞/(2νx))，u/U∞ = g(η)</span></div>
-<div class="vf-lab" id="profile-demo" hidden>
-<div class="vf-switch" role="group" aria-label="剖面的纵坐标"><button type="button" aria-pressed="true" data-mode="height">实际高度 y</button><button type="button" aria-pressed="false" data-mode="eta">相似坐标 η</button></div>
-<label for="station">第二截面距前缘 <output id="station-value" for="station">40 cm</output></label>
-<input id="station" type="range" min="10" max="90" value="40" step="5">
-<svg role="img" aria-label="两个截面的速度剖面，圆点标出相同速度比的位置"></svg>
-<div class="vf-result"><span>η = 1 处的高度　<b id="heights"></b></span><span>共同速度比　<b id="ratio"></b></span></div>
-</div>
-<p id="profile-caption" hidden>图中 U∞ = 3 m/s，ν = 1.5 × 10⁻⁵ m²/s。两点都取 η = 1。切换到相似坐标，两条曲线会重合。下面把这个假设代入方程，检验能否消去 x。</p>
+<div class="vf-lab" id="profile-demo" hidden></div>
+<p id="profile-caption" hidden></p>
+<p>自相似的好处是只需求一次 g。给定任意截面的 x 和离壁高度 y，算出 η，就能从同一条曲线上读出速度比。下面把这个假设代入方程，检验能否消去 x。</p>
 </section>
 <section class="g-section" id="equation">
 <div class="g-section-head"><p class="g-eyebrow">03 / EQUAZIONE DI BLASIUS</p><h2>把两个速度分量写成一个函数</h2></div>
