@@ -46,7 +46,7 @@
 <p><a href="./boundary-layer.html#tangential">5.2 的数量级分析</a>把对流项与黏性项配平。现在用距前缘的 x 作特征长度，得到局部厚度尺度 ℓ。</p>
 <div class="g-math"><small>ℓ 表示长度尺度，具体厚度还取决于定义</small><span class="math-display" data-tex="\frac{U_\infty^2}{x}\sim\frac{\nu U_\infty}{\ell^2}\quad\Rightarrow\quad\ell(x)=\sqrt{\frac{\nu x}{U_\infty}}">U∞²/x ∼ νU∞/ℓ² ⇒ ℓ(x) = √(νx/U∞)</span></div>
 <p>沿板走到原来四倍远的位置，ℓ 变成两倍。假设速度剖面也只沿高度拉伸两倍，那么在第一个截面高 1 mm 和第二个截面高 2 mm 处，速度比就相同。这种缩放后形状不变的性质叫<strong>自相似</strong>。</p>
-<div class="g-math"><small>相似坐标中的 √2 用来简化方程的系数</small><span class="math-display" data-tex="\eta=\frac{y}{\sqrt{2}\,\ell(x)}=y\sqrt{\frac{U_\infty}{2\nu x}},\qquad \frac{u}{U_\infty}=g(\eta)">η = y/(√2 ℓ) = y√(U∞/(2νx))，u/U∞ = g(η)</span></div>
+<div class="g-math"><small>这里定义相似坐标 η。人为引入 √2 是为了简化后续方程的系数。</small><span class="math-display" data-tex="\eta=\frac{y}{\sqrt{2}\,\ell(x)}=y\sqrt{\frac{U_\infty}{2\nu x}},\qquad \frac{u}{U_\infty}=g(\eta)">η = y/(√2 ℓ) = y√(U∞/(2νx))，u/U∞ = g(η)</span></div>
 <div class="vf-lab" id="profile-demo" hidden>
 <div class="vf-switch" role="group" aria-label="剖面的纵坐标"><button type="button" aria-pressed="true" data-mode="height">实际高度 y</button><button type="button" aria-pressed="false" data-mode="eta">相似坐标 η</button></div>
 <label for="station">第二截面距前缘 <output id="station-value" for="station">40 cm</output></label>
