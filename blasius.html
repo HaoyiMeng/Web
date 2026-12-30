@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="description" content="平板上没有压力梯度，摩擦阻力从哪里来？用自相似变换求出速度剖面，从壁面斜率和下游动量亏损分别计算阻力。"><title>Blasius 平板边界层 | Haoyi Studio</title><link rel="canonical" href="https://haoyistudio.com/blasius.html"><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./assets/conformal.css?v=20261123c"><link rel="stylesheet" href="./assets/glauert.css?v=20261130b"><link rel="stylesheet" href="./assets/math-standards.css?v=20261123a"><script type="module" src="./js/math-typeset.mjs?v=20261123a"></script><link rel="stylesheet" href="./assets/studio.css?v=3">
+<script type="module" src="./js/site.mjs?v=studio2"></script>
+<script type="module" src="./js/studio.mjs?v=3"></script>
+<link rel="stylesheet" href="./assets/viscous.css">
+
+<link rel="stylesheet" href="./assets/inside.css?v=3">
+<script type="module" src="./js/blasius.mjs"></script>
+</head><body data-area="library" data-page="blasius"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
+<a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
+<nav aria-label="主导航"><a href="./music.html" data-area="music">音乐</a><a href="./physics.html" data-area="physics">物理</a><a href="./library.html" data-area="library" aria-current="true">资料库</a><a href="./language.html" data-area="language">语言</a><a href="./blender.html" data-area="blender">渲染</a></nav>
+<button type="button" class="hs-trigger" aria-haspopup="dialog" data-finder hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>全站目录</button>
+</header><nav class="hs-subnav" aria-label="相关页面"><a href="./study-notes.html#boundary-title">← 学习笔记</a><a href="./boundary-lab.html">边界层实验室 ↗</a></nav><main class="g-page" id="main-content">
+<section class="g-hero">
+<div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
+<h1>Blasius 平板边界层<em lang="it">Strato limite laminare su lamina piana</em></h1>
+<nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html">5.3 分离与厚度</a><a href="./blasius.html" aria-current="page">5.4 Blasius 解</a></nav></div>
+<aside class="g-hero-note"><p class="g-eyebrow">5.4 / BLASIUS</p><strong>外流速度恒定，为什么越往下游，壁面摩擦越小？</strong><p>先求出不同截面共用的速度剖面。它在壁面的斜率给出局部摩擦，整个剖面的动量亏损给出上游平板受到的阻力。</p></aside>
+</section>
+<div class="g-main-grid">
+<aside class="g-toc" aria-label="章节目录"><strong>CONTENTS / 本节目录</strong>
+<a href="#plate">01 · 零压梯度平板</a>
+<a href="#similarity">02 · 剖面自相似</a>
+<a href="#equation">03 · Blasius 方程</a>
+<a href="#shear">04 · 壁面剪应力</a>
+<a href="#drag">05 · 单面摩擦阻力</a>
+<a href="#thickness">06 · 四种厚度</a>
+<a href="#lesson-summary">07 · 用动量亏损验算</a>
+</aside>
+<div class="g-content">
+<section class="g-section" id="plate">
+<div class="g-section-head"><p class="g-eyebrow">01 / FLAT PLATE</p><h2>压力梯度为零，壁面还有摩擦吗？</h2></div>
+<p><a href="./boundary-profiles.html#wall">5.3 的壁面关系</a>把两个问题分开了。压力梯度决定速度剖面在壁面处的二阶导数，摩擦则取决于一阶导数。</p>
+<div class="g-math"><small>壁面处的两个导数</small><span class="math-display" data-tex="\left.u_{yy}\right|_w=\frac{1}{\mu}\frac{\mathrm{d}p_e}{\mathrm{d}x},\qquad \tau_w=\mu\left.u_y\right|_w">uᵧᵧ(x,0) = (dpₑ/dx)/μ，τw = μuᵧ(x,0)</span></div>
+<p>均匀来流平行于静止平板。从前缘沿板量 x，垂直于板量 y。外缘速度恒为 U∞，把它代入<a href="./boundary-layer.html#lesson-summary">外流的 Euler 方程</a>，只能确定壁面处的二阶导数为零。</p>
+<div class="g-math"><small>外流匀速，沿板的压力梯度为零</small><span class="math-display" data-tex="-\frac{1}{\rho}\frac{\mathrm{d}p_e}{\mathrm{d}x}=U_e\frac{\mathrm{d}U_e}{\mathrm{d}x}=0\quad\Rightarrow\quad u_{yy}(x,0)=0">−(dpₑ/dx)/ρ = Uₑ dUₑ/dx = 0 ⇒ uᵧᵧ(x,0) = 0</span></div>
+<p>要求壁面斜率，还得求出速度随高度的分布。考虑二维、定常、不可压缩的牛顿流体，物性恒定，边界层保持层流。把压力项消去，保留对流和黏性扩散。</p>
+<div class="g-math"><small>零压梯度下的 Prandtl 方程</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y&amp;=0\\u u_x+v u_y&amp;=\nu u_{yy}\end{aligned}">uₓ + vᵧ = 0，u uₓ + v uᵧ = νuᵧᵧ</span></div>
+<p>壁面无滑移且不可穿透，故 y = 0 时 u = v = 0。远离壁面时 u 趋近 U∞。流体从前缘向下游运动，黏性把壁面造成的减速传到更高处，所以同一高度的 u 仍会随 x 改变。</p>
+</section>
+<section class="g-section" id="similarity">
+<div class="g-section-head"><p class="g-eyebrow">02 / AUTOSIMILARITÀ</p><h2>不同截面能否共用一条速度曲线？</h2></div>
+<p><a href="./boundary-layer.html#tangential">5.2 的数量级分析</a>把对流项与黏性项配平。现在用距前缘的 x 作特征长度，得到局部厚度尺度 ℓ。</p>
+<div class="g-math"><small>ℓ 表示长度尺度，具体厚度还取决于定义</small><span class="math-display" data-tex="\frac{U_\infty^2}{x}\sim\frac{\nu U_\infty}{\ell^2}\quad\Rightarrow\quad\ell(x)=\sqrt{\frac{\nu x}{U_\infty}}">U∞²/x ∼ νU∞/ℓ² ⇒ ℓ(x) = √(νx/U∞)</span></div>
+<p>沿板走到原来四倍远的位置，ℓ 变成两倍。假设速度剖面也只沿高度拉伸两倍，那么在第一个截面高 1 mm 和第二个截面高 2 mm 处，速度比就相同。这种缩放后形状不变的性质叫<strong>自相似</strong>。</p>
+<div class="g-math"><small>相似坐标中的 √2 用来简化方程的系数</small><span class="math-display" data-tex="\eta=\frac{y}{\sqrt{2}\,\ell(x)}=y\sqrt{\frac{U_\infty}{2\nu x}},\qquad \frac{u}{U_\infty}=g(\eta)">η = y/(√2 ℓ) = y√(U∞/(2νx))，u/U∞ = g(η)</span></div>
+<div class="vf-lab" id="profile-demo" hidden>
+<div class="vf-switch" role="group" aria-label="剖面的纵坐标"><button type="button" aria-pressed="true" data-mode="height">实际高度 y</button><button type="button" aria-pressed="false" data-mode="eta">相似坐标 η</button></div>
+<label for="station">第二截面距前缘 <output id="station-value" for="station">40 cm</output></label>
+<input id="station" type="range" min="10" max="90" value="40" step="5">
+<svg role="img" aria-label="两个截面的速度剖面，圆点标出相同速度比的位置"></svg>
+<div class="vf-result"><span>η = 1 处的高度　<b id="heights"></b></span><span>共同速度比　<b id="ratio"></b></span></div>
+</div>
+<p id="profile-caption" hidden>图中 U∞ = 3 m/s，ν = 1.5 × 10⁻⁵ m²/s。两点都取 η = 1。切换到相似坐标，两条曲线会重合。下面把这个假设代入方程，检验能否消去 x。</p>
+</section>
+<section class="g-section" id="equation">
+<div class="g-section-head"><p class="g-eyebrow">03 / EQUAZIONE DI BLASIUS</p><h2>把两个速度分量写成一个函数</h2></div>
+<p>令 u = ψᵧ、v = −ψₓ。混合偏导相等，连续性方程自动满足。把这两个速度代入动量方程，未知量就只剩流函数 ψ。</p>
+<div class="g-math"><small>流函数形式</small><span class="math-display" data-tex="\psi_y\psi_{xy}-\psi_x\psi_{yy}=\nu\psi_{yyy}">ψᵧψₓᵧ − ψₓψᵧᵧ = νψᵧᵧᵧ</span></div>
+<p>取 ψ(x,0) = 0，ψ 就是从壁面到高度 y 的单位宽度体积流量。用 U∞ 乘上刚才选的高度尺度，就得到 ψ 的尺度。把剩下的无量纲函数记为 f，撇号表示对 η 求导。</p>
+<div class="g-math"><small>固定 x 对 y 求导，根号因子正好消去</small><span class="math-display" data-tex="\begin{aligned}\psi&amp;=\sqrt{2\nu xU_\infty}\,f(\eta)\\u=\psi_y&amp;=U_\infty f'(\eta)\end{aligned}">ψ = √(2νxU∞) f(η)，u = U∞ f′(η)</span></div>
+<p>因此速度剖面由 f′ 给出，即 g = f′。求 v 时要固定 y，根号中的 x 和 f 里的 η 都会变化。</p>
+<div class="g-math"><small>乘积求导得到法向速度</small><span class="math-display" data-tex="v=-\psi_x=\sqrt{\frac{\nu U_\infty}{2x}}\,[\eta f'(\eta)-f(\eta)]">v = −ψₓ = √(νU∞/(2x)) [ηf′ − f]</span></div>
+<details><summary>展开链式求导，看看含 η 的两项怎样抵消</summary>
+<div class="g-math"><small>分别固定 x 和 y</small><span class="math-display" data-tex="\eta_y=\sqrt{\frac{U_\infty}{2\nu x}},\qquad \eta_x=-\frac{\eta}{2x}">ηᵧ = √(U∞/(2νx))，ηₓ = −η/(2x)</span></div>
+<div class="g-math"><small>先对流函数求导，再对水平速度求导</small><span class="math-display" data-tex="\begin{aligned}v&amp;=-\sqrt{2\nu xU_\infty}\left(\frac{f}{2x}+f'\eta_x\right)\\ u_x&amp;=-\frac{U_\infty}{2x}\eta f''\\ u_y&amp;=U_\infty\sqrt{\frac{U_\infty}{2\nu x}}\,f''\\ u_{yy}&amp;=\frac{U_\infty^2}{2\nu x}f'''\end{aligned}">v = −√(2νxU∞)[f/(2x) + f′ηₓ]，uₓ = −U∞ηf″/(2x)，uᵧ = U∞√(U∞/(2νx)) f″，uᵧᵧ = U∞²f‴/(2νx)</span></div>
+<div class="g-math"><small>动量方程各项同除以 U∞²/(2x)</small><span class="math-display" data-tex="\underbrace{-\eta f'f''}_{u u_x}+\underbrace{(\eta f'-f)f''}_{v u_y}=\underbrace{f'''}_{\nu u_{yy}}">−ηf′f″ + (ηf′ − f)f″ = f‴</span></div>
+</details>
+<p>代回动量方程，两项对流中的 ηf′f″ 互相抵消。所有项共有的因子 U∞²/(2x) 也能约去。方程只含 η，因此求一次就能得到所有截面的剖面。</p>
+<div class="g-math"><small>Blasius 方程及三个边界条件</small><span class="math-display" data-tex="\begin{gathered}f'''+f f''=0\\ f(0)=0,\quad f'(0)=0,\quad f'(\infty)=1\end{gathered}">f‴ + ff″ = 0，f(0) = 0，f′(0) = 0，f′(∞) = 1</span></div>
+<p>前两个条件分别来自壁面不可穿透和无滑移，最后一个条件要求速度在远处恢复到 U∞。从壁面出发，试取 f″(0) 并向外积分，调整它直到 f′ 趋近 1。这就是打靶法，得到 <strong>f″(0) ≈ 0.4696</strong>。</p>
+</section>
+<section class="g-section" id="shear">
+<div class="g-section-head"><p class="g-eyebrow">04 / SFORZO D’ATTRITO A PARETE</p><h2>剖面沿高度拉宽，壁面斜率就减小</h2></div>
+<p>对 u = U∞ f′ 再求一次 y 导数，在 η = 0 处取值。来流速度和 f″(0) 固定，高度尺度越大，壁面速度梯度就越小。</p>
+<div class="g-math"><small>壁面剪应力，0.332 来自 0.4696 除以 √2</small><span class="math-display" data-tex="\begin{aligned}\tau_w(x)&amp;=\mu U_\infty\sqrt{\frac{U_\infty}{2\nu x}}\,f''(0)\\ &amp;\simeq 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu x}}\end{aligned}">τw = μU∞√(U∞/(2νx)) f″(0) ≈ 0.332 μU∞√(U∞/(νx))</span></div>
+<p>现在可以回答开头的问题了。壁面上 f(0) = 0，故方程给出 f‴(0) = 0，对应 uᵧᵧ = 0。但 f″(0) 为正，壁面仍有摩擦。沿板走到四倍远处，速度变化所跨的高度加倍，剪应力减半。</p>
+<p>把剪应力除以外流动压，就可以比较不同来流条件下摩擦的相对大小。这里的长度取测点到前缘的距离 x。</p>
+<div class="g-math"><small>局部摩擦系数 · Coefficiente di attrito locale</small><span class="math-display" data-tex="C_f(x)=\frac{\tau_w(x)}{\tfrac12\rho U_\infty^2}\simeq\frac{0.664}{\sqrt{\mathrm{Re}_x}},\qquad \mathrm{Re}_x=\frac{U_\infty x}{\nu}">Cf(x) = τw/(½ρU∞²) ≈ 0.664/√Reₓ，Reₓ = U∞x/ν</span></div>
+</section>
+<section class="g-section" id="drag">
+<div class="g-section-head"><p class="g-eyebrow">05 / RESISTENZA DI ATTRITO</p><h2>平板的哪一段贡献了一半阻力？</h2></div>
+<p>取长 L、宽 b 的平板，只算一个受流面。窄条面积为 b dx，受到的摩擦力为 τw b dx。把各条相加，先求单位展向宽度的阻力 D′<sub>f</sub>，单位为 N/m。</p>
+<div class="g-math"><small>全长保持层流，单面总阻力为 bD′f</small><span class="math-display" data-tex="\begin{aligned}D_f'&amp;=\int_0^L\tau_w(x)\,\mathrm{d}x\\&amp;\simeq 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu}}\int_0^L\frac{\mathrm{d}x}{\sqrt{x}}\\&amp;=0.664\sqrt{\mu\rho U_\infty^3 L}\end{aligned}">D′f = ∫₀ᴸ τw dx ≈ 0.332 μU∞√(U∞/ν) × 2√L = 0.664√(μρU∞³L)</span></div>
+<p>从前缘积到任意位置 x，累计阻力正比于 √x。因此 <strong>前四分之一板长就贡献了一半阻力</strong>。理想解的剪应力在前缘趋于无穷，但积分有限。紧邻前缘时薄层近似失效，不能把发散值当成真实应力。</p>
+<p>用动压和单面面积 bL 归一化。动压沿板不变，所以整板的摩擦阻力系数就是局部摩擦系数沿长度的平均值。</p>
+<div class="g-math"><small>单面摩擦阻力系数，Re 取全长 L</small><span class="math-display" data-tex="\begin{aligned}C_D&amp;=\frac{D_f'}{\tfrac12\rho U_\infty^2 L}=\frac{1}{L}\int_0^L C_f(x)\,\mathrm{d}x\\&amp;\simeq\frac{1.328}{\sqrt{\mathrm{Re}_L}}=2\,C_f(L),\qquad\mathrm{Re}_L=\frac{U_\infty L}{\nu}\end{aligned}">CD = D′f/(½ρU∞²L) = (1/L)∫₀ᴸ Cf dx ≈ 1.328/√ReL = 2Cf(L)，ReL = U∞L/ν</span></div>
+</section>
+<section class="g-section" id="thickness">
+<div class="g-section-head"><p class="g-eyebrow">06 / SPESSORI</p><h2>同一条剖面，为什么有四种厚度？</h2></div>
+<p>要找速度恢复到来流的 99% 的位置，只需在曲线上读一个点。数值解给出 f′(η₉₉) = 0.99 时 η₉₉ ≈ 3.472。把这个坐标换回实际高度，就确定了 5.2 中数量级分析未能给出的系数。</p>
+<div class="g-math"><small>99% 厚度，工程上常把 4.91 取为 5</small><span class="math-display" data-tex="\delta_{99}=\sqrt{2}\,\eta_{99}\ell\simeq4.91\ell,\qquad \ell=\sqrt{\frac{\nu x}{U_\infty}}=\frac{x}{\sqrt{\mathrm{Re}_x}}">δ₉₉ ≈ 4.91ℓ，ℓ = √(νx/U∞) = x/√Reₓ</span></div>
+<p>要知道整层少输运了多少流体、动量或动能，就得用到<a href="./boundary-profiles.html#thickness">5.3 的三个积分</a>。固定 x，把速度比 r = u/U∞ 换成 f′，把高度微元 dy 换成 √2 ℓ dη。三个积分都带有相同的长度因子，差别只在各高度的权重。</p>
+<h3>位移厚度 δ* · Spessore di spostamento</h3>
+<p>每层的体积流量亏损为 (U∞ − u) dy。把亏损加起来，再除以 U∞，就得到均匀外流中挡住同样流量所需的高度。</p>
+<div class="g-math"><small>积分到远场，保留 99% 高度以外的小量亏损</small><span class="math-display" data-tex="\begin{aligned}\delta^*&amp;=\sqrt{2}\,\ell\int_0^\infty(1-f')\,\mathrm{d}\eta\\&amp;=\sqrt{2}\,\ell\lim_{\eta\to\infty}[\eta-f(\eta)]\simeq1.7208\,\ell\end{aligned}">δ* = √2 ℓ ∫₀^∞ (1 − f′) dη = √2 ℓ lim(η − f) ≈ 1.7208ℓ</span></div>
+<h3>动量厚度 θ · Spessore di quantità di moto</h3>
+<p>在厚度为 dy 的薄层里，每秒实际通过的质量为 ρu dy。乘以每单位质量少携带的水平动量 U∞ − u，再除以 ρU∞²，权重就多出一个速度比 r。壁面处减速最大，但没有质量通过，因而动量亏损的权重为零。</p>
+<div class="g-math"><small>动量厚度与形状因子</small><span class="math-display" data-tex="\begin{aligned}\theta&amp;=\sqrt{2}\,\ell\int_0^\infty f'(1-f')\,\mathrm{d}\eta\simeq0.664\,\ell\\H&amp;=\frac{\delta^*}{\theta}\simeq2.59\end{aligned}">θ = √2 ℓ ∫₀^∞ f′(1 − f′) dη ≈ 0.664ℓ，H = δ*/θ ≈ 2.59</span></div>
+<p>位移厚度和动量厚度都随 √x 增长，相除后尺度消去。各截面的形状因子 H 相同，正好对应前面缩放后重合的速度剖面。</p>
+<h3>能量厚度 δ<sub>E</sub> · Spessore di energia</h3>
+<p>仍用同一股质量流率，把单位质量的动量差换成切向动能差 (U∞² − u²)/2，再除以外流的动能通量密度 ρU∞³/2。</p>
+<div class="g-math"><small>能量厚度</small><span class="math-display" data-tex="\delta_E=\sqrt{2}\,\ell\int_0^\infty f'\big[1-(f')^2\big]\,\mathrm{d}\eta\simeq1.044\,\ell">δE = √2 ℓ ∫₀^∞ f′[1 − (f′)²] dη ≈ 1.044ℓ</span></div>
+<div class="g-link-row"><a href="./boundary-lab.html#integrals">用实验室的多项式剖面比较三种积分权重 ↗</a></div>
+</section>
+<section class="g-section" id="lesson-summary">
+<div class="g-section-head"><p class="g-eyebrow">07 / MOMENTUM BALANCE</p><h2>只测末端速度，也能求出整板阻力</h2></div>
+<p>把末端的动量厚度乘以 ρU∞²，恢复成单位宽度的动量流率亏损。代入 ν = μ/ρ，得到的正是沿板积分剪应力的结果。</p>
+<div class="g-math"><small>零压梯度下，沿板的力与末端动量亏损相等</small><span class="math-display" data-tex="\begin{aligned}\rho U_\infty^2\theta(L)&amp;\simeq 0.664\sqrt{\mu\rho U_\infty^3L}\\ \int_0^L\tau_w(x)\,\mathrm{d}x&amp;=\rho U_\infty^2\theta(L)=D_f'\end{aligned}">ρU∞²θ(L) ≈ 0.664√(μρU∞³L)，∫₀ᴸ τw dx = ρU∞²θ(L) = D′f</span></div>
+<p>已知壁面剪应力，就沿 x 积分。若实验只能测到末端速度剖面，就沿 y 积分求 θ。这就是动量守恒在这块平板上的两种写法。</p>
+<details><summary>验算 · 长 40 cm 的平板，单面每米宽受到多大阻力？</summary>
+<p>沿用图中的来流条件，取 ρ = 1.2 kg/m³，U∞ = 3 m/s，ν = 1.5 × 10⁻⁵ m²/s。末端 Re<sub>L</sub> = 80 000，长度尺度 ℓ(L) ≈ 1.414 mm。</p>
+<p><strong>由整板系数计算。</strong> C<sub>D</sub> ≈ 0.004695，乘以动压 5.4 Pa 和板长 0.40 m，得 D′<sub>f</sub> ≈ 0.0101 N/m。</p>
+<p><strong>由末端剖面计算。</strong> θ(L) ≈ 0.939 mm，换成米再乘以 ρU∞² = 10.8 Pa，同样得到 0.0101 N/m。若用末端局部摩擦系数代替整板系数，结果会少一半。</p>
+</details>
+</section>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./boundary-profiles.html">← 速度剖面、分离与积分厚度</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./boundary-lab.html">边界层实验室 ↗</a></nav></div></div>
+<footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

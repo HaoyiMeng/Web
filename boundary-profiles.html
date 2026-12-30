@@ -12,7 +12,7 @@
 <section class="g-hero">
 <div><p class="eyebrow">AERODYNAMICS / 05 · 动力相似与边界层</p>
 <h1>速度剖面、分离与积分厚度<em lang="it">Profili di velocità e separazione</em></h1>
-<nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html" aria-current="page">5.3 分离与厚度</a></nav></div>
+<nav class="g-route" aria-label="本章路线"><a href="./flow-similarity.html">5.1 无量纲化</a><a href="./boundary-layer.html">5.2 边界层方程</a><a href="./boundary-profiles.html" aria-current="page">5.3 分离与厚度</a><a href="./blasius.html">5.4 Blasius 解</a></nav></div>
 <aside class="g-hero-note"><p class="g-eyebrow">5.3 / 分离与厚度</p><strong>气流从哪里开始离开翼面？</strong><p>沿高度看剖面的斜率和弯曲方向，沿壁面寻找剪应力的变号点。最后对整个剖面积分，比较质量、动量和动能的输运。</p></aside>
 </section>
 <div class="g-main-grid">
@@ -122,6 +122,7 @@
 <p>固定截面，看壁面一阶导数求剪应力，看二阶导数求压力梯度。换成整个剖面，只要记住 r = u/Uₑ，三个积分的权重就分别是 1 − r、r(1 − r) 和 r(1 − r²)。</p>
 <details><summary>速度在 10 mm 内线性升至 Uₑ，以上保持 Uₑ。两种厚度各是多少？</summary><p>达到 99% 的位置是 9.9 mm。流量亏损是底为 Uₑ、高为 10 mm 的三角形，换成同底矩形，高度只有 5 mm。因此 δ* = 5 mm。</p></details>
 <details><summary>沿用这条直线剖面，θ、H 和 δ<sub>E</sub> 是多少？</summary><p>令 h = 10 mm，r = y/h，所以 dy = h dr，积分范围从 0 到 1。动量厚度 θ = h(1/2 − 1/3) = h/6 ≈ 1.67 mm，形状因子 H = (h/2)/(h/6) = 3。能量厚度 δ<sub>E</sub> = h(1/2 − 1/4) = 2.5 mm。这里的线性剖面只用来练习积分。</p></details>
+<p>如果只知道平板外的来流速度，速度剖面要怎样求？<a href="./blasius.html">下一节</a>从边界层方程求出零压梯度下的层流剖面，再用它计算摩擦阻力。</p>
 </section>
-<nav class="g-link-row" aria-label="继续阅读"><a href="./boundary-layer.html">← 从雷诺数到边界层方程</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./study-notes.html">学习笔记 ↗</a></nav></div></div>
+<nav class="g-link-row" aria-label="继续阅读"><a href="./boundary-layer.html">← 从雷诺数到边界层方程</a><a href="./study-notes.html#boundary-title">本章目录</a><a href="./blasius.html">Blasius 平板边界层 ↗</a></nav></div></div>
 <footer class="g-end"><span>✳ HAOYI STUDIO</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>

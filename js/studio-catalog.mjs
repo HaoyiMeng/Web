@@ -42,6 +42,7 @@ export const catalog = [
   {"id":"flow-similarity","group":"library","title":"无量纲化与动力相似","subtitle":"05 动力相似与边界层 · 尺度推导 · Re、Pr、Ec","tags":"相似准则 无量纲化 雷诺数 普朗特数 埃克特数 风洞 热传导 耗散 Navier Stokes Reynolds Prandtl Eckert"},
   {"id":"boundary-layer","group":"library","title":"从雷诺数到边界层方程","subtitle":"05 动力相似与边界层 · 数量级分析 · 外缘压力","tags":"欧拉 斯托克斯 Reynolds Stokes Euler 边界层 无滑移 数量级 Prandtl"},
   {"id":"boundary-profiles","group":"library","title":"速度剖面、分离与积分厚度","subtitle":"05 动力相似与边界层 · 剖面图 · 壁面剪应力与流量亏损","tags":"边界层 顺压梯度 逆压梯度 壁面摩擦 分离点 流函数 位移厚度 displacement thickness separazione 动量厚度 能量厚度 形状因子"},
+  {"id":"blasius","group":"library","title":"Blasius 平板边界层","subtitle":"05 动力相似与边界层 · 自相似解与摩擦阻力","tags":"5.4 布拉修斯 平板层流 零压梯度 相似变量 自相似 速度剖面 流函数 壁面剪应力 摩擦系数 阻力系数 位移厚度 动量厚度 能量厚度 形状因子 flat plate skin friction strato limite lamina piana attrito"},
   {"id":"language","group":"language","title":"语言学习","subtitle":"Language · 日语词汇","short":"语言","tags":"日文"},
   {"id":"language-matrix","group":"language","title":"日语矩阵检索记忆","subtitle":"假名 · 组合与词汇","tags":"日本語 kana japanese 五十音"},
   {"id":"blender","group":"blender","title":"渲染 / 动画","subtitle":"Blender · 操作与渲染","short":"渲染","tags":"三渲二 3d"},
