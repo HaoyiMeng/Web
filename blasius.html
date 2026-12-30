@@ -4,6 +4,10 @@
 <link rel="stylesheet" href="./assets/viscous.css">
 
 <link rel="stylesheet" href="./assets/inside.css?v=3">
+<style>
+/* MathJax radicals can extend the scroll area beyond their visible ink. */
+.g-page .g-math { overflow-y: hidden; }
+</style>
 <script type="module" src="./js/blasius.mjs"></script>
 </head><body data-area="library" data-page="blasius"><a class="hs-skip" href="#main-content">跳到正文</a><header class="hs-header" id="top">
 <a class="hs-logo" href="./index.html" aria-label="Haoyi Studio 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 6v20M6 16h20M9 9l14 14m0-14L9 23" stroke="#101720" stroke-width="3"/></svg><span>HAOYI <i>/</i> STUDIO</span></a>
@@ -32,7 +36,7 @@
 <p><a href="./boundary-profiles.html#wall">5.3 的壁面关系</a>把两个问题分开了。压力梯度决定速度剖面在壁面处的二阶导数，摩擦则取决于一阶导数。</p>
 <div class="g-math"><small>壁面处的两个导数</small><span class="math-display" data-tex="\left.u_{yy}\right|_w=\frac{1}{\mu}\frac{\mathrm{d}p_e}{\mathrm{d}x},\qquad \tau_w=\mu\left.u_y\right|_w">uᵧᵧ(x,0) = (dpₑ/dx)/μ，τw = μuᵧ(x,0)</span></div>
 <p>均匀来流平行于静止平板。从前缘沿板量 x，垂直于板量 y。外缘速度恒为 U∞，把它代入<a href="./boundary-layer.html#lesson-summary">外流的 Euler 方程</a>，只能确定壁面处的二阶导数为零。</p>
-<div class="g-math"><small>外流匀速，沿板的压力梯度为零</small><span class="math-display" data-tex="-\frac{1}{\rho}\frac{\mathrm{d}p_e}{\mathrm{d}x}=U_e\frac{\mathrm{d}U_e}{\mathrm{d}x}=0\quad\Rightarrow\quad u_{yy}(x,0)=0">−(dpₑ/dx)/ρ = Uₑ dUₑ/dx = 0 ⇒ uᵧᵧ(x,0) = 0</span></div>
+<div class="g-math"><small>外流匀速，沿板的压力梯度为零</small><span class="math-display" data-tex="-\frac{p_e'(x)}{\rho}=U_e U_e'=0\;\Rightarrow\;u_{yy}(x,0)=0">−(dpₑ/dx)/ρ = Uₑ dUₑ/dx = 0 ⇒ uᵧᵧ(x,0) = 0</span></div>
 <p>要求壁面斜率，还得求出速度随高度的分布。考虑二维、定常、不可压缩的牛顿流体，物性恒定，边界层保持层流。把压力项消去，保留对流和黏性扩散。</p>
 <div class="g-math"><small>零压梯度下的 Prandtl 方程</small><span class="math-display" data-tex="\begin{aligned}u_x+v_y&amp;=0\\u u_x+v u_y&amp;=\nu u_{yy}\end{aligned}">uₓ + vᵧ = 0，u uₓ + v uᵧ = νuᵧᵧ</span></div>
 <p>壁面无滑移且不可穿透，故 y = 0 时 u = v = 0。远离壁面时 u 趋近 U∞。流体从前缘向下游运动，黏性把壁面造成的减速传到更高处，所以同一高度的 u 仍会随 x 改变。</p>
@@ -74,21 +78,21 @@
 <p>对 u = U∞ f′ 再求一次 y 导数，在 η = 0 处取值。来流速度和 f″(0) 固定，高度尺度越大，壁面速度梯度就越小。</p>
 <div class="g-math"><small>壁面剪应力，0.332 来自 0.4696 除以 √2</small><span class="math-display" data-tex="\begin{aligned}\tau_w(x)&amp;=\mu U_\infty\sqrt{\frac{U_\infty}{2\nu x}}\,f''(0)\\ &amp;\simeq 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu x}}\end{aligned}">τw = μU∞√(U∞/(2νx)) f″(0) ≈ 0.332 μU∞√(U∞/(νx))</span></div>
 <p>现在可以回答开头的问题了。壁面上 f(0) = 0，故方程给出 f‴(0) = 0，对应 uᵧᵧ = 0。但 f″(0) 为正，壁面仍有摩擦。沿板走到四倍远处，速度变化所跨的高度加倍，剪应力减半。</p>
-<p>把剪应力除以外流动压，就可以比较不同来流条件下摩擦的相对大小。这里的长度取测点到前缘的距离 x。</p>
-<div class="g-math"><small>局部摩擦系数 · Coefficiente di attrito locale</small><span class="math-display" data-tex="C_f(x)=\frac{\tau_w(x)}{\tfrac12\rho U_\infty^2}\simeq\frac{0.664}{\sqrt{\mathrm{Re}_x}},\qquad \mathrm{Re}_x=\frac{U_\infty x}{\nu}">Cf(x) = τw/(½ρU∞²) ≈ 0.664/√Reₓ，Reₓ = U∞x/ν</span></div>
+<p>把剪应力除以外流动压，就可以比较不同来流条件下摩擦的相对大小。用测点到前缘的距离 x 定义局部雷诺数 <span class="math-inline" data-tex="\mathrm{Re}_x=U_\infty x/\nu">Reₓ = U∞x/ν</span>。</p>
+<div class="g-math"><small>局部摩擦系数 · Coefficiente di attrito locale</small><span class="math-display" data-tex="C_f(x)=\frac{\tau_w(x)}{\tfrac12\rho U_\infty^2}\simeq\frac{0.664}{\sqrt{\mathrm{Re}_x}}">Cf(x) = τw/(½ρU∞²) ≈ 0.664/√Reₓ</span></div>
 </section>
 <section class="g-section" id="drag">
 <div class="g-section-head"><p class="g-eyebrow">05 / RESISTENZA DI ATTRITO</p><h2>平板的哪一段贡献了一半阻力？</h2></div>
 <p>取长 L、宽 b 的平板，只算一个受流面。窄条面积为 b dx，受到的摩擦力为 τw b dx。把各条相加，先求单位展向宽度的阻力 D′<sub>f</sub>，单位为 N/m。</p>
 <div class="g-math"><small>全长保持层流，单面总阻力为 bD′f</small><span class="math-display" data-tex="\begin{aligned}D_f'&amp;=\int_0^L\tau_w(x)\,\mathrm{d}x\\&amp;\simeq 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu}}\int_0^L\frac{\mathrm{d}x}{\sqrt{x}}\\&amp;=0.664\sqrt{\mu\rho U_\infty^3 L}\end{aligned}">D′f = ∫₀ᴸ τw dx ≈ 0.332 μU∞√(U∞/ν) × 2√L = 0.664√(μρU∞³L)</span></div>
 <p>从前缘积到任意位置 x，累计阻力正比于 √x。因此 <strong>前四分之一板长就贡献了一半阻力</strong>。理想解的剪应力在前缘趋于无穷，但积分有限。紧邻前缘时薄层近似失效，不能把发散值当成真实应力。</p>
-<p>用动压和单面面积 bL 归一化。动压沿板不变，所以整板的摩擦阻力系数就是局部摩擦系数沿长度的平均值。</p>
-<div class="g-math"><small>单面摩擦阻力系数，Re 取全长 L</small><span class="math-display" data-tex="\begin{aligned}C_D&amp;=\frac{D_f'}{\tfrac12\rho U_\infty^2 L}=\frac{1}{L}\int_0^L C_f(x)\,\mathrm{d}x\\&amp;\simeq\frac{1.328}{\sqrt{\mathrm{Re}_L}}=2\,C_f(L),\qquad\mathrm{Re}_L=\frac{U_\infty L}{\nu}\end{aligned}">CD = D′f/(½ρU∞²L) = (1/L)∫₀ᴸ Cf dx ≈ 1.328/√ReL = 2Cf(L)，ReL = U∞L/ν</span></div>
+<p>用动压和单面面积 bL 归一化，雷诺数取 <span class="math-inline" data-tex="\mathrm{Re}_L=U_\infty L/\nu">ReL = U∞L/ν</span>。动压沿板不变，所以整板的摩擦阻力系数就是局部摩擦系数沿长度的平均值。</p>
+<div class="g-math"><small>单面摩擦阻力系数，Re 取全长 L</small><span class="math-display" data-tex="\begin{aligned}C_D&amp;=\frac{D_f'}{\tfrac12\rho U_\infty^2 L}=\frac{1}{L}\int_0^L C_f(x)\,\mathrm{d}x\\&amp;\simeq\frac{1.328}{\sqrt{\mathrm{Re}_L}}=2\,C_f(L)\end{aligned}">CD = D′f/(½ρU∞²L) = (1/L)∫₀ᴸ Cf dx ≈ 1.328/√ReL = 2Cf(L)</span></div>
 </section>
 <section class="g-section" id="thickness">
 <div class="g-section-head"><p class="g-eyebrow">06 / SPESSORI</p><h2>同一条剖面，为什么有四种厚度？</h2></div>
-<p>要找速度恢复到来流的 99% 的位置，只需在曲线上读一个点。数值解给出 f′(η₉₉) = 0.99 时 η₉₉ ≈ 3.472。把这个坐标换回实际高度，就确定了 5.2 中数量级分析未能给出的系数。</p>
-<div class="g-math"><small>99% 厚度，工程上常把 4.91 取为 5</small><span class="math-display" data-tex="\delta_{99}=\sqrt{2}\,\eta_{99}\ell\simeq4.91\ell,\qquad \ell=\sqrt{\frac{\nu x}{U_\infty}}=\frac{x}{\sqrt{\mathrm{Re}_x}}">δ₉₉ ≈ 4.91ℓ，ℓ = √(νx/U∞) = x/√Reₓ</span></div>
+<p>要找速度恢复到来流的 99% 的位置，只需在曲线上读一个点。数值解给出 f′(η₉₉) = 0.99 时 η₉₉ ≈ 3.472。利用 <span class="math-inline" data-tex="\ell=\sqrt{\nu x/U_\infty}=x/\sqrt{\mathrm{Re}_x}">ℓ = √(νx/U∞) = x/√Reₓ</span> 换回实际高度，就确定了 5.2 中数量级分析未能给出的系数。</p>
+<div class="g-math"><small>99% 厚度，工程上常把 4.91 取为 5</small><span class="math-display" data-tex="\delta_{99}=\sqrt{2}\,\eta_{99}\ell\simeq4.91\,\ell=\frac{4.91\,x}{\sqrt{\mathrm{Re}_x}}">δ₉₉ = √2 η₉₉ℓ ≈ 4.91ℓ = 4.91x/√Reₓ</span></div>
 <p>要知道整层少输运了多少流体、动量或动能，就得用到<a href="./boundary-profiles.html#thickness">5.3 的三个积分</a>。固定 x，把速度比 r = u/U∞ 换成 f′，把高度微元 dy 换成 √2 ℓ dη。三个积分都带有相同的长度因子，差别只在各高度的权重。</p>
 <h3>位移厚度 δ* · Spessore di spostamento</h3>
 <p>每层的体积流量亏损为 (U∞ − u) dy。把亏损加起来，再除以 U∞，就得到均匀外流中挡住同样流量所需的高度。</p>
